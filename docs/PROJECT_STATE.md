@@ -20,17 +20,23 @@
   - `[GlobalClass]` Resource schemas: `CreatureClassData.cs`, `PartData.cs`, `SocketTransformData.cs`, `BodyData.cs`, `CreatureGenomeResource.cs`.
   - `modular_part_spatial.gdshader`: perspective-safe palette swapper preserving `#1c1e26` 1px sel-out outlines & white speculars, configurable `billboard_mode` (`0=Disabled`, `1=FixedY`, `2=Enabled`), and view-space `depth_layer_bias`.
   - `ModularCreature3D.tscn` + `ModularCreature3D.cs` + `PlaceholderPartTextures.cs` + `RigOrbitVerification.tscn`: `Node3D` + `BodyVisual` + 6 `Marker3D` sockets (`SocketBack`, `SocketTail`, `SocketEars`, `SocketHorn`, `SocketEyes`, `SocketMouth`) verified headless across all 23 bodies, 4 orbit/tilt camera angles, and 3 billboard modes.
+- **Prompt 2 23 Unique Bodies & 216 Distinct Part Varieties (`tools/godot-art/`, `tools/generate-godot-parts.mjs`, `godot/Assets/`, `godot/Data/`)**:
+  - Generated **23 unique `64x48` body PNGs** (`godot/Assets/bodies/body_01.png`..`body_23.png`) + **23 calibrated `BodyData` `.tres`** (`godot/Data/bodies/body_01.tres`..`body_23.tres`) with varying silhouettes, legs, postures, and surface textures (smooth, tufted, plated, finned, segmented, rounded).
+  - Generated **216 structurally distinct part PNGs** (`godot/Assets/parts/{eyes,ears,mouth,horn,back,tail}/`, 6 classes × 6 varieties = 36 per slot) + **216 `PartData` `.tres`** (`godot/Data/parts/{slot}/`) with strict anti-recolor enforcement (every body and every part within a slot has both a unique SHA-256/MD5 hash AND a unique alpha-silhouette hash).
+  - All 239 PNGs imported cleanly into Godot 4.7.2 Mono (`--headless --import`) and verified via `ResourceLoader.Load<BodyData>` / `ResourceLoader.Load<PartData>` in `RigOrbitVerification.cs`.
 - **Verified checks in this session**:
-  - `dotnet build godot/ProjectMenagerie.csproj` (sandboxed, 100% offline): `0 Warning(s), 0 Error(s)` (`22.99s`).
-  - `dotnet run --project godot/Tests/MenagerieTests.csproj -c Release` (sandboxed): all checks passed (`TestModularRigSpecs`, RNG, Genome, Battle Determinism, Save) + `10,000`-battle balance sim in `2.76s` (median `8` rounds, `47.74%–53.63%`).
-  - Godot 4.7.2 `--headless --path godot res://Scenes/creatures/RigOrbitVerification.tscn` (`BypassSandbox: true`): `[OK] RigOrbitVerification passed (23 bodies x 4 angles x 3 billboard modes)`.
+  - `node tools/generate-godot-parts.mjs`: `23 unique bodies + 216 unique parts & .tres resources` (zero MD5 or silhouette hash collisions).
+  - `dotnet build godot/ProjectMenagerie.csproj` (sandboxed, 100% offline): `0 Warning(s), 0 Error(s)` (`22.56s`).
+  - `dotnet run --project godot/Tests/MenagerieTests.csproj -c Release` (sandboxed): all checks passed (`TestModularRigSpecs`, `TestModularAssetsUniqueness`, RNG, Genome, Battle Determinism, Save) + `10,000`-battle balance sim in `2.56s` (median `8` rounds, `47.74%–53.63%`).
+  - `npm run lint`: `0 errors, 0 warnings`.
+  - Godot 4.7.2 `--headless --path godot res://Scenes/creatures/RigOrbitVerification.tscn` (`BypassSandbox: true`): `[OK] RigOrbitVerification passed (23 .tres bodies + 216 .tres parts x 4 angles x 3 billboard modes)`.
 
 ## In progress
-- Live Godot 4.7.2 desktop window launched for user playtesting.
+- Modular Creature & Mendelian Genetics Engine rollout: Prompts 1 & 2 complete; ready for Prompt 3.
 
 ## Next (max 5)
-1. Review Prompt 1's `ModularCreature3D.tscn` 6-`Marker3D` spatial socket rig & Resource schemas, then run **Prompt 2** (generate all 23 unique bodies + 216 distinct part PNG assets & `.tres` resources).
-2. Run **Prompt 3** (36 pure archetypes + procedural randomizer) and **Prompt 4** (Punnett-square Mendelian breeding engine).
+1. Execute **Prompt 3**: build the `CreatureRegistry` autoload singleton, **36 Pure Archetypes**, and deterministic procedural creature randomizer in Godot 4.7.2 C#.
+2. Execute **Prompt 4**: build the **Punnett-square Mendelian genetics & breeding engine** (dominant/recessive alleles, purity score, mutation rolls).
 3. Answer Interview **Round 4 (Protagonist and companions)** and **Round 5 (Conflict, factions, and summoning lore)** to integrate with Phase 3 (Summoning).
 
 ## Open questions for the user

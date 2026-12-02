@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PartData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/PartData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://Assets/parts/tail/tail_c03_v06.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_script")
+PartId = "tail_c03_v06"
+Slot = 5
+OriginClass = "Class_03"
+SetIndex = 6
+PartTexture = ExtResource("2_tex")
+PivotOffset = Vector3(0, 0.01, 0.001)
+RenderPriorityOffset = 0
+InheritClassPalette = true
+PairedSeparationX = 0
+CardDamage = 35
+CardShield = 12
+EnergyCost = 1
+EffectTrigger = "on_hit"
+ClassInteractionTag = "Class_03"

@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="BodyData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/BodyData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://Assets/bodies/body_04.png" id="2_tex"]
+[ext_resource type="Script" path="res://Scripts/Resources/SocketTransformData.cs" id="3_sock"]
+
+[sub_resource type="Resource" id="Socket_0"]
+script = ExtResource("3_sock")
+Position = Vector3(0.2052, 0.0907, 0.17)
+RotationDegrees = Vector3(0, 0, 0)
+Scale = Vector3(0.94, 0.94, 1)
+BaseRenderPriority = 3
+
+[sub_resource type="Resource" id="Socket_1"]
+script = ExtResource("3_sock")
+Position = Vector3(-0.0216, 0.2865, 0.04)
+RotationDegrees = Vector3(0, 0, 0)
+Scale = Vector3(0.94, 0.94, 1)
+BaseRenderPriority = 1
+
+[sub_resource type="Resource" id="Socket_2"]
+script = ExtResource("3_sock")
+Position = Vector3(0.2484, -0.0449, 0.19)
+RotationDegrees = Vector3(0, 0, 0)
+Scale = Vector3(0.94, 0.94, 1)
+BaseRenderPriority = 4
+
+[sub_resource type="Resource" id="Socket_3"]
+script = ExtResource("3_sock")
+Position = Vector3(0.0864, 0.3438, 0.07)
+RotationDegrees = Vector3(0, 0, -1)
+Scale = Vector3(0.94, 0.94, 1)
+BaseRenderPriority = 2
+
+[sub_resource type="Resource" id="Socket_4"]
+script = ExtResource("3_sock")
+Position = Vector3(-0.1188, 0.1719, -0.16)
+RotationDegrees = Vector3(0, 0, -3)
+Scale = Vector3(0.94, 0.94, 1)
+BaseRenderPriority = -2
+
+[sub_resource type="Resource" id="Socket_5"]
+script = ExtResource("3_sock")
+Position = Vector3(-0.3996, 0.0334, -0.12)
+RotationDegrees = Vector3(0, 0, 2)
+Scale = Vector3(0.94, 0.94, 1)
+BaseRenderPriority = -1
+
+[resource]
+script = ExtResource("1_script")
+BodyId = "body_04"
+BodyTexture = ExtResource("2_tex")
+BodyScale = Vector3(1.08, 0.955, 1)
+SocketTransforms = {
+0: SubResource("Socket_0"),
+1: SubResource("Socket_1"),
+2: SubResource("Socket_2"),
+3: SubResource("Socket_3"),
+4: SubResource("Socket_4"),
+5: SubResource("Socket_5")
+}

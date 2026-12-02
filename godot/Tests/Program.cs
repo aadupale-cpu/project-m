@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using ProjectMenagerie.Core;
 
 namespace ProjectMenagerie.Tests;
@@ -171,6 +172,46 @@ internal static class Program
         Console.WriteLine("[OK] ClassCatalog (6 classes) & BodySocketCatalog (23 calibrated 3D socket configs)");
     }
 
+    private static void TestModularAssetsUniqueness(string godotDir)
+    {
+        string bodiesAssetDir = Path.Combine(godotDir, "Assets", "bodies");
+        string bodiesDataDir = Path.Combine(godotDir, "Data", "bodies");
+        var bodyHashes = new HashSet<string>(StringComparer.Ordinal);
+        for (int i = 1; i <= 23; i++)
+        {
+            string id = $"body_{i:D2}";
+            string pngPath = Path.Combine(bodiesAssetDir, $"{id}.png");
+            string tresPath = Path.Combine(bodiesDataDir, $"{id}.tres");
+            Assert(File.Exists(pngPath), $"Missing body PNG: {pngPath}");
+            Assert(File.Exists(tresPath), $"Missing body .tres: {tresPath}");
+            string hash = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(pngPath)));
+            Assert(bodyHashes.Add(hash), $"Duplicate body PNG hash for {id}");
+        }
+
+        string[] slots = { "eyes", "ears", "mouth", "horn", "back", "tail" };
+        int totalParts = 0;
+        foreach (string slot in slots)
+        {
+            var slotHashes = new HashSet<string>(StringComparer.Ordinal);
+            for (int c = 1; c <= 6; c++)
+            {
+                for (int v = 1; v <= 6; v++)
+                {
+                    string id = $"{slot}_c0{c}_v0{v}";
+                    string pngPath = Path.Combine(godotDir, "Assets", "parts", slot, $"{id}.png");
+                    string tresPath = Path.Combine(godotDir, "Data", "parts", slot, $"{id}.tres");
+                    Assert(File.Exists(pngPath), $"Missing part PNG: {pngPath}");
+                    Assert(File.Exists(tresPath), $"Missing part .tres: {tresPath}");
+                    string hash = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(pngPath)));
+                    Assert(slotHashes.Add(hash), $"Duplicate part PNG hash in slot {slot}: {id}");
+                    totalParts++;
+                }
+            }
+        }
+        Assert(totalParts == 216, $"Expected 216 parts, got {totalParts}");
+        Console.WriteLine("[OK] Modular library verified (23 unique body PNGs/.tres + 216 unique part PNGs/.tres)");
+    }
+
     public static int Main(string[] args)
     {
         string dataDir = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "Data"));
@@ -178,10 +219,12 @@ internal static class Program
         {
             dataDir = Path.GetFullPath(Path.Combine("godot", "Data"));
         }
+        string godotDir = Path.GetFullPath(Path.Combine(dataDir, ".."));
         ContentRegistry reg = ContentRegistry.LoadFromDirectory(dataDir);
         TestRngDeterminism();
         TestDataAndGenomes(reg);
         TestModularRigSpecs();
+        TestModularAssetsUniqueness(godotDir);
         TestBattleDeterminismAndSave(reg);
         TestBalanceSim(reg);
         return 0;

@@ -47,29 +47,65 @@ public partial class RigOrbitVerification : Node3D
             ModularCreature3D.BillboardModeKind.Enabled,
         };
 
-        int swapCount = 0;
-        for (int bIdx = 0; bIdx < BodySocketCatalog.All.Count; bIdx++)
+        // Load and verify all 23 BodyData .tres resources from res://Data/bodies/
+        var loadedBodies = new List<BodyData>(23);
+        for (int b = 1; b <= 23; b++)
         {
-            BodySocketSpec bodySpec = BodySocketCatalog.All[bIdx];
+            string bodyId = $"body_{b:D2}";
+            string path = $"res://Data/bodies/{bodyId}.tres";
+            var bd = ResourceLoader.Load<BodyData>(path);
+            if (bd == null) throw new InvalidOperationException($"Failed to load {path}");
+            if (bd.BodyId != bodyId) throw new InvalidOperationException($"BodyId mismatch in {path}: {bd.BodyId}");
+            if (bd.BodyTexture == null) throw new InvalidOperationException($"Missing BodyTexture in {path}");
+            if (bd.SocketTransforms.Count != 6) throw new InvalidOperationException($"Expected 6 sockets in {path}");
+            loadedBodies.Add(bd);
+        }
+
+        // Load and verify all 216 PartData .tres resources from res://Data/parts/{slot}/
+        var slotNames = new (PartData.PartSlot Slot, string Folder)[]
+        {
+            (PartData.PartSlot.Eyes, "eyes"),
+            (PartData.PartSlot.Ears, "ears"),
+            (PartData.PartSlot.Mouth, "mouth"),
+            (PartData.PartSlot.Horn, "horn"),
+            (PartData.PartSlot.Back, "back"),
+            (PartData.PartSlot.Tail, "tail"),
+        };
+        var loadedParts = new Dictionary<PartData.PartSlot, List<PartData>>();
+        int totalPartsLoaded = 0;
+        foreach (var (slot, folder) in slotNames)
+        {
+            var list = new List<PartData>(36);
+            for (int c = 1; c <= 6; c++)
+            {
+                for (int v = 1; v <= 6; v++)
+                {
+                    string partId = $"{folder}_c0{c}_v0{v}";
+                    string path = $"res://Data/parts/{folder}/{partId}.tres";
+                    var pd = ResourceLoader.Load<PartData>(path);
+                    if (pd == null) throw new InvalidOperationException($"Failed to load {path}");
+                    if (pd.PartId != partId) throw new InvalidOperationException($"PartId mismatch in {path}: {pd.PartId}");
+                    if (pd.Slot != slot) throw new InvalidOperationException($"Slot mismatch in {path}: {pd.Slot}");
+                    if (pd.PartTexture == null) throw new InvalidOperationException($"Missing PartTexture in {path}");
+                    list.Add(pd);
+                    totalPartsLoaded++;
+                }
+            }
+            loadedParts[slot] = list;
+        }
+
+        int swapCount = 0;
+        for (int bIdx = 0; bIdx < loadedBodies.Count; bIdx++)
+        {
+            BodyData bodyData = loadedBodies[bIdx];
             ClassSpec clsSpec = ClassCatalog.All[bIdx % ClassCatalog.All.Count];
             var classData = CreatureClassData.FromSpec(clsSpec);
-            var bodyTex = PlaceholderPartTextures.BuildBodyTemplate(bodySpec.SilhouetteKind, bIdx);
-            var bodyData = BodyData.FromSpec(bodySpec, bodyTex);
 
             var parts = new Dictionary<PartData.PartSlot, PartData>();
             foreach (PartData.PartSlot slot in Enum.GetValues<PartData.PartSlot>())
             {
-                parts[slot] = new PartData
-                {
-                    PartId = $"placeholder_{slot}_{bIdx:D2}",
-                    Slot = slot,
-                    OriginClass = clsSpec.ClassId,
-                    SetIndex = (bIdx % 6) + 1,
-                    PartTexture = PlaceholderPartTextures.BuildPartTemplate(slot, bIdx),
-                    PivotOffset = new Vector3(0f, 0f, 0.002f * ((int)slot % 2)),
-                    RenderPriorityOffset = 0,
-                    InheritClassPalette = true,
-                };
+                List<PartData> pool = loadedParts[slot];
+                parts[slot] = pool[(bIdx + (int)slot * 5) % pool.Count];
             }
 
             _rig.MountRig(classData, bodyData, parts);
@@ -77,13 +113,13 @@ public partial class RigOrbitVerification : Node3D
 
             var positions = _rig.GetSocketWorldPositions();
             if (positions[PartData.PartSlot.Eyes].Z <= positions[PartData.PartSlot.Back].Z)
-                throw new InvalidOperationException($"Socket Z ordering failed on {bodySpec.BodyId}");
+                throw new InvalidOperationException($"Socket Z ordering failed on {bodyData.BodyId}");
 
             var biases = _rig.GetLayerDepthBiases();
             if (biases[PartData.PartSlot.Mouth] <= biases[PartData.PartSlot.Eyes] ||
                 biases[PartData.PartSlot.Eyes] <= biases[PartData.PartSlot.Horn] ||
                 biases[PartData.PartSlot.Back] >= biases[PartData.PartSlot.Tail])
-                throw new InvalidOperationException($"Layer depth bias order invalid on {bodySpec.BodyId}");
+                throw new InvalidOperationException($"Layer depth bias order invalid on {bodyData.BodyId}");
 
             foreach (var mode in modes)
             {
@@ -95,7 +131,7 @@ public partial class RigOrbitVerification : Node3D
             }
         }
 
-        GD.Print($"[OK] RigOrbitVerification passed ({swapCount} bodies x {angles.Length} angles x {modes.Length} billboard modes)");
+        GD.Print($"[OK] RigOrbitVerification passed ({swapCount} .tres bodies + {totalPartsLoaded} .tres parts x {angles.Length} angles x {modes.Length} billboard modes)");
     }
 
     private void PositionCamera(float yawDeg, float pitchDeg, float dist)
