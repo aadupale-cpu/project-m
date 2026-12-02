@@ -24,3 +24,14 @@ One Canon Card per locked round, with the round number, date, and canonVersion.
 - **Legendary Tier Identity (R3-Q4)**: **Splinters of the Returned** — bioluminescent living organs shed by the shattered, unexpected Messiah-entity, sealed in deep vaults.
 - **Emotional Anchor Probe (R3-Q5 — Its Eyes)**: Implies the `Eyes` slot carries highest humanity and narrative weight when cornered or wounded.
 - **Wild vs. Summoned Lore**: Wild vessels scavenge trench bone and flora; Summoned vessels form from Echo-marrow at reliquary shrines without fresh human conscription.
+
+## Round 4: Protagonist and companions (2026-12-02, canonVersion: 5) [LOCKED]
+- **Protagonist (R4-Q1 = D)**: Fully custom (player-named). Exiled from the megacity surface for a crime. Temperament: blunt, truth-seeking, low tolerance for concealment.
+- **Inciting situation (R4-Q2 = B)**: Exile — cast out from the megacity surface for a crime.
+- **Companions (R4-Q3 = A,C,E)**: Rival, Scholar-Healer, Trickster — all attractive females, romance/love-interest threads available.
+- **Dialogue agency (R4-Q4 = B)**: Choices that set flags (branch later).
+- **Probe (R4-Q5 = B)**: Demand the truth — protagonist is blunt and truth-seeking; mentor arc centers on forced disclosure and broken trust.
+
+## Round 5: Conflict, factions, and summoning lore (2026-12-02, canonVersion: 5) [UNLOCKED]
+- Pending user interview.
+

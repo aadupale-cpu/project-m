@@ -1,0 +1,51 @@
+{
+  "canonVersion": 5,
+  "tag": "LOCKED",
+  "round": 4,
+  "protagonist": {
+    "type": "fully-custom",
+    "naming": "player-named",
+    "backstory": "fixed",
+    "incitingSituation": "exile",
+    "temperament": "blunt, truth-seeking, low tolerance for concealment",
+    "role": "exiled from megacity surface for a crime; descends into erased catacomb sector to uncover truth of first human conversions"
+  },
+  "companions": [
+    {
+      "name": "The Rival",
+      "archetype": "rival",
+      "role": "competes for the same relics",
+      "romance": true,
+      "gender": "female",
+      "want": "to claim the splinters first",
+      "flaw": "ruthless opportunism",
+      "speech": "sharp, clipped, competitive",
+      "arc": "from rival to uneasy ally"
+    },
+    {
+      "name": "The Scholar-Healer",
+      "archetype": "scholar-healer",
+      "role": "studies and patches vessels",
+      "romance": true,
+      "gender": "female",
+      "want": "to understand the once-human origin of war-homunculi",
+      "flaw": "obsessive curiosity",
+      "speech": "precise, clinical, soft",
+      "arc": "from detached academic to committed caregiver"
+    },
+    {
+      "name": "The Trickster",
+      "archetype": "trickster",
+      "role": "steals, scouts, and talks",
+      "romance": true,
+      "gender": "female",
+      "want": "freedom from the megacity's graft-system",
+      "flaw": "cannot resist a con",
+      "speech": "glib, evasive, witty",
+      "arc": "from self-serving scoundrel to loyal friend"
+    }
+  ],
+  "dialogueAgency": "choices-that-set-flags",
+  "mentorProbe": "demand-the-truth",
+  "mentorProbeImplication": "protagonist is blunt and truth-seeking; mentor arc centers on forced disclosure and broken trust"
+}

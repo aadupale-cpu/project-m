@@ -1,5 +1,5 @@
 {
-  "canonVersion": 4,
+  "canonVersion": 5,
   "compiledAt": "2026-12-02",
   "sections": [
     "pitch",
@@ -7,6 +7,7 @@
     "rating",
     "inspirations",
     "world",
-    "creatures"
+    "creatures",
+    "cast"
   ]
 }

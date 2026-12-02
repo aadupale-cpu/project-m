@@ -1,6 +1,6 @@
 # Story Bible
 
-canonVersion: 4
+canonVersion: 5
 
 Tags: [LOCKED] user-approved. [AGENT-CHOICE] decided by the agent on request. [PARKED] revisit later. [PLACEHOLDER] temporary content.
 
@@ -44,6 +44,11 @@ Name, want, method, face, relationship to the player.
 ## Cast
 One voice card each: name, role, want, flaw, speech pattern, arc.
 
+- **Protagonist** — Fully custom (player-named). Exiled from the megacity surface for a crime. Descends into the erased catacomb sector to uncover the truth of the first human conversions. Temperament: blunt, truth-seeking, low tolerance for concealment.
+- **Companion: The Rival** — Competes for the same relics. Attractive female, romance thread available. Wants: to claim the splinters first. Flaw: ruthless opportunism. Speech: sharp, clipped, competitive. Arc: from rival to uneasy ally.
+- **Companion: The Scholar-Healer** — Studies and patches vessels. Attractive female, romance thread available. Wants: to understand the once-human origin of war-homunculi. Flaw: obsessive curiosity. Speech: precise, clinical, soft. Arc: from detached academic to committed caregiver.
+- **Companion: The Trickster** — Steals, scouts, and talks. Attractive female, romance thread available. Wants: freedom from the megacity's graft-system. Flaw: cannot resist a con. Speech: glib, evasive, witty. Arc: from self-serving scoundrel to loyal friend.
+
 ## Creatures
 `[AGENT-CHOICE]` (Round 3 locked by agent per user `"surprise me"`; any item can be edited later):
 - **Six Organ-Class Castes (`R3-Q1`)**:
@@ -70,7 +75,6 @@ Outline per chapter: goal, set piece, boss, reveal, rewards.
 ## Glossary
 
 ## Open questions
-- Protagonist origin, inciting descent motive, companion archetypes, and dialogue agency (Round 4).
 - Antagonist structure, megacity/catacomb factions, and summoning shrine costs (Round 5).
 
 ## Change log
@@ -78,3 +82,4 @@ Outline per chapter: goal, set piece, boss, reveal, rewards.
 - 2026-12-02 | canonVersion 2 | Locked Round 2 (World premise): year 3337 biotech megacity-catacombs, once-human modular war-homunculi, mandatory wartime grafting, unexpected returned-Messiah relic war, and 5C [AGENT-CHOICE] dark catacomb descent.
 - 2026-12-02 | canonVersion 3 | Revised visual direction per user PDF: 2.5D HD-2D neo-pixel isometric arenas + 3/4 isometric chunky chibi modular creatures (see docs/ART_BIBLE.md).
 - 2026-12-02 | canonVersion 4 | Locked Round 3 (Creatures & classes) via [AGENT-CHOICE]: 6 organ-class castes (Ichor, Pyre, Spore, Nerve, Marrow, Choir), porcelain-plush chibi + human-vestige design, clinical-folk compound names, Splinters of the Returned legendaries, and Eyes emotional anchor.
+- 2026-12-02 | canonVersion 5 | Locked Round 4 (Protagonist & companions): fully custom exiled protagonist; companions Rival + Scholar-Healer + Trickster (all attractive females, romance threads); dialogue agency = flag-setting choices; probe = demand the truth about mentor.

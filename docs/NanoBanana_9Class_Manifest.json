@@ -1,0 +1,81 @@
+{
+  "manifestVersion": 1,
+  "generatedBy": "tools/generate-godot-parts.mjs + tools/generate-godot-presets.mjs",
+  "target": "godot 4.7.2 Mono (.NET 10) offline data pipeline",
+  "canonVersion": 4,
+  "content": {
+    "classes": {
+      "total": 9,
+      "basic": 6,
+      "rare": 3,
+      "basicClassIds": ["Class_01", "Class_02", "Class_03", "Class_04", "Class_05", "Class_06"],
+      "rareClassIds": ["Class_07", "Class_08", "Class_09"],
+      "rarePartReuseMap": {
+        "Class_07_Cyber": "Class_01",
+        "Class_08_Nox": "Class_02",
+        "Class_09_Lux": "Class_03"
+      },
+      "entries": [
+        { "classId": "Class_01", "name": "Aerial", "type": "Basic", "baseStats": { "hp": 145, "speed": 31, "power": 31, "guard": 29, "focus": 25 } },
+        { "classId": "Class_02", "name": "Dragon", "type": "Basic", "baseStats": { "hp": 140, "speed": 31, "power": 34, "guard": 26, "focus": 25 } },
+        { "classId": "Class_03", "name": "Marine", "type": "Basic", "baseStats": { "hp": 161, "speed": 30, "power": 32, "guard": 30, "focus": 24 } },
+        { "classId": "Class_04", "name": "Fauna", "type": "Basic", "baseStats": { "hp": 136, "speed": 35, "power": 30, "guard": 25, "focus": 25 } },
+        { "classId": "Class_05", "name": "Flora", "type": "Basic", "baseStats": { "hp": 161, "speed": 28, "power": 33, "guard": 34, "focus": 24 } },
+        { "classId": "Class_06", "name": "Insectoid", "type": "Basic", "baseStats": { "hp": 141, "speed": 31, "power": 32, "guard": 26, "focus": 28 } },
+        { "classId": "Class_07", "name": "Cyber", "type": "Rare", "baseStats": { "hp": 145, "speed": 31, "power": 31, "guard": 29, "focus": 25 }, "paletteVariant": 1, "hasRareShiny": true, "partReuseClass": "Class_01" },
+        { "classId": "Class_08", "name": "Nox", "type": "Rare", "baseStats": { "hp": 140, "speed": 31, "power": 34, "guard": 26, "focus": 25 }, "paletteVariant": 1, "hasRareShiny": true, "partReuseClass": "Class_02" },
+        { "classId": "Class_09", "name": "Lux", "type": "Rare", "baseStats": { "hp": 161, "speed": 30, "power": 32, "guard": 30, "focus": 24 }, "paletteVariant": 1, "hasRareShiny": true, "partReuseClass": "Class_03" }
+      ]
+    },
+    "bodies": {
+      "total": 23,
+      "ids": [ "body_01", "body_02", "body_03", "body_04", "body_05", "body_06", "body_07", "body_08", "body_09", "body_10", "body_11", "body_12", "body_13", "body_14", "body_15", "body_16", "body_17", "body_18", "body_19", "body_20", "body_21", "body_22", "body_23" ],
+      "assets": "godot/Assets/bodies/{id}.png",
+      "data": "godot/Data/bodies/{id}.tres"
+    },
+    "parts": {
+      "total": 216,
+      "perSlot": 36,
+      "slots": [ "eyes", "ears", "mouth", "horn", "back", "tail" ],
+      "classes": 6,
+      "variantsPerClass": 6,
+      "idPattern": "{slot}_c{c:D2}_v{v:D2}",
+      "cRange": [1, 6],
+      "vRange": [1, 6],
+      "assets": "godot/Assets/parts/{slot}/{id}.png",
+      "data": "godot/Data/parts/{slot}/{id}.tres"
+    },
+    "pureArchetypes": {
+      "total": 54,
+      "perClass": 6,
+      "idPattern": "pure_{i:D2}",
+      "range": [1, 54],
+      "data": "godot/Data/presets/pure_{i:D2}.tres",
+      "classCoverage": {
+        "Class_01": [1, 6],
+        "Class_02": [7, 12],
+        "Class_03": [13, 18],
+        "Class_04": [19, 24],
+        "Class_05": [25, 30],
+        "Class_06": [31, 36],
+        "Class_07": [37, 42],
+        "Class_08": [43, 48],
+        "Class_09": [49, 54]
+      },
+      "bodyCoverage": "all 23 bodies (body_01..body_23)"
+    },
+    "rareShiny": {
+      "appliesTo": ["Class_07", "Class_08", "Class_09"],
+      "paletteVariant": 1,
+      "shinyFields": ["HexOutlineShiny", "HexShadowShiny", "HexPrimaryShiny", "HexHighlightShiny", "HexBellyShiny", "HexSecondaryShiny"],
+      "description": "Rare classes have no dedicated part graphics; they reuse basic-class part alleles via BasicClassIndexForParts() and get distinct Rare Shiny color palettes in the modular shader."
+    },
+    "offline": true,
+    "zeroExternalIP": true,
+    "checksums": {
+      "uniqueBodyMd5": 23,
+      "uniquePartMd5": 216,
+      "uniquePartSilhouetteMd5": 216
+    }
+  }
+}

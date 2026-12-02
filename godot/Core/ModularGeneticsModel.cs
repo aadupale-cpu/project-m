@@ -94,7 +94,10 @@ public sealed record ModularGenomeData(
 
     public int CountMatchingClassParts()
     {
-        string clsToken = $"_c{CreatureClass.Dominant[^2..]}_";
+        // Rare classes reuse basic-class part graphics, so map Class_07/08/09 to their
+        // part-source basic class (Class_01/02/03) before matching against part IDs.
+        int basicClassNum = ClassCatalog.BasicClassIndexForParts(CreatureClass.Dominant);
+        string clsToken = $"_c{basicClassNum:D2}_";
         int count = 0;
         foreach (PartSlotKind slot in Enum.GetValues<PartSlotKind>())
         {
@@ -144,41 +147,45 @@ public static class ModularCreatureGenerator
     }
 
     /// <summary>
-    /// Creates one of the 36 canonical Pure Archetypes (pureIndex 1..36).
-    /// 6 presets per class (Class_01..Class_06), matching set_index 1..6 across all 6 part slots,
+    /// Creates one of the 54 canonical Pure Archetypes (pureIndex 1..54).
+    /// 6 presets per class (Class_01..Class_09), matching set_index 1..6 across all 6 part slots,
     /// with pure homozygous genetics (D == R1 == R2) on all 8 loci.
+    /// Rare classes (Class_07..Class_09) reuse part graphics from their mapped basic class.
     /// </summary>
     public static ModularGenomeData CreatePureArchetype(int pureIndex)
     {
-        if (pureIndex < 1 || pureIndex > 36)
-            throw new ArgumentOutOfRangeException(nameof(pureIndex), "pureIndex must be 1..36");
+        if (pureIndex < 1 || pureIndex > 54)
+            throw new ArgumentOutOfRangeException(nameof(pureIndex), "pureIndex must be 1..54");
 
         int zeroBased = pureIndex - 1;
-        int classIdx = zeroBased / 6; // 0..5
-        int classNum = classIdx + 1;  // 1..6
+        int classIdx = zeroBased / 6; // 0..8
+        int classNum = classIdx + 1;  // 1..9
         int setIndex = (zeroBased % 6) + 1; // 1..6
 
         string classId = $"Class_{classNum:D2}";
         string bodyId = GetPureBodyId(classIdx, setIndex);
 
+        // Rare classes reuse part graphics from their mapped basic class (Class_01/02/03).
+        int partClassNum = ClassCatalog.BasicClassIndexForParts(classId);
+
         return new ModularGenomeData(
             GenomeId: $"pure_{pureIndex:D2}",
             CreatureClass: GeneLocus.Pure(classId),
             Body: GeneLocus.Pure(bodyId),
-            Eyes: GeneLocus.Pure(FormatPartId(PartSlotKind.Eyes, classNum, setIndex)),
-            Ears: GeneLocus.Pure(FormatPartId(PartSlotKind.Ears, classNum, setIndex)),
-            Mouth: GeneLocus.Pure(FormatPartId(PartSlotKind.Mouth, classNum, setIndex)),
-            Horn: GeneLocus.Pure(FormatPartId(PartSlotKind.Horn, classNum, setIndex)),
-            Back: GeneLocus.Pure(FormatPartId(PartSlotKind.Back, classNum, setIndex)),
-            Tail: GeneLocus.Pure(FormatPartId(PartSlotKind.Tail, classNum, setIndex)),
+            Eyes: GeneLocus.Pure(FormatPartId(PartSlotKind.Eyes, partClassNum, setIndex)),
+            Ears: GeneLocus.Pure(FormatPartId(PartSlotKind.Ears, partClassNum, setIndex)),
+            Mouth: GeneLocus.Pure(FormatPartId(PartSlotKind.Mouth, partClassNum, setIndex)),
+            Horn: GeneLocus.Pure(FormatPartId(PartSlotKind.Horn, partClassNum, setIndex)),
+            Back: GeneLocus.Pure(FormatPartId(PartSlotKind.Back, partClassNum, setIndex)),
+            Tail: GeneLocus.Pure(FormatPartId(PartSlotKind.Tail, partClassNum, setIndex)),
             ColorHarmony: ColorHarmonyKind.ClassUnified
         );
     }
 
     public static IReadOnlyList<ModularGenomeData> CreateAllPureArchetypes()
     {
-        var list = new List<ModularGenomeData>(36);
-        for (int i = 1; i <= 36; i++)
+        var list = new List<ModularGenomeData>(54);
+        for (int i = 1; i <= 54; i++)
             list.Add(CreatePureArchetype(i));
         return list;
     }
@@ -272,11 +279,11 @@ public static class ModularCreatureGenerator
         if (!string.IsNullOrWhiteSpace(forcedClassId) &&
             forcedClassId.StartsWith("Class_", StringComparison.Ordinal) &&
             int.TryParse(forcedClassId.AsSpan(6), out int parsed) &&
-            parsed >= 1 && parsed <= 6)
+            parsed >= 1 && parsed <= 9)
         {
             return parsed;
         }
-        return rng.NextInt(1, 6);
+        return rng.NextInt(1, 9);
     }
 
     private static string RollClassId(RngStream rng, int domClassNum, GenomeRollMode mode, double affinityWeight)
@@ -285,17 +292,26 @@ public static class ModularCreatureGenerator
             return $"Class_{domClassNum:D2}";
         if (mode == GenomeRollMode.WeightedClass && rng.Next() < Math.Clamp(affinityWeight, 0.0, 1.0))
             return $"Class_{domClassNum:D2}";
-        return $"Class_{rng.NextInt(1, 6):D2}";
+        return $"Class_{rng.NextInt(1, 9):D2}";
     }
 
     private static string RollPartAllele(
         RngStream rng, PartSlotKind slot, int domClassNum, GenomeRollMode mode, double affinityWeight)
     {
+        // Rare classes (7-9) don't have dedicated part graphics; roll from basic classes (1-6).
+        int partClassNum = domClassNum switch
+        {
+            7 => 1,
+            8 => 2,
+            9 => 3,
+            _ => domClassNum,
+        };
+
         int classNum = mode switch
         {
-            GenomeRollMode.PureClass => domClassNum,
+            GenomeRollMode.PureClass => partClassNum,
             GenomeRollMode.WeightedClass => rng.Next() < Math.Clamp(affinityWeight, 0.0, 1.0)
-                ? domClassNum
+                ? partClassNum
                 : rng.NextInt(1, 6),
             _ => rng.NextInt(1, 6),
         };

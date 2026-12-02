@@ -1,0 +1,13 @@
+{
+  "classes": 9,
+  "bodies": 23,
+  "partsPerSlot": 36,
+  "totalParts": 216,
+  "archetypes": 54,
+  "rareClasses": [
+    "Class_07",
+    "Class_08",
+    "Class_09"
+  ],
+  "rareShinyPaletteVariant": 1
+}

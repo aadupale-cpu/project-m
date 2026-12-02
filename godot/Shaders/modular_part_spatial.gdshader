@@ -18,6 +18,15 @@ uniform vec4 highlight_color : source_color = vec4(0.580, 0.886, 0.957, 1.0);
 uniform vec4 belly_color : source_color = vec4(0.973, 0.941, 0.855, 1.0);
 uniform vec4 secondary_color : source_color = vec4(0.463, 0.925, 1.000, 1.0);
 
+// Rare Shiny palette (PaletteVariant == 1 for Class_07/08/09). Enabled per-material via use_shiny_palette.
+uniform bool use_shiny_palette = false;
+uniform vec4 outline_color_shiny : source_color = vec4(0.110, 0.118, 0.149, 1.0);
+uniform vec4 shadow_color_shiny : source_color = vec4(0.165, 0.361, 0.541, 1.0);
+uniform vec4 primary_color_shiny : source_color = vec4(0.298, 0.682, 0.847, 1.0);
+uniform vec4 highlight_color_shiny : source_color = vec4(0.580, 0.886, 0.957, 1.0);
+uniform vec4 belly_color_shiny : source_color = vec4(0.973, 0.941, 0.855, 1.0);
+uniform vec4 secondary_color_shiny : source_color = vec4(0.463, 0.925, 1.000, 1.0);
+
 uniform float rim_strength : hint_range(0.0, 1.0) = 0.42;
 uniform float flash_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float opacity : hint_range(0.0, 1.0) = 1.0;
@@ -61,17 +70,23 @@ void vertex() {
 	}
 }
 
-vec3 remap_luma(float luma) {
+vec3 remap_luma(float luma, bool shiny) {
+	vec4 oc = shiny ? outline_color_shiny : outline_color;
+	vec4 sc = shiny ? shadow_color_shiny : shadow_color;
+	vec4 pc = shiny ? primary_color_shiny : primary_color;
+	vec4 hc = shiny ? highlight_color_shiny : highlight_color;
+	vec4 bc = shiny ? belly_color_shiny : belly_color;
+
 	if (luma < 0.42) {
 		float t = clamp((luma - 0.16) / 0.26, 0.0, 1.0);
-		return mix(shadow_color.rgb, primary_color.rgb, t);
+		return mix(sc.rgb, pc.rgb, t);
 	}
 	if (luma < 0.72) {
 		float t = clamp((luma - 0.42) / 0.30, 0.0, 1.0);
-		return mix(primary_color.rgb, highlight_color.rgb, t);
+		return mix(pc.rgb, hc.rgb, t);
 	}
 	float t = clamp((luma - 0.72) / 0.18, 0.0, 1.0);
-	return mix(highlight_color.rgb, belly_color.rgb, t);
+	return mix(hc.rgb, bc.rgb, t);
 }
 
 void fragment() {
@@ -93,14 +108,15 @@ void fragment() {
 	vec3 base_rgb = tex.rgb;
 	if (enable_palette_swap > 0.5) {
 		if (luma < 0.20 && chroma < 0.15) {
-			base_rgb = outline_color.rgb;
+			base_rgb = (use_shiny_palette ? outline_color_shiny : outline_color).rgb;
 		} else if (luma > 0.92 && chroma < 0.12) {
 			base_rgb = tex.rgb; // preserve crisp white eye glints
 		} else if (srgb.r > 0.52 && srgb.b > 0.48 && srgb.g < 0.35) {
 			// Magenta template pixels (ACCENT / ACCENT_DARK) adopt secondary class accent tint
-			base_rgb = mix(secondary_color.rgb * 0.65, secondary_color.rgb * 1.12, clamp((luma - 0.25) / 0.45, 0.0, 1.0));
+			vec4 sc = use_shiny_palette ? secondary_color_shiny : secondary_color;
+			base_rgb = mix(sc.rgb * 0.65, sc.rgb * 1.12, clamp((luma - 0.25) / 0.45, 0.0, 1.0));
 		} else if (chroma < 0.22) {
-			base_rgb = remap_luma(luma);
+			base_rgb = remap_luma(luma, use_shiny_palette);
 		}
 	}
 

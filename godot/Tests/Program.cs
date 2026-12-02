@@ -34,7 +34,7 @@ internal static class Program
     {
         Assert(reg.Meta.CanonVersion == 4, $"Expected canonVersion 4, got {reg.Meta.CanonVersion}");
         Assert(reg.FramesById.Count == 6, "Expected 6 frames");
-        Assert(reg.PartsById.Count == 36, "Expected 36 parts");
+        Assert(reg.PartsById.Count == 36, "Expected 36 combat parts");
         Assert(reg.CardsById.Count == 24, "Expected 24 cards");
         Assert(reg.PassivesById.Count == 12, "Expected 12 passives");
 
@@ -145,10 +145,10 @@ internal static class Program
 
     private static void TestModularRigSpecs()
     {
-        Assert(ClassCatalog.All.Count == 6, $"Expected 6 classes, got {ClassCatalog.All.Count}");
+        Assert(ClassCatalog.All.Count == 9, $"Expected 9 classes, got {ClassCatalog.All.Count}");
         foreach (ClassSpec cls in ClassCatalog.All)
         {
-            Assert(cls.AdvantageMults.Count == 6, $"Expected 6 directional multipliers for {cls.ClassId}");
+            Assert(cls.AdvantageMults.Count == 9, $"Expected 9 directional multipliers for {cls.ClassId}");
             Assert(Math.Abs(cls.AdvantageMults[cls.ClassId] - 1.10f) < 1e-5f, $"Same-class mult mismatch for {cls.ClassId}");
         }
 
@@ -169,7 +169,7 @@ internal static class Program
             Assert(eyes.Pz > 0f && mouth.Pz > eyes.Pz, $"Face sockets must separate forward on {body.BodyId}");
             Assert(horn.BasePriority > ears.BasePriority && eyes.BasePriority > horn.BasePriority, $"Invalid priority on {body.BodyId}");
         }
-        Console.WriteLine("[OK] ClassCatalog (6 classes) & BodySocketCatalog (23 calibrated 3D socket configs)");
+        Console.WriteLine("[OK] ClassCatalog (9 classes) & BodySocketCatalog (23 calibrated 3D socket configs)");
     }
 
     private static (int Width, int Height) ReadPngSize(byte[] bytes)
@@ -253,7 +253,7 @@ internal static class Program
     private static void TestPureArchetypesAndRandomizer(string godotDir)
     {
         IReadOnlyList<ModularGenomeData> pures = ModularCreatureGenerator.CreateAllPureArchetypes();
-        Assert(pures.Count == 36, $"Expected 36 pure archetypes, got {pures.Count}");
+        Assert(pures.Count == 54, $"Expected 54 pure archetypes, got {pures.Count}");
         var coveredBodies = new HashSet<string>(StringComparer.Ordinal);
 
         for (int i = 0; i < pures.Count; i++)
@@ -294,7 +294,7 @@ internal static class Program
             offClassParts += 6 - h.CountMatchingClassParts();
         }
         Assert(offClassParts > 40, $"FullHybrid should produce cross-class parts, got {offClassParts}");
-        Console.WriteLine("[OK] 36 Pure Archetypes (.tres + 23/23 bodies) & Deterministic ModularCreatureGenerator");
+        Console.WriteLine("[OK] 54 Pure Archetypes (.tres + 23/23 bodies) & Deterministic ModularCreatureGenerator");
     }
 
     private static void TestMendelianBreeding()

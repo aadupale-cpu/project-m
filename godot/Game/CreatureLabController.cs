@@ -12,7 +12,7 @@ namespace ProjectMenagerie.Game;
 /// <summary>
 /// Interactive 3D Creature Lab & Mendelian Breeding Sandbox:
 /// - Free 3D orbit/zoom camera + 4 perspective presets + 3 billboard modes
-/// - 36 Pure Archetypes browser, 23-body / 216-part live swapper, deterministic randomizer
+/// - 54 Pure Archetypes browser (6 per 9 classes), 23-body / 216-part live swapper, deterministic randomizer
 /// - Parent A / Parent B Mendelian Punnett-square probability preview + live breeding
 /// - 8-locus D/R1/R2 inspector + compiled 6-card battle deck readout
 /// </summary>
@@ -355,18 +355,18 @@ public partial class CreatureLabController : Node3D
         var col = new VBoxContainer();
         col.AddThemeConstantOverride("separation", 7);
 
-        AddSectionHeading(col, "36 PURE ARCHETYPES");
+        AddSectionHeading(col, "54 PURE ARCHETYPES (9 Classes)");
         var pureRow = new HBoxContainer();
         pureRow.AddThemeConstantOverride("separation", 6);
         Button prevPure = UiHelper.MakeButton("◀ Prev", new Color("253042"), new Color("74a6d8"), 13);
         prevPure.CustomMinimumSize = new Vector2(96, 34);
-        prevPure.Pressed += () => SelectPure(_pureIndex <= 1 ? 36 : _pureIndex - 1);
+        prevPure.Pressed += () => SelectPure(_pureIndex <= 1 ? 54 : _pureIndex - 1);
         Button nextPure = UiHelper.MakeButton("Next ▶", new Color("253042"), new Color("74a6d8"), 13);
         nextPure.CustomMinimumSize = new Vector2(96, 34);
-        nextPure.Pressed += () => SelectPure(_pureIndex >= 36 ? 1 : _pureIndex + 1);
+        nextPure.Pressed += () => SelectPure(_pureIndex >= 54 ? 1 : _pureIndex + 1);
         Button rndPure = UiHelper.MakeButton("Pure #?", new Color("2e443c"), new Color("7cd4a6"), 13);
         rndPure.CustomMinimumSize = new Vector2(96, 34);
-        rndPure.Pressed += () => SelectPure((_pureIndex + 6) % 36 + 1);
+        rndPure.Pressed += () => SelectPure((_pureIndex + 6) % 54 + 1);
         pureRow.AddChild(prevPure); pureRow.AddChild(nextPure); pureRow.AddChild(rndPure);
         col.AddChild(pureRow);
 

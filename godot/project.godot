@@ -13,7 +13,7 @@ config_version=5
 config/name="Project Menagerie"
 config/description="Offline 2.5D HD-2D Biopunk Creature-Collecting Tactical RPG (Year 3337)"
 run/main_scene="res://Scenes/Main.tscn"
-config/features=PackedStringArray("4.7", "C#", "Forward Plus")
+config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
 

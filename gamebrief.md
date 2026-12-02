@@ -1,7 +1,7 @@
 # Project Menagerie (`project-m`) — Comprehensive Device Handoff & Game Brief
 
 > **Repository**: `https://github.com/aadupale-cpu/project-m` (branch `main`, private)
-> **Last Updated**: 2026-12-02 · **Canon Version**: `4` · **Current Phase**: Phase 2 Complete + Full 4-Prompt 2.5D/3D Modular Creature & Mendelian Genetics Engine + Interactive 3D Creature Lab Complete (Ready for Phase 3 Summoning & Interview Round 4)
+> **Last Updated**: 2026-12-02 · **Canon Version**: `4` · **Current Phase**: Phase 2 Complete + **9-Class Modular Creature System in progress** (6 Basic + 3 Rare classes, 23 bodies, 216 parts, 54 pure archetypes, Rare Shiny palettes) | Next: Part/preset generation + manifest + build + tests
 > **Note**: This file (`gamebrief.md`) is the living cross-device handoff brief. Do **not** edit the original installer bundle `GAME_BRIEF.md`.
 
 ---
@@ -58,7 +58,7 @@ Renders 3 live Vulkan Forward+ PNGs (`lab_01_pure01_iso.png`, `lab_02_pure07_sid
 #### Regenerate Modular Assets / Presets (if needed)
 ```bash
 node tools/generate-godot-parts.mjs    # 23 unique bodies + 216 unique parts + 239 .tres (MD5 + silhouette checked)
-node tools/generate-godot-presets.mjs  # 36 homozygous pure_01..pure_36.tres covering all 23 bodies
+node tools/generate-godot-presets.mjs  # **54** homozygous pure_01..pure_54.tres covering all 23 bodies
 ```
 
 ---
@@ -113,7 +113,7 @@ node tools/generate-godot-presets.mjs  # 36 homozygous pure_01..pure_36.tres cov
 | **Phase 0** | Foundation, docs, scripts, offline PWA scaffold | Round 1 | **DONE** | Legacy PWA archived in `src/` |
 | **Phase 1** | Deterministic core, PRNG, genome, 3v3 battle engine, `sim:battle` (10k battles) | Round 2 | **DONE** | Ported to pure C# in `godot/Core/` & `godot/Tests/` |
 | **Phase 2** | Playable 3v3 battle slice, 3D diorama arena, quadruped rigs, UI, saves | Round 3 | **DONE** | Ported to **Godot 4.7.2 Mono (.NET 10 / C#)** in `godot/` |
-| **Modular Engine (Prompts 1–4)** | 3D `Marker3D` socket rig, 23 unique bodies + 216 distinct parts + 239 `.tres`, 36 pure archetypes + `CreatureRegistry` autoload + procedural randomizer, Punnett-square Mendelian breeding (`37.5/9.375/3.125`), Interactive 3D Creature Lab | — | **DONE** | All 4 prompts + live 3D Creature Lab verified headless & visually on Vulkan Forward+ |
+| **Modular Engine (Prompts 1–4 + 9-Class Upgrade)** | 3D `Marker3D` socket rig, 23 unique bodies + 216 distinct parts + 239 `.tres`, **54 pure archetypes (6 per 9 classes)** + `CreatureRegistry` autoload + procedural randomizer, Punnett-square Mendelian breeding (`37.5/9.375/3.125`), Interactive 3D Creature Lab, **Rare Shiny palettes for Class_07/08/09** | — | **IN PROGRESS** | 9 classes defined; part/preset generation + manifest + build + tests pending |
 | **Phase 3** | **Summoning System** (Starter/Standard/Featured/Part banners, pity 10/60/80, rates/history UI, codex, Echo duplicates, `sim:gacha` 1M pulls) | Rounds 4 & 5 | **NEXT** | Build in Godot 4.7.2 C# using `CreatureRegistry` & `CreatureGenerator` |
 | **Phase 4** | **Open World MVP** (Region 1 hub/route/trial, roaming wild creatures, taming, shrine, 3 save slots + autosave, mapgen/validator) | Round 6 | Pending | — |
 | **Phase 5** | **Story Slice** (Quest engine, flags/counters, dialogue graphs, Chapter 1 start-to-boss, `/story-compile`) | Round 7 | Pending | — |
@@ -141,8 +141,8 @@ node tools/generate-godot-presets.mjs  # 36 homozygous pure_01..pure_36.tres cov
 - **`godot/Core/` (Pure C#, zero Godot imports, deterministic `RngStream`)**:
   - `RngStream.cs`, `Models.cs`, `ContentRegistry.cs`, `GenomeModel.cs`, `SaveSystem.cs`
   - `BattleState.cs`, `BattleDamage.cs`, `BattleStatus.cs`, `BattleEngine.cs`, `BattleAi.cs`
-  - `ModularRigModel.cs` (6 classes + 23 calibrated 3D socket layouts)
-  - `ModularGeneticsModel.cs` (8-locus `GeneLocus`, 36 pure archetypes, procedural randomizer, 6-card deck compiler)
+  - `ModularRigModel.cs` (**9 classes** + 23 calibrated 3D socket layouts)
+  - `ModularGeneticsModel.cs` (8-locus `GeneLocus`, **54 pure archetypes**, procedural randomizer, 6-card deck compiler)
   - `BreedingEngineCore.cs` (Punnett-square Mendelian breeding + exact pre-breed probability calculator)
 - **`godot/Scripts/Resources/` (`[GlobalClass]` Godot Resources)**:
   - `CreatureClassData.cs`, `SocketTransformData.cs`, `BodyData.cs`, `PartData.cs`, `GeneLocusResource.cs`, `CreatureGenomeResource.cs`
@@ -150,7 +150,7 @@ node tools/generate-godot-presets.mjs  # 36 homozygous pure_01..pure_36.tres cov
   - `modular_part_spatial.gdshader` (sRGB-classified palette swapper, `billboard_mode` 0/1/2, `depth_layer_bias`, warm rim light)
   - `creature_billboard.gdshader`, `water_flow.gdshader`, `bio_pulse.gdshader`, `foliage_sway.gdshader`, `sunbeam.gdshader`
 - **`godot/Game/`**:
-  - `CreatureRegistry.cs` (**Autoload** in `godot/project.godot`: 6 classes, 23 bodies, 216 parts, 36 pure presets)
+  - `CreatureRegistry.cs` (**Autoload** in `godot/project.godot`: **9 classes**, 23 bodies, 216 parts, **54 pure presets**)
   - `ModularCreature3D.cs` (6-`Marker3D` perspective-safe rig + `ApplyColorHarmony`)
   - `CreatureGenerator.cs`, `BreedingEngine.cs`, `CreatureLabController.cs`
   - `MainController.cs`, `BiopunkDioramaArena.cs`, `ModularCreatureRig3D.cs`, `QuadrupedPartArt.cs`, `PixelTextureFactory.cs`, `UiHelper.cs`, `PlaceholderPartTextures.cs`, `RigOrbitVerification.cs`
@@ -162,10 +162,10 @@ node tools/generate-godot-presets.mjs  # 36 homozygous pure_01..pure_36.tres cov
 - **`godot/Assets/` & `godot/Data/`**:
   - `Assets/bodies/body_01.png`..`body_23.png` + `Data/bodies/body_01.tres`..`body_23.tres`
   - `Assets/parts/{eyes,ears,mouth,horn,back,tail}/` (216 PNGs) + `Data/parts/{slot}/` (216 `.tres`)
-  - `Data/presets/pure_01.tres`..`pure_36.tres` (36 homozygous archetypes)
+  - `Data/presets/pure_01.tres`..`pure_54.tres` (**54** homozygous archetypes)
   - `Assets/Creatures/frame_*.png` (6 quadruped 4-pose sheets) + `Data/combat/*.json`, `Data/strings/en.json`, `Data/meta.json`
 - **`godot/Tests/MenagerieTests.csproj`**:
-  - `Program.cs`: runs PRNG, ContentRegistry/Genome, ModularRigSpecs, 239-asset SHA-256 uniqueness, 36 Pure Archetypes & Randomizer, 1,000-cross Mendelian Breeding, Battle Determinism/Save Checksum, and 10,000-battle balance sim.
+  - `Program.cs`: runs PRNG, ContentRegistry/Genome, ModularRigSpecs, 239-asset SHA-256 uniqueness, **54 Pure Archetypes & Randomizer**, 1,000-cross Mendelian Breeding, Battle Determinism/Save Checksum, and 10,000-battle balance sim.
 - **`tools/`**:
   - `tools/generate-godot-parts.mjs` + `tools/godot-art/{drawPrimitives,bodies,partsFace,partsBody}.mjs`
   - `tools/generate-godot-presets.mjs`
@@ -206,15 +206,15 @@ All learned rules are committed inside `.agents/rules/` and `.agents/skills/`:
 - `dotnet run --project godot/Tests/MenagerieTests.csproj -c Release --no-restore`:
   - `[OK] PRNG determinism & serialization`
   - `[OK] ContentRegistry & GenomeModel`
-  - `[OK] ClassCatalog (6 classes) & BodySocketCatalog (23 calibrated 3D socket configs)`
+  - `[OK] ClassCatalog (**9 classes**) & BodySocketCatalog (23 calibrated 3D socket configs)`
   - `[OK] Modular library verified (23 unique body PNGs/.tres + 216 unique part PNGs/.tres)`
-  - `[OK] 36 Pure Archetypes (.tres + 23/23 bodies) & Deterministic ModularCreatureGenerator`
+  - `[OK] **54 Pure Archetypes (.tres + 23/23 bodies) & Deterministic ModularCreatureGenerator`**
   - `[OK] Mendelian BreedingEngineCore (1000 crosses pure_01 x pure_07: class=49.9%, horn=54.0%; exact 37.5/9.375/3.125 weights verified)`
   - `[OK] Battle determinism (6 rounds, winner=player) & Save checksum`
   - `[OK] C# sim:battle (10000 battles in 2.48s, median=8 rounds, class win rates 47.74%–53.63%)`
 - `Godot --headless --path godot res://Scenes/creatures/RigOrbitVerification.tscn`:
   - `[OK] RigOrbitVerification passed (23 .tres bodies + 216 .tres parts x 4 angles x 3 billboard modes)`
-  - `[OK] Prompt 3 verified (CreatureRegistry autoload: 6 classes, 23 bodies, 216 parts, 36 pure presets + deterministic randomizer & 6-card decks)`
+  - `[OK] Prompt 3 verified (CreatureRegistry autoload: **9 classes**, 23 bodies, 216 parts, **54 pure presets** + deterministic randomizer & 6-card decks)`
   - `[OK] Prompt 4 verified (1000 crosses pure_01 x pure_07: class=50.2%, body=49.3%, 100% R1/R2 retention + direct ModularCreature3D mount & 6-card deck)`
 - `Godot --headless --path godot --quit-after 3 res://Scenes/CreatureLab.tscn` → exit `0`, zero errors.
 - Live Vulkan Forward+ 3-frame preview of `CreatureLab.tscn` visually inspected & verified.

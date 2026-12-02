@@ -8,7 +8,7 @@ using System.Collections.Generic;
 namespace ProjectMenagerie.Game;
 
 /// <summary>
-/// Verification harness for Prompt 1: mounts all 23 body socket presets and 6 class palettes onto
+/// Verification harness for Prompt 1: mounts all 23 body socket presets and 9 class palettes onto
 /// ModularCreature3D.tscn while rotating/tilting Camera3D across side, isometric, rear, and top-down angles.
 /// </summary>
 public partial class RigOrbitVerification : Node3D
@@ -164,10 +164,10 @@ public partial class RigOrbitVerification : Node3D
         CreatureRegistry reg = CreatureRegistry.Instance
             ?? throw new InvalidOperationException("CreatureRegistry autoload missing!");
         reg.EnsureLoaded();
-        if (reg.ClassesById.Count != 6 || reg.BodiesById.Count != 23 || reg.PartsById.Count != 216 || reg.PurePresetsById.Count != 36)
+        if (reg.ClassesById.Count != 9 || reg.BodiesById.Count != 23 || reg.PartsById.Count != 216 || reg.PurePresetsById.Count != 54)
             throw new InvalidOperationException("CreatureRegistry counts invalid!");
 
-        for (int p = 1; p <= 36; p++)
+        for (int p = 1; p <= 54; p++)
         {
             string pureId = $"pure_{p:D2}";
             CreatureGenomeResource preset = reg.GetPurePreset(pureId);
@@ -205,7 +205,7 @@ public partial class RigOrbitVerification : Node3D
                 throw new InvalidOperationException($"Randomized creature deck expected 6 cards");
         }
 
-        GD.Print("[OK] Prompt 3 verified (CreatureRegistry autoload: 6 classes, 23 bodies, 216 parts, 36 pure presets + deterministic randomizer & 6-card decks)");
+        GD.Print("[OK] Prompt 3 verified (CreatureRegistry autoload: 9 classes, 23 bodies, 216 parts, 54 pure presets + deterministic randomizer & 6-card decks)");
 
         // Prompt 4 verification: Mendelian Punnett-square breeding (pure_01.tres x pure_07.tres x 1,000 crosses)
         CreatureGenomeResource pure01 = reg.GetPurePreset("pure_01");

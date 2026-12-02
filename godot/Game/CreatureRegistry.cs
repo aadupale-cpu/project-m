@@ -8,8 +8,8 @@ using System.Collections.Generic;
 namespace ProjectMenagerie.Game;
 
 /// <summary>
-/// Autoload singleton indexing all 6 CreatureClassData, 23 BodyData, 216 PartData,
-/// and 36 Pure CreatureGenomeResource archetypes from res://Data/.
+/// Autoload singleton indexing all 9 CreatureClassData (6 Basic + 3 Rare), 23 BodyData, 216 PartData,
+/// and 54 Pure CreatureGenomeResource archetypes from res://Data/.
 /// </summary>
 public partial class CreatureRegistry : Node
 {
@@ -106,7 +106,7 @@ public partial class CreatureRegistry : Node
             _partsBySlot[slot] = list;
         }
 
-        for (int p = 1; p <= 36; p++)
+        for (int p = 1; p <= 54; p++)
         {
             string pureId = $"pure_{p:D2}";
             string path = $"res://Data/presets/{pureId}.tres";

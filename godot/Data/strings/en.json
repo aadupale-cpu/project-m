@@ -66,5 +66,10 @@
   "lore.frame.frame_bloom": "Plump sprout cheeks carry wet sutures that smell of cellar rain.",
   "lore.frame.frame_gale": "Button-bright eyes track every heartbeat an instant too soon.",
   "lore.frame.frame_stone": "Box-shaped ossified ribs guard the cracked tag on its wrist.",
-  "lore.frame.frame_umbra": "Glass eyes reflect candlelight long after the lantern goes out."
+  "lore.frame.frame_umbra": "Glass eyes reflect candlelight long after the lantern goes out.",
+  "lore.cast.rival": "The Rival hunts splinters first. Clipped words, sharper blade. Romance thread available.",
+  "lore.cast.scholar-healer": "The Scholar-Healer studies once-human origins. Clinical precision, obsessive curiosity. Romance thread available.",
+  "lore.cast.trickster": "The Trickster steals, scouts, talks. Cannot resist a con. Romance thread available.",
+  "lore.protagonist.exile": "Cast from the megacity surface for a crime. Descends into erased catacomb sectors demanding truth.",
+  "lore.protagonist.temperament": "Blunt, truth-seeking, low tolerance for concealment."
 }

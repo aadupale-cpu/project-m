@@ -270,5 +270,12 @@ public partial class ModularCreature3D : Node3D
         mat.SetShaderParameter("highlight_color", cls.HighlightColor);
         mat.SetShaderParameter("belly_color", cls.BellyColor);
         mat.SetShaderParameter("secondary_color", cls.SecondaryColor);
+        mat.SetShaderParameter("use_shiny_palette", cls.PaletteVariant == 1);
+        mat.SetShaderParameter("outline_color_shiny", cls.OutlineColorShiny);
+        mat.SetShaderParameter("shadow_color_shiny", cls.ShadowColorShiny);
+        mat.SetShaderParameter("primary_color_shiny", cls.PrimaryColorShiny);
+        mat.SetShaderParameter("highlight_color_shiny", cls.HighlightColorShiny);
+        mat.SetShaderParameter("belly_color_shiny", cls.BellyColorShiny);
+        mat.SetShaderParameter("secondary_color_shiny", cls.SecondaryColorShiny);
     }
 }
