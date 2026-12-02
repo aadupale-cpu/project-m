@@ -1,35 +1,35 @@
 # Project State
 
-- Phase: 2 (battle slice verified; awaiting Round 3 answers & /phase-report)
-- canonVersion: 3
+- Phase: 2 (complete — ready for Phase 3)
+- canonVersion: 4
 - Last session: 2026-12-02
 
 ## Done
-- Updated art canon (`canonVersion: 3`) in `docs/ART_BIBLE.md` and `docs/STORY_BIBLE.md` for **2.5D HD-2D Neo-Pixel** visuals (`2:1` isometric diorama tiles, `3/4` isometric chunky chibi modular creatures, sel-out dark outlines, warm sunlit top-left + cool slate shadow contrast) and compiled `canonVersion=3` into `src/data/meta.json`, `src/data/story/world.json`, `src/data/story/.compiled`, and `src/core/saveSchema.ts`.
-- Built offline asset pipeline (`tools/process-assets.mjs` + `process-assets.d.mts`, `npm run process:assets`) and sliced `assets/raw/tiles_verdant_front.png` into 8 sprites (`sprite_00.png`..`sprite_07.png`) + `atlas.json` in `public/assets/processed/tiles/`.
-- Built procedural modular 64x64 pixel creature renderer (`src/game/pixelDraw.ts`, `creatureParts.ts`, `creatureRenderer.ts`) covering all 6 body frames, 6 part slots, 36 starter parts, 4 poses (`idle`, `stance`, `attack`, `cast`), and portrait rendering.
-- Built 2.5D HD-2D Phaser `BattleScene` (`src/game/isoArena.ts`, `battleVisuals.ts`, `BattleScene.ts`, `BootScene.ts`) and DOM tactical UI (`src/ui/teamSelect.ts`, `battleHud.ts`, `battleResult.ts`, `battleController.ts`) supporting Team Select (6 starter creatures, Easy/Normal/Hard AI), card targeting, live damage preview, Undo, Speed (`1x/2x/3x`), tactical grid toggle, Victory/Defeat result screen, and IndexedDB battle counter persistence.
-- Verified after final edits: `npm run check` (10 unit test files, 22 tests; typecheck; eslint; validate:data), `npm run sim:battle` (`10,000` battles in `2.77s`, median `8` rounds), `npm run build` (`25` entries, `1505.18 KiB`), `npm run test:e2e` (`4 passed (1.4m)` across desktop + phone viewports including `>= 30` FPS check), and `npm run test:offline` (`1 passed (11.8s)` with offline battle + IndexedDB save + reload and zero external requests).
+- Locked **Round 3 (Creatures and classes)** via `[AGENT-CHOICE]` (`canonVersion: 4`) in `docs/STORY_BIBLE.md`, `docs/INTERVIEW_LOG.md`, and `docs/DECISIONS.md`: six organ castes (`Ichor`, `Pyre`, `Spore`, `Nerve`, `Marrow`, `Choir`), porcelain-plush chibi shells preserving a human vestige, clinical-folk compound names (`Brine-Tot`, `Fever-Pup`, `Moss-Kin`, `Twitch-Pip`, `Marrow-Cub`, `Hymn-Doll`), `Splinters of the Returned` legendaries, and `Eyes` as the emotional anchor slot.
+- Wrote `research/03-modular-anatomy-creature-naming.md` (5 sources, Respect check, IP check, 5 Inspiration Cards feeding Rounds 4–5).
+- Compiled `canonVersion: 4` into `src/data/story/creatures.json`, `src/data/story/.compiled`, `src/data/story/world.json`, `src/data/meta.json`, `src/core/saveSchema.ts`, `src/data/combat/classes.json`, `src/data/combat/frames.json`, and 12 lore strings (`<= 140` chars) in `src/data/strings/en.json`.
+- Extended `tools/validate-data.ts` (`CreaturesLoreSchema` + `validateLoreKeys`) and added Team Select playable proof (`src/ui/teamSelect.ts`, `src/ui/styles.css`) showing organ castes and creature lore subtitles.
+- Verified all Phase 2 exit criteria on `canonVersion: 4`: `npm run check` (`10` test files, `22` tests; `68` strings, `3` placeholders, `canonVersion=4`), `npm run sim:battle` (`10,000` battles in `3.88s`, median `8` rounds, classes `48.36%–53.98%`), `npm run build` (`25` precache entries, `1506.43 KiB`, `dist/sw.js`), `npm run test:e2e` (`4 passed (1.4m)` incl. phone `>= 30` FPS), and `npm run test:offline` (`1 passed (13.9s)` zero external requests).
 
 ## In progress
-- Round 3 Story Interview (Creatures & classes) and `/phase-report` to formally close Phase 2.
+- Live `npm run preview` server running on `http://127.0.0.1:4173/` for browser playtesting.
 
 ## Next (max 5)
-1. Answer Interview Round 3 (Creatures and classes) so Round 3 canon can be locked and compiled.
-2. Run `/phase-report` for Phase 2 once Round 3 is locked (or generate a temporary placeholder report).
-3. Start Phase 3 (World & exploration): tilemap exploration, NPC dialogue, quests, and overworld traversal using the 2.5D HD-2D pipeline.
+1. Answer Interview **Round 4 (Protagonist and companions)** and **Round 5 (Conflict, factions, and summoning lore)** (or say "surprise me").
+2. Start **Phase 3 (Summoning)**: Starter/Standard/Featured/Part banners, pity counters, odds/history modal, skippable summon sequence, collection codex, duplicate-to-Echo conversion, star promotion, and `sim:gacha`.
 
 ## Open questions for the user
-- Round 3 (Creatures & classes): 6 biotech class themes, creature design language, naming style, and Legendary tier identity (or say "surprise me" to lock defaults with `[AGENT-CHOICE]`).
+- Any edits or overrides to Round 3 `[AGENT-CHOICE]` creature/class canon (`Ichor`/`Pyre`/`Spore`/`Nerve`/`Marrow`/`Choir`, `Brine-Tot`/`Fever-Pup`/`Moss-Kin`/`Twitch-Pip`/`Marrow-Cub`/`Hymn-Doll`, `Eyes` anchor).
+- Ready for Interview **Round 4 (Protagonist and companions)** for Phase 3.
 
 ## How to run
 - Dev server: `npm run dev`
-- Production preview (PWA active): `npm run build && npm run preview`
+- Production preview (PWA active): `npm run build && npm run preview` (`http://127.0.0.1:4173/`)
 - Asset processor: `npm run process:assets`
 - Checks (typecheck, lint, unit tests, data validation): `npm run check`
 - Battle balance sim (`10,000` battles): `npm run sim:battle`
-- E2E & Offline PWA tests (`BypassSandbox: true` on Windows): `npm run test:e2e`, `npm run test:offline`
+- E2E & Offline PWA tests (`BypassSandbox: true` on Windows, stop `vite preview` daemon first): `npm run test:e2e`, `npm run test:offline`
 
 ## Known issues
 - `git` is not on system PATH; invoked via `C:\Users\ASUS\AppData\Local\GitHubDesktop\app-3.7.1\resources\app\git\cmd\git.exe`.
-- Starter combat names/data (`src/data/combat/*.json`), `src/data/story/world.json`, and 3 keys in `src/data/meta.json` remain `[PLACEHOLDER]` until Round 3 and Round 10 canon locks.
+- Remaining `[PLACEHOLDER]` items: `src/data/combat/parts.json` (36 parts), `cards.json` (24 cards), `passives.json` (12 passives), `statuses.json` (7 statuses), `src/data/story/world.json`, and 3 keys in `src/data/meta.json` (`app.title`, `app.subtitle`, `phase0.previewNotice`).
