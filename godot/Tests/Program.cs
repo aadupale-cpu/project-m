@@ -172,25 +172,44 @@ internal static class Program
         Console.WriteLine("[OK] ClassCatalog (6 classes) & BodySocketCatalog (23 calibrated 3D socket configs)");
     }
 
-    private static void TestModularAssetsUniqueness(string godotDir)
+    private static (int Width, int Height) ReadPngSize(byte[] bytes)
     {
-        string bodiesAssetDir = Path.Combine(godotDir, "Assets", "bodies");
-        string bodiesDataDir = Path.Combine(godotDir, "Data", "bodies");
+        Assert(bytes.Length >= 24 && bytes[0] == 0x89 && bytes[1] == 0x50, "Invalid PNG header");
+        int w = (bytes[16] << 24) | (bytes[17] << 16) | (bytes[18] << 8) | bytes[19];
+        int h = (bytes[20] << 24) | (bytes[21] << 16) | (bytes[22] << 8) | bytes[23];
+        return (w, h);
+    }
+
+    private static void VerifyAssetPackDir(string assetRoot, string dataRoot, int scaleMult, string label)
+    {
+        string bodiesAssetDir = Path.Combine(assetRoot, "bodies");
+        string bodiesDataDir = Path.Combine(dataRoot, "bodies");
         var bodyHashes = new HashSet<string>(StringComparer.Ordinal);
         for (int i = 1; i <= 23; i++)
         {
             string id = $"body_{i:D2}";
             string pngPath = Path.Combine(bodiesAssetDir, $"{id}.png");
             string tresPath = Path.Combine(bodiesDataDir, $"{id}.tres");
-            Assert(File.Exists(pngPath), $"Missing body PNG: {pngPath}");
-            Assert(File.Exists(tresPath), $"Missing body .tres: {tresPath}");
-            string hash = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(pngPath)));
-            Assert(bodyHashes.Add(hash), $"Duplicate body PNG hash for {id}");
+            Assert(File.Exists(pngPath), $"Missing {label} body PNG: {pngPath}");
+            Assert(File.Exists(tresPath), $"Missing {label} body .tres: {tresPath}");
+            byte[] raw = File.ReadAllBytes(pngPath);
+            var (pw, ph) = ReadPngSize(raw);
+            Assert(pw == 64 * scaleMult && ph == 48 * scaleMult, $"Unexpected {label} body size {pw}x{ph} for {id}");
+            string hash = Convert.ToHexString(SHA256.HashData(raw));
+            Assert(bodyHashes.Add(hash), $"Duplicate {label} body PNG hash for {id}");
         }
 
-        string[] slots = { "eyes", "ears", "mouth", "horn", "back", "tail" };
+        var slotBaseSizes = new (string Slot, int W, int H)[]
+        {
+            ("eyes", 44, 24),
+            ("ears", 48, 32),
+            ("mouth", 28, 18),
+            ("horn", 40, 36),
+            ("back", 48, 38),
+            ("tail", 40, 40),
+        };
         int totalParts = 0;
-        foreach (string slot in slots)
+        foreach (var (slot, bw, bh) in slotBaseSizes)
         {
             var slotHashes = new HashSet<string>(StringComparer.Ordinal);
             for (int c = 1; c <= 6; c++)
@@ -198,18 +217,37 @@ internal static class Program
                 for (int v = 1; v <= 6; v++)
                 {
                     string id = $"{slot}_c0{c}_v0{v}";
-                    string pngPath = Path.Combine(godotDir, "Assets", "parts", slot, $"{id}.png");
-                    string tresPath = Path.Combine(godotDir, "Data", "parts", slot, $"{id}.tres");
-                    Assert(File.Exists(pngPath), $"Missing part PNG: {pngPath}");
-                    Assert(File.Exists(tresPath), $"Missing part .tres: {tresPath}");
-                    string hash = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(pngPath)));
-                    Assert(slotHashes.Add(hash), $"Duplicate part PNG hash in slot {slot}: {id}");
+                    string pngPath = Path.Combine(assetRoot, "parts", slot, $"{id}.png");
+                    string tresPath = Path.Combine(dataRoot, "parts", slot, $"{id}.tres");
+                    Assert(File.Exists(pngPath), $"Missing {label} part PNG: {pngPath}");
+                    Assert(File.Exists(tresPath), $"Missing {label} part .tres: {tresPath}");
+                    byte[] raw = File.ReadAllBytes(pngPath);
+                    var (pw, ph) = ReadPngSize(raw);
+                    Assert(pw == bw * scaleMult && ph == bh * scaleMult, $"Unexpected {label} {slot} size {pw}x{ph} for {id}");
+                    string hash = Convert.ToHexString(SHA256.HashData(raw));
+                    Assert(slotHashes.Add(hash), $"Duplicate {label} part PNG hash in slot {slot}: {id}");
                     totalParts++;
                 }
             }
         }
-        Assert(totalParts == 216, $"Expected 216 parts, got {totalParts}");
-        Console.WriteLine("[OK] Modular library verified (23 unique body PNGs/.tres + 216 unique part PNGs/.tres)");
+        Assert(totalParts == 216, $"Expected 216 {label} parts, got {totalParts}");
+    }
+
+    private static void TestModularAssetsUniqueness(string godotDir)
+    {
+        VerifyAssetPackDir(
+            Path.Combine(godotDir, "Assets"),
+            Path.Combine(godotDir, "Data"),
+            1,
+            "legacy-1x");
+        VerifyAssetPackDir(
+            Path.Combine(godotDir, "Assets", "pixel_style"),
+            Path.Combine(godotDir, "Data", "pixel_style"),
+            4,
+            "pixel-style-4x");
+        string manifestPath = Path.Combine(godotDir, "Data", "pixel_style", "mapping_manifest.json");
+        Assert(File.Exists(manifestPath), $"Missing pixel_style mapping manifest: {manifestPath}");
+        Console.WriteLine("[OK] Modular libraries verified (legacy 1x + pixel-style 4x: 23 unique bodies + 216 unique parts each)");
     }
 
     private static void TestPureArchetypesAndRandomizer(string godotDir)

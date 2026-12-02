@@ -133,6 +133,33 @@ public partial class RigOrbitVerification : Node3D
 
         GD.Print($"[OK] RigOrbitVerification passed ({swapCount} .tres bodies + {totalPartsLoaded} .tres parts x {angles.Length} angles x {modes.Length} billboard modes)");
 
+        // Verify remodeled 4x pixel_style .tres library as well
+        for (int b = 1; b <= 23; b++)
+        {
+            string bodyId = $"body_{b:D2}";
+            string psPath = $"res://Data/pixel_style/bodies/{bodyId}.tres";
+            var psBody = ResourceLoader.Load<BodyData>(psPath)
+                ?? throw new InvalidOperationException($"Failed to load pixel_style body {psPath}");
+            if (psBody.BodyTexture == null || psBody.BodyTexture.GetWidth() != 256)
+                throw new InvalidOperationException($"Expected 256px BodyTexture in {psPath}");
+        }
+        foreach (var (slot, folder) in slotNames)
+        {
+            for (int c = 1; c <= 6; c++)
+            {
+                for (int v = 1; v <= 6; v++)
+                {
+                    string partId = $"{folder}_c0{c}_v0{v}";
+                    string psPath = $"res://Data/pixel_style/parts/{folder}/{partId}.tres";
+                    var psPart = ResourceLoader.Load<PartData>(psPath)
+                        ?? throw new InvalidOperationException($"Failed to load pixel_style part {psPath}");
+                    if (psPart.PartTexture == null)
+                        throw new InvalidOperationException($"Missing PartTexture in {psPath}");
+                }
+            }
+        }
+        GD.Print("[OK] Pixel-Style 4x library verified (23 bodies + 216 parts)");
+
         // Prompt 3 verification: CreatureRegistry autoload, 36 Pure Archetypes, and CreatureGenerator
         CreatureRegistry reg = CreatureRegistry.Instance
             ?? throw new InvalidOperationException("CreatureRegistry autoload missing!");

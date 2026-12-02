@@ -116,6 +116,7 @@ public partial class ModularCreature3D : Node3D
     {
         EnsureNodeWiring();
         _bodyVisual.Texture = body.BodyTexture;
+        _bodyVisual.PixelSize = ComputeSlotPixelSize(body.BodyTexture, 64);
         _bodyVisual.Scale = body.BodyScale;
         _bodyVisual.SortingOffset = 0f;
         if (body.BodyTexture != null) _bodyMat.SetShaderParameter("sprite_tex", body.BodyTexture);
@@ -139,6 +140,7 @@ public partial class ModularCreature3D : Node3D
         Sprite3D spr = _partVisuals[part.Slot];
         ShaderMaterial mat = _partMats[part.Slot];
         spr.Texture = part.PartTexture;
+        spr.PixelSize = ComputeSlotPixelSize(part.PartTexture, GetLegacySlotRefWidth(part.Slot));
         spr.Position = part.PivotOffset;
         if (part.PartTexture != null) mat.SetShaderParameter("sprite_tex", part.PartTexture);
         mat.SetShaderParameter("enable_palette_swap", part.InheritClassPalette ? 1.0f : 0.0f);
@@ -146,6 +148,25 @@ public partial class ModularCreature3D : Node3D
         int basePrio = _basePriorities.GetValueOrDefault(part.Slot, 0);
         ApplyLayerPriority(part.Slot, basePrio, part.RenderPriorityOffset);
     }
+
+    private float ComputeSlotPixelSize(Texture2D? tex, int legacyRefWidth)
+    {
+        if (tex == null) return SpritePixelSize;
+        int w = tex.GetWidth();
+        if (w <= 0) return SpritePixelSize;
+        return SpritePixelSize * ((float)legacyRefWidth / w);
+    }
+
+    private static int GetLegacySlotRefWidth(PartData.PartSlot slot) => slot switch
+    {
+        PartData.PartSlot.Eyes => 44,
+        PartData.PartSlot.Ears => 48,
+        PartData.PartSlot.Mouth => 28,
+        PartData.PartSlot.Horn => 40,
+        PartData.PartSlot.Back => 48,
+        PartData.PartSlot.Tail => 40,
+        _ => 48,
+    };
 
     public void ApplyClassPalette(CreatureClassData classData)
     {
