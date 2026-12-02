@@ -1,10 +1,12 @@
 import './ui/styles.css';
 import rawStrings from './data/strings/en.json';
+import { loadStarterRegistry } from './data/combat/bundle';
 import { createEventBus, type AppEvents, type AppSettingsPayload } from './core/eventBus';
 import { createEmptySave } from './core/saveSchema';
 import { formatString, getString, isStringTable, type StringTable } from './core/strings';
 import { createGame } from './game/createGame';
 import { hasAnySave, loadSlot, saveSlot } from './save/db';
+import { mountBattleFlow } from './ui/battleController';
 import { createPwaUpdateBanner } from './ui/pwaUpdate';
 import { createSettingsModal } from './ui/settingsModal';
 import { createTitleOverlay, type TitleOverlayHandle } from './ui/titleOverlay';
@@ -47,6 +49,7 @@ async function bootstrap(): Promise<void> {
     throw new Error('Invalid string table: src/data/strings/en.json');
   }
   const strings = rawStrings;
+  const registry = loadStarterRegistry();
   const stageEl = document.getElementById('game-stage');
   const uiRoot = document.getElementById('ui-root');
   if (!stageEl || !uiRoot) {
@@ -78,6 +81,7 @@ async function bootstrap(): Promise<void> {
   });
 
   uiRoot.append(titleOverlay.element, pwaBanner.element, settingsModal.element);
+  mountBattleFlow({ uiRoot, strings, registry, bus, titleOverlay });
   createGame(stageEl, bus, prefersReduced);
 
   bus.on('ui:openSettings', () => settingsModal.open());

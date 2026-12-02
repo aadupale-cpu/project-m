@@ -16,7 +16,8 @@
     "test:offline": "playwright test --project=offline",
     "sim:battle": "tsx tools/sim-battle.ts",
     "sim:gacha": "tsx tools/sim-gacha.ts",
-    "sim:economy": "tsx tools/sim-economy.ts"
+    "sim:economy": "tsx tools/sim-economy.ts",
+    "process:assets": "node tools/process-assets.mjs"
   },
   "dependencies": {
     "idb": "8.0.4",

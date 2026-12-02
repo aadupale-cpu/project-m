@@ -1,7 +1,12 @@
+import type { AiTier } from './battle/ai';
+import type { BattleState } from './battle/state';
+
 export interface AppSettingsPayload {
   reducedMotion: boolean;
   largeText: boolean;
 }
+
+export type BattleSpeed = 1 | 2 | 3;
 
 export interface AppEvents {
   'scene:ready': { scene: string };
@@ -9,8 +14,26 @@ export interface AppEvents {
   'ui:continue': undefined;
   'ui:openSettings': undefined;
   'ui:settingsChanged': AppSettingsPayload;
+  'ui:openTeamSelect': undefined;
+  'ui:startBattle': { playerFrames: string[]; aiTier: AiTier };
+  'ui:quitToTitle': undefined;
   'save:updated': { hasSave: boolean; savedAt: number };
   'pwa:updateAvailable': undefined;
+  'battle:stateSync': { state: BattleState; aiTier: AiTier };
+  'battle:animateLog': {
+    fromState: BattleState;
+    toState: BattleState;
+    startLogIdx: number;
+    speed: BattleSpeed;
+  };
+  'battle:animationDone': undefined;
+  'battle:highlightTargets': {
+    validTargetUids: string[];
+    selectedTargetUid: string | null;
+  };
+  'battle:toggleGrid': { visible: boolean };
+  'battle:setSpeed': { speed: BattleSpeed };
+  'battle:unitClicked': { uid: string };
   [key: string]: unknown;
 }
 

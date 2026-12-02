@@ -1,41 +1,35 @@
 import Phaser from 'phaser';
 import type { AppEvents, EventBus } from '../core/eventBus';
-import { createPreviewCreature, type ChibiSpec } from './creaturePreview';
+import { createCreatureFromFrame } from '../core/genome';
+import { loadStarterRegistry } from '../data/combat/bundle';
+import { ensureCreatureTextures } from './creatureRenderer';
+import {
+  buildArenaConfig,
+  drawDioramaTerrain,
+  drawVolumetricBeams,
+  isoToScreen,
+  type IsoConfig,
+} from './isoArena';
 
-const PREVIEW_CREATURES: ChibiSpec[] = [
-  {
-    bodyColor: 0x7dcfa6,
-    bellyColor: 0xf7f1d6,
-    accentColor: 0xf2b84b,
-    crestKind: 'sprout',
-    mutationKind: 'stitches',
-    scale: 1,
-  },
-  {
-    bodyColor: 0x7dbfe8,
-    bellyColor: 0xf3f9fd,
-    accentColor: 0x4ca3d9,
-    crestKind: 'fin',
-    mutationKind: 'thirdEye',
-    scale: 0.92,
-  },
-  {
-    bodyColor: 0xf4a27e,
-    bellyColor: 0xfff3de,
-    accentColor: 0xf06d54,
-    crestKind: 'flame',
-    mutationKind: 'crackedHalo',
-    scale: 0.95,
-  },
-];
+interface DioramaActor {
+  sprite: Phaser.GameObjects.Sprite;
+  shadow: Phaser.GameObjects.Ellipse;
+  gx: number;
+  gy: number;
+  elev: number;
+}
+
+const TITLE_FRAMES = ['frame_tide', 'frame_ember', 'frame_umbra'] as const;
 
 export class TitleScene extends Phaser.Scene {
   private readonly bus: EventBus<AppEvents>;
   private reducedMotion: boolean;
-  private backdrop?: Phaser.GameObjects.Graphics;
-  private creatures: Phaser.GameObjects.Container[] = [];
+  private bgGraphics?: Phaser.GameObjects.Graphics;
+  private terrainGraphics?: Phaser.GameObjects.Graphics;
+  private actors: DioramaActor[] = [];
+  private props: { sprite: Phaser.GameObjects.Image; gx: number; gy: number; elev: number }[] = [];
+  private cfg?: IsoConfig;
   private elapsedMs = 0;
-  private unsubscribeSettings?: () => void;
 
   constructor(bus: EventBus<AppEvents>, initialReducedMotion: boolean) {
     super({ key: 'TitleScene' });
@@ -44,77 +38,94 @@ export class TitleScene extends Phaser.Scene {
   }
 
   create(): void {
-    this.backdrop = this.add.graphics();
-    this.creatures = PREVIEW_CREATURES.map((spec) =>
-      createPreviewCreature(this, 0, 0, spec),
-    );
+    this.actors = [];
+    this.props = [];
+    this.bgGraphics = this.add.graphics().setDepth(0);
+    this.terrainGraphics = this.add.graphics().setDepth(1);
+
+    const registry = loadStarterRegistry();
+    const coords: readonly [number, number, number, boolean][] = [
+      [1, 1, 0, true],
+      [2, 2, 0, true],
+      [3, 1, 1, false],
+    ];
+
+    TITLE_FRAMES.forEach((frameId, i) => {
+      const creature = createCreatureFromFrame(`title_${i}`, frameId, registry);
+      const textures = ensureCreatureTextures(this, creature, registry);
+      const shadow = this.add.ellipse(0, 0, 40, 14, 0x10141c, 0.45).setDepth(3);
+      const sprite = this.add.sprite(0, 0, textures.stance).setOrigin(0.5, 0.85).setDepth(4);
+      const c = coords[i] ?? [1, 1, 0, true];
+      sprite.setFlipX(c[3]);
+      this.actors.push({ sprite, shadow, gx: c[0], gy: c[1], elev: c[2] });
+    });
+
+    this.addProp(0, 0, 0, 'tile_prop_4', 0.45);
+    this.addProp(3, 0, 1, 'tile_prop_3', 0.48);
     this.layoutScene(this.scale.width, this.scale.height);
 
-    this.scale.on('resize', this.handleResize, this);
-    this.unsubscribeSettings = this.bus.on('ui:settingsChanged', (settings) => {
-      this.reducedMotion = settings.reducedMotion;
+    const unsubSettings = this.bus.on('ui:settingsChanged', (s) => {
+      this.reducedMotion = s.reducedMotion;
     });
+    const unsubStart = this.bus.on('ui:openTeamSelect', () => {
+      // Keep diorama alive behind team select overlay.
+    });
+    const unsubBattle = this.bus.on('battle:stateSync', (payload) => {
+      this.scene.start('BattleScene', payload);
+    });
+    this.scale.on('resize', this.handleResize, this);
+
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.scale.off('resize', this.handleResize, this);
-      this.unsubscribeSettings?.();
+      unsubSettings();
+      unsubStart();
+      unsubBattle();
     });
 
     this.bus.emit('scene:ready', { scene: 'TitleScene' });
   }
 
   update(_time: number, delta: number): void {
-    if (this.reducedMotion || this.creatures.length === 0) return;
+    if (this.reducedMotion || !this.cfg) return;
     this.elapsedMs += delta;
-    const baseY = this.getMeadowY(this.scale.height);
-    for (let i = 0; i < this.creatures.length; i++) {
-      const c = this.creatures[i];
-      if (!c) continue;
-      const offset = Math.sin(this.elapsedMs * 0.003 + i * 1.4) * 6;
-      c.y = baseY + (i === 1 ? -10 : 6) + offset;
+    for (let i = 0; i < this.actors.length; i++) {
+      const a = this.actors[i];
+      if (!a) continue;
+      const p = isoToScreen(a.gx, a.gy, a.elev, this.cfg);
+      a.sprite.y = p.y + 4 + Math.sin(this.elapsedMs * 0.004 + i * 1.4) * 3;
     }
   }
 
-  private handleResize(gameSize: Phaser.Structs.Size): void {
-    this.layoutScene(gameSize.width, gameSize.height);
+  private addProp(gx: number, gy: number, elev: number, key: string, scale: number): void {
+    if (!this.textures.exists(key)) return;
+    const sprite = this.add.image(0, 0, key).setOrigin(0.5, 0.88).setScale(scale).setDepth(3);
+    this.props.push({ sprite, gx, gy, elev });
   }
 
-  private getMeadowY(height: number): number {
-    return height < 680 ? height * 0.72 : height * 0.66;
+  private handleResize(size: Phaser.Structs.Size): void {
+    this.layoutScene(size.width, size.height);
   }
 
   private layoutScene(width: number, height: number): void {
-    this.drawBackdrop(width, height);
-    const meadowY = this.getMeadowY(height);
-    const spread = Math.min(150, width * 0.25);
-    const centerX = width * 0.5;
-    const baseScale = width < 480 ? 0.78 : 1;
+    if (!this.bgGraphics || !this.terrainGraphics) return;
+    drawVolumetricBeams(this.bgGraphics, width, height);
+    const baseCfg = buildArenaConfig(width, height, 4, 3);
+    const cfg: IsoConfig = {
+      ...baseCfg,
+      originY: height * (height < 680 ? 0.64 : 0.6),
+    };
+    this.cfg = cfg;
+    drawDioramaTerrain(this.terrainGraphics, cfg);
 
-    for (let i = 0; i < this.creatures.length; i++) {
-      const creature = this.creatures[i];
-      const spec = PREVIEW_CREATURES[i];
-      if (!creature || !spec) continue;
-      creature.setPosition(centerX + (i - 1) * spread, meadowY + (i === 1 ? -10 : 6));
-      creature.setScale(spec.scale * baseScale);
+    const spriteScale = cfg.tileW / 54;
+    for (const a of this.actors) {
+      const p = isoToScreen(a.gx, a.gy, a.elev, cfg);
+      a.shadow.setPosition(p.x, p.y + 4).setScale(spriteScale * 0.72);
+      a.sprite.setPosition(p.x, p.y + 4).setScale(spriteScale).setDepth(10 + p.y);
     }
-  }
-
-  private drawBackdrop(width: number, height: number): void {
-    const g = this.backdrop;
-    if (!g) return;
-    g.clear();
-    g.fillStyle(0xd9efe2, 1);
-    g.fillRect(0, 0, width, height);
-
-    g.fillStyle(0xfdf4d7, 0.9);
-    g.fillCircle(width * 0.82, height * 0.16, Math.min(width, height) * 0.12);
-
-    g.fillStyle(0xa7d7b8, 1);
-    g.fillEllipse(width * 0.22, height * 0.74, width * 0.95, height * 0.55);
-
-    g.fillStyle(0x88c49e, 1);
-    g.fillEllipse(width * 0.78, height * 0.78, width * 0.95, height * 0.52);
-
-    g.fillStyle(0x63a37b, 1);
-    g.fillRect(0, height * 0.72, width, height * 0.28);
+    for (const pr of this.props) {
+      const p = isoToScreen(pr.gx, pr.gy, pr.elev, cfg);
+      pr.sprite.setPosition(p.x, p.y + 2).setScale((cfg.tileW / 180)).setDepth(10 + p.y - 1);
+    }
   }
 }

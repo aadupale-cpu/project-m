@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import type { AppEvents, EventBus } from '../core/eventBus';
+import { BattleScene } from './BattleScene';
 import { BootScene } from './BootScene';
 import { TitleScene } from './TitleScene';
 
@@ -9,17 +10,21 @@ export function createGame(
   initialReducedMotion: boolean,
 ): Phaser.Game {
   const titleScene = new TitleScene(bus, initialReducedMotion);
+  const battleScene = new BattleScene(bus, initialReducedMotion);
+
   return new Phaser.Game({
     type: Phaser.AUTO,
     parent,
     width: parent.clientWidth || 390,
     height: parent.clientHeight || 844,
-    backgroundColor: '#d9efe2',
-    antialias: true,
+    backgroundColor: '#1e2229',
+    pixelArt: true,
+    roundPixels: true,
+    antialias: false,
     scale: {
       mode: Phaser.Scale.RESIZE,
       autoCenter: Phaser.Scale.CENTER_BOTH,
     },
-    scene: [BootScene, titleScene],
+    scene: [BootScene, titleScene, battleScene],
   });
 }

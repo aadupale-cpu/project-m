@@ -6,6 +6,7 @@ export interface TitleOverlayHandle {
   setContinueEnabled(enabled: boolean): void;
   setStatus(message: string): void;
   setOfflineBadgeVisible(visible: boolean): void;
+  setVisible(visible: boolean): void;
 }
 
 function makeButton(label: string, className: string, testId: string): HTMLButtonElement {
@@ -17,17 +18,12 @@ function makeButton(label: string, className: string, testId: string): HTMLButto
   return btn;
 }
 
-export function createTitleOverlay(
-  strings: StringTable,
-  bus: EventBus<AppEvents>,
-): TitleOverlayHandle {
-  const wrapper = document.createElement('main');
-  wrapper.className = 'title-top';
-
-  const card = document.createElement('section');
-  card.className = 'title-card';
-  card.setAttribute('aria-labelledby', 'app-title');
-
+function createTitleHeader(strings: StringTable): {
+  badgeRow: HTMLElement;
+  offlineBadge: HTMLElement;
+  heading: HTMLElement;
+  subtitle: HTMLElement;
+} {
   const badgeRow = document.createElement('div');
   badgeRow.className = 'badge-row';
 
@@ -49,16 +45,31 @@ export function createTitleOverlay(
   const subtitle = document.createElement('p');
   subtitle.className = 'title-subtitle';
   subtitle.textContent = getString(strings, 'app.subtitle');
+  return { badgeRow, offlineBadge, heading, subtitle };
+}
 
+export function createTitleOverlay(
+  strings: StringTable,
+  bus: EventBus<AppEvents>,
+): TitleOverlayHandle {
+  const wrapper = document.createElement('main');
+  wrapper.className = 'title-top';
+
+  const card = document.createElement('section');
+  card.className = 'title-card';
+  card.setAttribute('aria-labelledby', 'app-title');
+
+  const header = createTitleHeader(strings);
   const actions = document.createElement('div');
   actions.className = 'title-actions';
 
-  const newBtn = makeButton(getString(strings, 'title.newGame'), 'btn btn-primary', 'btn-new-game');
+  const battleBtn = makeButton(getString(strings, 'title.battleArena'), 'btn btn-primary', 'btn-battle');
+  const newBtn = makeButton(getString(strings, 'title.newGame'), 'btn', 'btn-new-game');
   const continueBtn = makeButton(getString(strings, 'title.continue'), 'btn btn-secondary', 'btn-continue');
   continueBtn.disabled = true;
   const settingsBtn = makeButton(getString(strings, 'title.settings'), 'btn', 'btn-settings');
 
-  actions.append(newBtn, continueBtn, settingsBtn);
+  actions.append(battleBtn, newBtn, continueBtn, settingsBtn);
 
   const statusNote = document.createElement('p');
   statusNote.className = 'status-note';
@@ -66,9 +77,10 @@ export function createTitleOverlay(
   statusNote.setAttribute('aria-live', 'polite');
   statusNote.textContent = getString(strings, 'phase0.previewNotice');
 
-  card.append(badgeRow, heading, subtitle, actions, statusNote);
+  card.append(header.badgeRow, header.heading, header.subtitle, actions, statusNote);
   wrapper.append(card);
 
+  battleBtn.addEventListener('click', () => bus.emit('ui:openTeamSelect', undefined));
   newBtn.addEventListener('click', () => bus.emit('ui:newGame', undefined));
   continueBtn.addEventListener('click', () => bus.emit('ui:continue', undefined));
   settingsBtn.addEventListener('click', () => bus.emit('ui:openSettings', undefined));
@@ -82,7 +94,10 @@ export function createTitleOverlay(
       statusNote.textContent = message;
     },
     setOfflineBadgeVisible(visible: boolean) {
-      offlineBadge.hidden = !visible;
+      header.offlineBadge.hidden = !visible;
+    },
+    setVisible(visible: boolean) {
+      wrapper.hidden = !visible;
     },
   };
 }
