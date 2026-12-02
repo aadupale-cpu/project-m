@@ -83,20 +83,22 @@ void fragment() {
 		discard;
 	}
 
-	float max_c = max(tex.r, max(tex.g, tex.b));
-	float min_c = min(tex.r, min(tex.g, tex.b));
+	// Classify template pixels in perceptual sRGB space so PNG ramp values match thresholds accurately.
+	vec3 srgb = pow(max(tex.rgb, vec3(0.0)), vec3(1.0 / 2.2));
+	float max_c = max(srgb.r, max(srgb.g, srgb.b));
+	float min_c = min(srgb.r, min(srgb.g, srgb.b));
 	float chroma = max_c - min_c;
-	float luma = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
+	float luma = dot(srgb, vec3(0.299, 0.587, 0.114));
 
 	vec3 base_rgb = tex.rgb;
 	if (enable_palette_swap > 0.5) {
-		if (luma < 0.16) {
+		if (luma < 0.20 && chroma < 0.15) {
 			base_rgb = outline_color.rgb;
 		} else if (luma > 0.92 && chroma < 0.12) {
 			base_rgb = tex.rgb; // preserve crisp white eye glints
-		} else if (tex.r > 0.58 && tex.b > 0.58 && tex.g < 0.35) {
-			// Magenta template pixels adopt secondary class accent tint
-			base_rgb = mix(secondary_color.rgb * 0.72, secondary_color.rgb * 1.15, clamp(luma, 0.2, 1.0));
+		} else if (srgb.r > 0.52 && srgb.b > 0.48 && srgb.g < 0.35) {
+			// Magenta template pixels (ACCENT / ACCENT_DARK) adopt secondary class accent tint
+			base_rgb = mix(secondary_color.rgb * 0.65, secondary_color.rgb * 1.12, clamp((luma - 0.25) / 0.45, 0.0, 1.0));
 		} else if (chroma < 0.22) {
 			base_rgb = remap_luma(luma);
 		}

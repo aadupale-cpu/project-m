@@ -75,6 +75,55 @@ public partial class CreatureLabController : Node3D
 
         BuildUi();
         RefreshRigAndPanels();
+        _ = RunOptionalCaptureAsync();
+    }
+
+    private async System.Threading.Tasks.Task RunOptionalCaptureAsync()
+    {
+        string? outDir = null;
+        foreach (string arg in OS.GetCmdlineUserArgs())
+        {
+            if (arg.StartsWith("--capture-dir=", StringComparison.Ordinal))
+                outDir = arg["--capture-dir=".Length..];
+        }
+        if (string.IsNullOrWhiteSpace(outDir)) return;
+
+        System.IO.Directory.CreateDirectory(outDir);
+        _autoRotate = false;
+        _autoRotBtn.Text = "Auto-Spin: OFF";
+
+        // 1. pure_01 at Iso 45°
+        SelectPure(1);
+        _camYawDeg = 38f;
+        _camPitchDeg = 28f;
+        UpdateCameraTransform();
+        await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+        await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+        GetViewport().GetTexture().GetImage().SavePng(System.IO.Path.Combine(outDir, "lab_01_pure01_iso.png"));
+
+        // 2. pure_07 at Side angle
+        SelectPure(7);
+        _camYawDeg = 0f;
+        _camPitchDeg = 12f;
+        UpdateCameraTransform();
+        await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+        await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+        GetViewport().GetTexture().GetImage().SavePng(System.IO.Path.Combine(outDir, "lab_02_pure07_side.png"));
+
+        // 3. Live bred offspring (pure_01 x pure_07) at Iso 35°
+        _activeGenome = BreedingEngine.BreedCreatures(_parentA, _parentB, "preview_breed_01", _reg);
+        _activeGenome.ColorHarmonyMode = (int)ColorHarmonyKind.AccentPreserved;
+        _harmonyMode = ColorHarmonyKind.AccentPreserved;
+        _harmonyBtn.Text = $"Hue: {_harmonyMode}";
+        RefreshRigAndPanels();
+        _camYawDeg = -34f;
+        _camPitchDeg = 26f;
+        UpdateCameraTransform();
+        await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+        await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+        GetViewport().GetTexture().GetImage().SavePng(System.IO.Path.Combine(outDir, "lab_03_bred_offspring.png"));
+
+        GetTree().Quit(0);
     }
 
     public override void _Process(double delta)
@@ -392,15 +441,15 @@ public partial class CreatureLabController : Node3D
         col.AddChild(breedBtn);
 
         AddSectionHeading(col, "PUNNETT PROBABILITIES (37.5 / 9.375 / 3.125)");
-        _probsLbl = MakeInfoLabel(11, new Color("d6dfee"));
+        _probsLbl = MakeInfoLabel(10, new Color("d6dfee"));
         col.AddChild(_probsLbl);
 
         AddSectionHeading(col, "8-LOCUS GENOME (D | R1 | R2)");
-        _lociLbl = MakeInfoLabel(11, new Color("b8e0c8"));
+        _lociLbl = MakeInfoLabel(10, new Color("b8e0c8"));
         col.AddChild(_lociLbl);
 
         AddSectionHeading(col, "COMPILED 6-CARD BATTLE DECK");
-        _deckLbl = MakeInfoLabel(11, new Color("f4dfaa"));
+        _deckLbl = MakeInfoLabel(10, new Color("f4dfaa"));
         col.AddChild(_deckLbl);
 
         panel.AddChild(col);
@@ -437,6 +486,7 @@ public partial class CreatureLabController : Node3D
         var lbl = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart };
         lbl.AddThemeFontSizeOverride("font_size", fontSize);
         lbl.AddThemeColorOverride("font_color", color);
+        lbl.AddThemeConstantOverride("line_spacing", -2);
         return lbl;
     }
 
@@ -505,7 +555,7 @@ public partial class CreatureLabController : Node3D
         BreedingProbabilityReport report = BreedingEngineCore.CalculateBreedingProbabilities(
             _parentA.ToCoreGenome(), _parentB.ToCoreGenome());
         var probSb = new StringBuilder();
-        foreach (string locus in new[] { "creature_class", "body", "eyes", "horn", "back", "tail" })
+        foreach (string locus in new[] { "creature_class", "body", "eyes", "horn" })
         {
             string top = string.Join(", ", report.ByLocus[locus].Take(3).Select(x => $"{x.AlleleId} {x.DominantPercent:F1}%"));
             probSb.AppendLine($"{locus}: {top}");
