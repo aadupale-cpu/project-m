@@ -1,16 +1,16 @@
 # Story Bible
 
-canonVersion: 2
+canonVersion: 3
 
 Tags: [LOCKED] user-approved. [AGENT-CHOICE] decided by the agent on request. [PARKED] revisit later. [PLACEHOLDER] temporary content.
 
 ## Pitch
-[LOCKED] A bright, cutesy flat-vector modular creature-collecting RPG and 3v3 tactical battler set in a brutal, war-scarred dark-fantasy world where adorable chibi base bodies carry grotesque swappable body-horror parts, harsh sacrifices, and morally grey attrition warfare.
+[LOCKED] A bright, cutesy 2.5D HD-2D neo-pixel modular creature-collecting RPG and tactical battler set in a brutal, war-scarred dark-fantasy world where adorable chibi base bodies carry grotesque swappable body-horror parts, harsh sacrifices, and morally grey attrition warfare.
 
 ## Tone and style guide
 [LOCKED]
-- **Tone**: Grimdark / dark fantasy with sharp tonal juxtaposition—a cheerful, hyper-bright visual facade masking relentless survival, fanaticism, body horror, and tragedy.
-- **Visual style**: Cute, bright, rounded, bold-outlined flat-vector base body types (frames) with 6 swappable modular part slots (`Crest`, `Eyes`, `Maw`, `Mantle`, `Limbs`, `Tail`). Heavy visual damage and grotesque body-horror parts (`2C`) are rendered in the same clean, adorable vector grammar with crisp silhouette readability. 100% original IP.
+- **Tone**: Grimdark / dark fantasy with sharp tonal juxtaposition—a cheerful, sunlit HD-2D facade masking relentless survival, fanaticism, body horror, and tragedy.
+- **Visual style**: 2.5D HD-2D neo-pixel art (`docs/ART_BIBLE.md`) — `2:1` isometric elevated stone/moss/water diorama tiers with warm volumetric sunbeams, paired with `3/4` isometric chunky rounded chibi base body types (`frames`) and 6 swappable modular part slots (`Crest`, `Eyes`, `Maw`, `Mantle`, `Limbs`, `Tail`). Heavy visual damage and grotesque body-horror parts (`2C`) are rendered in the same crisp sel-out neo-pixel grammar. 100% original IP.
 - **Pacing & opening (`5D`)**: Brisk, straight-into-play arcade entry; an upbeat immediate title screen establishes the bright facade so dark narrative and combat truths hit harder.
 - **Play ergonomics (`4A&D`)**: Phone-first short bursts and offline commute sessions (instant resume, frequent autosave, portrait + landscape mobile UX, desktop supported).
 - **Voice**: Dialogue boxes <= 140 characters, one idea per box, no exposition dumps; stark honesty or eerie cheer contrasting brutal stakes.
@@ -63,3 +63,4 @@ Outline per chapter: goal, set piece, boss, reveal, rewards.
 ## Change log
 - 2026-12-02 | canonVersion 1 | Locked Round 1 (Vibe & promise): dark fantasy + heavy body horror/gore (`2C`) in contrasting bright cutesy modular flat-vector art; mobile-first brisk pacing.
 - 2026-12-02 | canonVersion 2 | Locked Round 2 (World premise): year 3337 biotech megacity-catacombs, once-human modular war-homunculi, mandatory wartime grafting, unexpected returned-Messiah relic war, and 5C [AGENT-CHOICE] dark catacomb descent.
+- 2026-12-02 | canonVersion 3 | Revised visual direction per user PDF: 2.5D HD-2D neo-pixel isometric arenas + 3/4 isometric chunky chibi modular creatures (see docs/ART_BIBLE.md).

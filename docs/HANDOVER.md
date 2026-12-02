@@ -1,15 +1,15 @@
 # Project Menagerie — Session Handover & Engineering Memory
 
 - **Last updated**: 2026-12-02
-- **Phase**: Phase 1 complete (`canonVersion: 2`) — ready to start **Phase 2: Battle slice** and **Round 3: Creatures and classes**
+- **Phase**: Phase 2 battle slice complete (`canonVersion: 3`; awaiting Round 3 canon & `/phase-report`)
 - **Resume command**: Say `/resume-session` in any new chat (or read this file + `docs/PROJECT_STATE.md`).
 
 ---
 
-## 1. Locked Creative Canon (`docs/STORY_BIBLE.md`, `canonVersion: 2`)
-- **Round 1 (Vibe & Promise)**:
-  - **Tone**: Mature (17+) grimdark dark fantasy sharply contrasted against a bright, cheerful surface.
-  - **Visuals**: Cute, bright, rounded, bold-outlined flat-vector chibi base body types (`frames`) with 6 swappable modular part slots (`Crest`, `Eyes`, `Maw`, `Mantle`, `Limbs`, `Tail`). Heavy visual gore and body-horror parts (`2C`) rendered in the same crisp chibi grammar (`2F`).
+## 1. Locked Creative Canon (`docs/STORY_BIBLE.md`, `canonVersion: 3`)
+- **Round 1 (Vibe & Promise + 2.5D HD-2D Art Update)**:
+  - **Tone**: Mature (17+) grimdark dark fantasy sharply contrasted against a bright, sunlit surface.
+  - **Visuals**: 2.5D HD-2D neo-pixel art (`docs/ART_BIBLE.md`) — `2:1` isometric elevated stone/moss/water diorama arenas with volumetric sunbeams, paired with `3/4` isometric chunky rounded chibi base body types (`frames`) and 6 swappable modular part slots (`Crest`, `Eyes`, `Maw`, `Mantle`, `Limbs`, `Tail`), including heavy body-horror parts (`2C`) in crisp sel-out pixel grammar.
   - **Pacing & Platform**: Straight-into-play brisk opening (`5D`); mobile-first short bursts & offline commute sessions (`4A&D`, portrait + landscape, desktop supported).
   - **IP & Boundaries**: No off-limits dark-fantasy themes, under strict guardrails: 100% original IP, zero third-party franchise terms (*Trench Crusade*, *Axie*, etc.), and zero real-world living religions or sacred figures.
 - **Round 2 (World Premise)**:
@@ -39,22 +39,24 @@
 ## 3. Architecture & Key Files
 - `src/core/`: Pure deterministic game engine (`types.ts`, `rng.ts`, `strings.ts`, `eventBus.ts`, `saveSchema.ts`, `contentLoader.ts`, `genome.ts`, `battle/{constants,state,damage,status,passives,actions,engine,ai}.ts`).
 - `src/data/`: Validated JSON content (`meta.json`, `strings/en.json`, `story/{.compiled,world.json}`, `combat/{classes,statuses,passives,cards,parts,frames}.json`, `combat/bundle.ts`).
-- `src/game/`: Phaser 3 scenes (`createGame.ts`, `BootScene.ts`, `TitleScene.ts`, `creaturePreview.ts`).
-- `src/ui/`: Mobile-first DOM overlays & PWA (`styles.css`, `titleOverlay.ts`, `settingsModal.ts`, `pwaUpdate.ts`).
+- `src/game/`: Phaser 3 scenes & 2.5D pixel rendering (`createGame.ts`, `BootScene.ts`, `TitleScene.ts`, `BattleScene.ts`, `battleVisuals.ts`, `isoArena.ts`, `pixelDraw.ts`, `creatureParts.ts`, `creatureRenderer.ts`, `creaturePreview.ts`).
+- `src/ui/`: Mobile-first DOM overlays & PWA (`styles.css`, `titleOverlay.ts`, `teamSelect.ts`, `battleHud.ts`, `battleResult.ts`, `battleController.ts`, `settingsModal.ts`, `pwaUpdate.ts`).
 - `src/save/`: Atomic IndexedDB saves & `.json` export/import (`db.ts`).
-- `tools/`: `validate-data.ts` (Zod + ref checks), `sim-battle.ts`, `generate-icons.mjs`, and stubs `sim-gacha.ts`, `sim-economy.ts`.
+- `tools/`: `process-assets.mjs` + `process-assets.d.mts` (border flood-fill chroma-key & sprite slicer), `validate-data.ts` (Zod + ref checks), `sim-battle.ts`, `generate-icons.mjs`, and stubs `sim-gacha.ts`, `sim-economy.ts`.
+- `assets/raw/` -> `public/assets/processed/tiles/`: Generated 2.5D verdant diorama tileset sliced into `sprite_00.png`..`sprite_07.png` + `atlas.json`.
 - `research/`: `01-tonal-contrast-grimdark-worldbuilding.md`, `02-biopunk-megacity-catacombs.md`.
 
 ---
 
 ## 4. Verified Baseline & Commands
-- `npm run check`: `tsc --noEmit`, `eslint .`, `vitest run` (`9` files, `21` tests), `validate:data` (`canonVersion=2`, `worldYear=3337`, `6` frames, `36` parts, `24` cards, `12` passives).
-- `npm run sim:battle`: `10,000` battles in `~2.7s`, median `8` rounds (`IQR [7, 9]`), classes in `48.36–53.98%`, max part/card delta `+7.68` pts.
-- `npm run build`: `16` precache entries (`~1211 KiB`, under `5 MB`).
-- `npm run test:e2e` & `npm run test:offline` (`BypassSandbox: true`): desktop + phone portrait title checks & offline IndexedDB reload pass with zero external requests.
+- `npm run check`: `tsc --noEmit`, `eslint .`, `vitest run` (`10` files, `22` tests), `validate:data` (`56` strings, `3` placeholders, `canonVersion=3`, `worldYear=3337`, `6` frames, `36` parts, `24` cards, `12` passives).
+- `npm run sim:battle`: `10,000` battles in `2.77s`, median `8` rounds (`IQR [7, 9]`), classes in `48.36–53.98%`, max part/card delta `57.68%` (`+7.68` pts).
+- `npm run build`: `25` precache entries (`1505.18 KiB`, under `5 MB`, `dist/sw.js`).
+- `npm run test:e2e` (`BypassSandbox: true`): `4 passed (1.4m)` — Playtest Script A desktop `1280x720` (`53.0s`) + phone `390x844` (`22.0s`, `>= 30` FPS) + title desktop (`5.4s`) + phone (`1.4s`).
+- `npm run test:offline` (`BypassSandbox: true`): `1 passed (11.8s)` — offline load, full round battle, IndexedDB save, and offline reload with zero external requests.
 
 ---
 
 ## 5. Next Up After Break
-1. **Interview Round 3 (Creatures & classes)**: Lock the 6 biotech/body-horror class themes, design language, naming rules, and Legendary tier identity using Inspiration Cards from `research/02-biopunk-megacity-catacombs.md`.
-2. **Phase 2 (Battle slice)**: Build `BattleScene` + DOM hand UI, Energy pips, melee/ranged targeting, damage preview, status badges, Easy/Normal/Hard AI selector, result screen, 6-creature starter box team select, and modular procedural creature renderer (playtest script A).
+1. **Interview Round 3 (Creatures & classes)**: Lock the 6 biotech/body-horror class themes, design language, naming rules, and Legendary tier identity using Inspiration Cards from `research/02-biopunk-megacity-catacombs.md`, then run `/phase-report` to formally close Phase 2.
+2. **Phase 3 (World & exploration)** + **Phase 4 (Summoning & collection)**: Build tilemap exploration, NPC dialogue, quests, summoning banners, pity counters, and creature growth (`Team & Parts`) on top of the 2.5D HD-2D renderer and asset pipeline.
