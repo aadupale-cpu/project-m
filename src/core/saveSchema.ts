@@ -1,7 +1,7 @@
 import type { SaveFile } from './types';
 
 export const SAVE_SCHEMA_VERSION = 1;
-export const DEFAULT_CANON_VERSION = 0;
+export const DEFAULT_CANON_VERSION = 1;
 
 export interface SaveEnvelope {
   save: SaveFile;

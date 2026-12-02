@@ -1,14 +1,18 @@
 import Phaser from 'phaser';
 
+export type MutationPreviewKind = 'stitches' | 'thirdEye' | 'crackedHalo';
+
 export interface ChibiSpec {
   bodyColor: number;
   bellyColor: number;
   accentColor: number;
   crestKind: 'sprout' | 'fin' | 'flame';
+  mutationKind?: MutationPreviewKind;
   scale: number;
 }
 
 const OUTLINE_COLOR = 0x262b25;
+const SCAR_CRIMSON = 0xd93848;
 
 function drawCrest(
   g: Phaser.GameObjects.Graphics,
@@ -64,6 +68,42 @@ function drawFaceAndLimbs(
   g.strokePath();
 }
 
+function drawMutationAccent(
+  g: Phaser.GameObjects.Graphics,
+  kind?: MutationPreviewKind,
+): void {
+  if (!kind) return;
+  if (kind === 'stitches') {
+    g.lineStyle(3, SCAR_CRIMSON, 1);
+    g.lineBetween(-14, 14, 15, 3);
+    g.lineStyle(2.5, OUTLINE_COLOR, 1);
+    for (const sx of [-10, -2, 6, 12]) {
+      const sy = 14 - ((sx + 14) / 29) * 11;
+      g.lineBetween(sx - 2, sy - 4, sx + 2, sy + 4);
+    }
+    return;
+  }
+  if (kind === 'thirdEye') {
+    g.lineStyle(3, OUTLINE_COLOR, 1);
+    g.fillStyle(SCAR_CRIMSON, 1);
+    g.fillEllipse(0, -17, 13, 10);
+    g.strokeEllipse(0, -17, 13, 10);
+    g.fillStyle(OUTLINE_COLOR, 1);
+    g.fillEllipse(0, -17, 3, 7);
+    return;
+  }
+  // crackedHalo + crimson tear contrast
+  g.lineStyle(4, 0xf2b84b, 1);
+  g.beginPath();
+  g.arc(0, -49, 17, Math.PI * 0.12, Math.PI * 0.85, false);
+  g.strokePath();
+  g.beginPath();
+  g.arc(0, -49, 17, Math.PI * 1.15, Math.PI * 1.88, false);
+  g.strokePath();
+  g.fillStyle(SCAR_CRIMSON, 1);
+  g.fillCircle(12, 3, 3.2);
+}
+
 export function createPreviewCreature(
   scene: Phaser.Scene,
   x: number,
@@ -98,6 +138,7 @@ export function createPreviewCreature(
   g.strokeEllipse(0, 0, 72, 60);
 
   drawFaceAndLimbs(g, spec);
+  drawMutationAccent(g, spec.mutationKind);
   container.add([shadow, g]);
   return container;
 }

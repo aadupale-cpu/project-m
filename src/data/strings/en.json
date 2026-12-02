@@ -1,6 +1,6 @@
 {
   "app.title": "Project Menagerie",
-  "app.subtitle": "Offline Creature Adventure [PLACEHOLDER]",
+  "app.subtitle": "Cute bodies. Grim parts. [PLACEHOLDER]",
   "app.buildBadge": "Phase 0 Preview",
   "title.newGame": "New Adventure",
   "title.continue": "Continue",
@@ -19,5 +19,5 @@
   "pwa.updateAvailable": "Update available for offline play.",
   "pwa.reloadNow": "Reload now",
   "pwa.dismiss": "Later",
-  "phase0.previewNotice": "Phase 0 Foundation: Battle and world arrive in upcoming phases."
+  "phase0.previewNotice": "Phase 0 Preview: Bright meadow facade — battle & dark story arrive next."
 }

@@ -8,6 +8,7 @@ const PREVIEW_CREATURES: ChibiSpec[] = [
     bellyColor: 0xf7f1d6,
     accentColor: 0xf2b84b,
     crestKind: 'sprout',
+    mutationKind: 'stitches',
     scale: 1,
   },
   {
@@ -15,6 +16,7 @@ const PREVIEW_CREATURES: ChibiSpec[] = [
     bellyColor: 0xf3f9fd,
     accentColor: 0x4ca3d9,
     crestKind: 'fin',
+    mutationKind: 'thirdEye',
     scale: 0.92,
   },
   {
@@ -22,6 +24,7 @@ const PREVIEW_CREATURES: ChibiSpec[] = [
     bellyColor: 0xfff3de,
     accentColor: 0xf06d54,
     crestKind: 'flame',
+    mutationKind: 'crackedHalo',
     scale: 0.95,
   },
 ];
