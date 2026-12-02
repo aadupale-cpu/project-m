@@ -132,6 +132,53 @@ public partial class RigOrbitVerification : Node3D
         }
 
         GD.Print($"[OK] RigOrbitVerification passed ({swapCount} .tres bodies + {totalPartsLoaded} .tres parts x {angles.Length} angles x {modes.Length} billboard modes)");
+
+        // Prompt 3 verification: CreatureRegistry autoload, 36 Pure Archetypes, and CreatureGenerator
+        CreatureRegistry reg = CreatureRegistry.Instance
+            ?? throw new InvalidOperationException("CreatureRegistry autoload missing!");
+        reg.EnsureLoaded();
+        if (reg.ClassesById.Count != 6 || reg.BodiesById.Count != 23 || reg.PartsById.Count != 216 || reg.PurePresetsById.Count != 36)
+            throw new InvalidOperationException("CreatureRegistry counts invalid!");
+
+        for (int p = 1; p <= 36; p++)
+        {
+            string pureId = $"pure_{p:D2}";
+            CreatureGenomeResource preset = reg.GetPurePreset(pureId);
+            if (!preset.IsPureHomozygous)
+                throw new InvalidOperationException($"{pureId} is not homozygous!");
+            CreatureGenerator.MountGenomeWithHarmony(_rig, preset, reg);
+            IReadOnlyList<CompiledDeckCard> deck = CreatureGenerator.CompileBattleDeck(preset, reg);
+            if (deck.Count != 6)
+                throw new InvalidOperationException($"{pureId} deck expected 6 cards, got {deck.Count}");
+            foreach (CompiledDeckCard card in deck)
+            {
+                if (Math.Abs(card.ClassSynergyMult - 1.10f) > 1e-4f)
+                    throw new InvalidOperationException($"{pureId} pure card missing 1.10x synergy");
+            }
+        }
+
+        string[] rollModes = { "pure_class", "weighted_class", "full_hybrid" };
+        string[] harmonies = { "class_unified", "accent_preserved", "split_complement" };
+        for (int i = 0; i < rollModes.Length; i++)
+        {
+            var opts = new Godot.Collections.Dictionary
+            {
+                ["roll_mode"] = rollModes[i],
+                ["color_harmony"] = harmonies[i],
+            };
+            CreatureGenomeResource randA = CreatureGenerator.GenerateRandomCreature(opts, $"verify_seed_{i}", reg);
+            CreatureGenomeResource randB = CreatureGenerator.GenerateRandomCreature(opts, $"verify_seed_{i}", reg);
+            if (randA.BodyLocus?.Dominant != randB.BodyLocus?.Dominant ||
+                randA.EyesLocus?.Dominant != randB.EyesLocus?.Dominant)
+                throw new InvalidOperationException($"CreatureGenerator non-deterministic for {rollModes[i]}");
+
+            CreatureGenerator.MountGenomeWithHarmony(_rig, randA, reg);
+            IReadOnlyList<CompiledDeckCard> deck = CreatureGenerator.CompileBattleDeck(randA, reg);
+            if (deck.Count != 6)
+                throw new InvalidOperationException($"Randomized creature deck expected 6 cards");
+        }
+
+        GD.Print("[OK] Prompt 3 verified (CreatureRegistry autoload: 6 classes, 23 bodies, 216 parts, 36 pure presets + deterministic randomizer & 6-card decks)");
     }
 
     private void PositionCamera(float yawDeg, float pitchDeg, float dist)

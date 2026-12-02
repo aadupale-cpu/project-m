@@ -212,6 +212,53 @@ internal static class Program
         Console.WriteLine("[OK] Modular library verified (23 unique body PNGs/.tres + 216 unique part PNGs/.tres)");
     }
 
+    private static void TestPureArchetypesAndRandomizer(string godotDir)
+    {
+        IReadOnlyList<ModularGenomeData> pures = ModularCreatureGenerator.CreateAllPureArchetypes();
+        Assert(pures.Count == 36, $"Expected 36 pure archetypes, got {pures.Count}");
+        var coveredBodies = new HashSet<string>(StringComparer.Ordinal);
+
+        for (int i = 0; i < pures.Count; i++)
+        {
+            ModularGenomeData g = pures[i];
+            Assert(g.IsPureHomozygous, $"{g.GenomeId} must be homozygous");
+            Assert(g.CountMatchingClassParts() == 6, $"{g.GenomeId} must have 6 matching class parts");
+            coveredBodies.Add(g.Body.Dominant);
+
+            string presetPath = Path.Combine(godotDir, "Data", "presets", $"{g.GenomeId}.tres");
+            Assert(File.Exists(presetPath), $"Missing pure preset .tres: {presetPath}");
+
+            IReadOnlyList<CompiledDeckCard> deck = ModularCreatureGenerator.CompileBattleDeck(
+                g,
+                partId => new PartCardStats(partId, PartSlotKind.Eyes, g.CreatureClass.Dominant, 20, 10, 1, "on_play", g.CreatureClass.Dominant));
+            Assert(deck.Count == 6, $"{g.GenomeId} deck must have 6 cards");
+            Assert(deck.All(c => Math.Abs(c.ClassSynergyMult - 1.10f) < 1e-5f && c.EffectiveDamage == 22), "Pure deck synergy failed");
+        }
+        Assert(coveredBodies.Count == 23, $"Expected all 23 bodies covered across 36 pures, got {coveredBodies.Count}");
+
+        // Determinism & roll modes
+        var r1 = ModularCreatureGenerator.GenerateRandomGenome(
+            RngStream.Create("rand-det-42"),
+            new RandomizerOptions(GenomeRollMode.PureClass, ForcedClassId: "Class_03"));
+        var r2 = ModularCreatureGenerator.GenerateRandomGenome(
+            RngStream.Create("rand-det-42"),
+            new RandomizerOptions(GenomeRollMode.PureClass, ForcedClassId: "Class_03"));
+        Assert(r1.Body.Dominant == r2.Body.Dominant && r1.Horn.Dominant == r2.Horn.Dominant, "Randomizer not deterministic");
+        Assert(r1.CountMatchingClassParts() == 6, "PureClass roll must match class on all 6 slots");
+
+        var hybridRng = RngStream.Create("rand-hybrid-99");
+        int offClassParts = 0;
+        for (int i = 0; i < 30; i++)
+        {
+            var h = ModularCreatureGenerator.GenerateRandomGenome(
+                hybridRng,
+                new RandomizerOptions(GenomeRollMode.FullHybrid));
+            offClassParts += 6 - h.CountMatchingClassParts();
+        }
+        Assert(offClassParts > 40, $"FullHybrid should produce cross-class parts, got {offClassParts}");
+        Console.WriteLine("[OK] 36 Pure Archetypes (.tres + 23/23 bodies) & Deterministic ModularCreatureGenerator");
+    }
+
     public static int Main(string[] args)
     {
         string dataDir = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "Data"));
@@ -225,6 +272,7 @@ internal static class Program
         TestDataAndGenomes(reg);
         TestModularRigSpecs();
         TestModularAssetsUniqueness(godotDir);
+        TestPureArchetypesAndRandomizer(godotDir);
         TestBattleDeterminismAndSave(reg);
         TestBalanceSim(reg);
         return 0;

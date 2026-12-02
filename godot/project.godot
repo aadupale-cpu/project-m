@@ -15,6 +15,10 @@ config/description="Offline 2.5D HD-2D Biopunk Creature-Collecting Tactical RPG 
 run/main_scene="res://Scenes/Main.tscn"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 
+[autoload]
+
+CreatureRegistry="*res://Game/CreatureRegistry.cs"
+
 [display]
 
 window/size/viewport_width=1280

@@ -1,0 +1,97 @@
+[gd_resource type="Resource" script_class="CreatureGenomeResource" load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/CreatureGenomeResource.cs" id="1_script"]
+[ext_resource type="Script" path="res://Scripts/Resources/GeneLocusResource.cs" id="2_locus"]
+[ext_resource type="Resource" path="res://Data/bodies/body_16.tres" id="3_body"]
+[ext_resource type="Resource" path="res://Data/parts/eyes/eyes_c04_v04.tres" id="4_part_eyes"]
+[ext_resource type="Resource" path="res://Data/parts/ears/ears_c04_v04.tres" id="5_part_ears"]
+[ext_resource type="Resource" path="res://Data/parts/mouth/mouth_c04_v04.tres" id="6_part_mouth"]
+[ext_resource type="Resource" path="res://Data/parts/horn/horn_c04_v04.tres" id="7_part_horn"]
+[ext_resource type="Resource" path="res://Data/parts/back/back_c04_v04.tres" id="8_part_back"]
+[ext_resource type="Resource" path="res://Data/parts/tail/tail_c04_v04.tres" id="9_part_tail"]
+
+[sub_resource type="Resource" id="Locus_Class"]
+script = ExtResource("2_locus")
+Dominant = "Class_04"
+Recessive1 = "Class_04"
+Recessive2 = "Class_04"
+
+[sub_resource type="Resource" id="Locus_Body"]
+script = ExtResource("2_locus")
+Dominant = "body_16"
+Recessive1 = "body_16"
+Recessive2 = "body_16"
+
+[sub_resource type="Resource" id="Locus_EyesLocus"]
+script = ExtResource("2_locus")
+Dominant = "eyes_c04_v04"
+Recessive1 = "eyes_c04_v04"
+Recessive2 = "eyes_c04_v04"
+
+[sub_resource type="Resource" id="Locus_EarsLocus"]
+script = ExtResource("2_locus")
+Dominant = "ears_c04_v04"
+Recessive1 = "ears_c04_v04"
+Recessive2 = "ears_c04_v04"
+
+[sub_resource type="Resource" id="Locus_MouthLocus"]
+script = ExtResource("2_locus")
+Dominant = "mouth_c04_v04"
+Recessive1 = "mouth_c04_v04"
+Recessive2 = "mouth_c04_v04"
+
+[sub_resource type="Resource" id="Locus_HornLocus"]
+script = ExtResource("2_locus")
+Dominant = "horn_c04_v04"
+Recessive1 = "horn_c04_v04"
+Recessive2 = "horn_c04_v04"
+
+[sub_resource type="Resource" id="Locus_BackLocus"]
+script = ExtResource("2_locus")
+Dominant = "back_c04_v04"
+Recessive1 = "back_c04_v04"
+Recessive2 = "back_c04_v04"
+
+[sub_resource type="Resource" id="Locus_TailLocus"]
+script = ExtResource("2_locus")
+Dominant = "tail_c04_v04"
+Recessive1 = "tail_c04_v04"
+Recessive2 = "tail_c04_v04"
+
+[resource]
+script = ExtResource("1_script")
+GenomeId = "pure_22"
+ColorHarmonyMode = 0
+CreatureClassLocus = SubResource("Locus_Class")
+BodyLocus = SubResource("Locus_Body")
+EyesLocus = SubResource("Locus_EyesLocus")
+EarsLocus = SubResource("Locus_EarsLocus")
+MouthLocus = SubResource("Locus_MouthLocus")
+HornLocus = SubResource("Locus_HornLocus")
+BackLocus = SubResource("Locus_BackLocus")
+TailLocus = SubResource("Locus_TailLocus")
+Body = ExtResource("3_body")
+DominantParts = {
+0: ExtResource("4_part_eyes"),
+1: ExtResource("5_part_ears"),
+2: ExtResource("6_part_mouth"),
+3: ExtResource("7_part_horn"),
+4: ExtResource("8_part_back"),
+5: ExtResource("9_part_tail")
+}
+Recessive1Parts = {
+0: ExtResource("4_part_eyes"),
+1: ExtResource("5_part_ears"),
+2: ExtResource("6_part_mouth"),
+3: ExtResource("7_part_horn"),
+4: ExtResource("8_part_back"),
+5: ExtResource("9_part_tail")
+}
+Recessive2Parts = {
+0: ExtResource("4_part_eyes"),
+1: ExtResource("5_part_ears"),
+2: ExtResource("6_part_mouth"),
+3: ExtResource("7_part_horn"),
+4: ExtResource("8_part_back"),
+5: ExtResource("9_part_tail")
+}

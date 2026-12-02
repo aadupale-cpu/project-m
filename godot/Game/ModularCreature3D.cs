@@ -1,5 +1,6 @@
 #nullable enable
 using Godot;
+using ProjectMenagerie.Core;
 using ProjectMenagerie.Game.Resources;
 using System;
 using System.Collections.Generic;
@@ -153,6 +154,39 @@ public partial class ModularCreature3D : Node3D
         SetPaletteUniforms(_bodyMat, classData);
         foreach (ShaderMaterial mat in _partMats.Values)
             SetPaletteUniforms(mat, classData);
+    }
+
+    /// <summary>
+    /// Applies cohesive color harmony rules across the body and 6 modular part layers:
+    /// - ClassUnified: all parts inherit the creature's primary & secondary class palette.
+    /// - AccentPreserved: body & primary fur use creature class, while cross-class parts keep their origin class secondary accent.
+    /// - SplitComplement: blends creature primary ramp with origin-class accent softened toward creature belly tone.
+    /// </summary>
+    public void ApplyColorHarmony(
+        CreatureClassData primaryClass,
+        ColorHarmonyKind harmony,
+        Godot.Collections.Dictionary<PartData.PartSlot, PartData?> equippedParts,
+        CreatureRegistry registry)
+    {
+        EnsureNodeWiring();
+        _activeClass = primaryClass;
+        SetPaletteUniforms(_bodyMat, primaryClass);
+
+        foreach (var (slot, _, _) in SlotDefs)
+        {
+            ShaderMaterial mat = _partMats[slot];
+            SetPaletteUniforms(mat, primaryClass);
+
+            if (harmony == ColorHarmonyKind.ClassUnified) continue;
+            if (!equippedParts.TryGetValue(slot, out PartData? part) || part == null) continue;
+            if (part.OriginClass == primaryClass.ClassId) continue;
+
+            CreatureClassData originCls = registry.GetClass(part.OriginClass);
+            Color blendedAccent = harmony == ColorHarmonyKind.AccentPreserved
+                ? originCls.SecondaryColor
+                : originCls.SecondaryColor.Lerp(primaryClass.SecondaryColor, 0.45f);
+            mat.SetShaderParameter("secondary_color", blendedAccent);
+        }
     }
 
     public void SetBillboardMode(BillboardModeKind mode)

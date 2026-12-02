@@ -24,19 +24,24 @@
   - Generated **23 unique `64x48` body PNGs** (`godot/Assets/bodies/body_01.png`..`body_23.png`) + **23 calibrated `BodyData` `.tres`** (`godot/Data/bodies/body_01.tres`..`body_23.tres`) with varying silhouettes, legs, postures, and surface textures (smooth, tufted, plated, finned, segmented, rounded).
   - Generated **216 structurally distinct part PNGs** (`godot/Assets/parts/{eyes,ears,mouth,horn,back,tail}/`, 6 classes × 6 varieties = 36 per slot) + **216 `PartData` `.tres`** (`godot/Data/parts/{slot}/`) with strict anti-recolor enforcement (every body and every part within a slot has both a unique SHA-256/MD5 hash AND a unique alpha-silhouette hash).
   - All 239 PNGs imported cleanly into Godot 4.7.2 Mono (`--headless --import`) and verified via `ResourceLoader.Load<BodyData>` / `ResourceLoader.Load<PartData>` in `RigOrbitVerification.cs`.
+- **Prompt 3 36 Pure Archetypes & Procedural Randomizer Engine (`godot/Core/ModularGeneticsModel.cs`, `godot/Scripts/Resources/`, `godot/Data/presets/`, `godot/Game/`)**:
+  - Upgraded `CreatureGenomeResource.cs` + added `GeneLocusResource.cs` storing all 8 independent Mendelian loci (`D / R1 / R2` for `creature_class`, `body`, `eyes`, `ears`, `mouth`, `horn`, `back`, `tail`) alongside resolved resource refs.
+  - Generated **36 canonical Pure Archetypes** (`godot/Data/presets/pure_01.tres`..`pure_36.tres` via `tools/generate-godot-presets.mjs`): 6 sets per Class across 6 Classes, covering all 23 bodies, with homozygous `D == R1 == R2` on every locus.
+  - Registered `CreatureRegistry` autoload singleton (`godot/project.godot` + `godot/Game/CreatureRegistry.cs`) indexing all 6 classes, 23 bodies, 216 parts, and 36 pure presets.
+  - Built `CreatureGenerator.cs` + `ModularCreatureGenerator` (deterministic `RngStream` randomizer supporting `PureClass`, `WeightedClass`, and `FullHybrid` rolls, 3 color harmony shader modes on `ModularCreature3D.cs`, and 6-card battle deck compilation with `1.10x` class synergy).
 - **Verified checks in this session**:
-  - `node tools/generate-godot-parts.mjs`: `23 unique bodies + 216 unique parts & .tres resources` (zero MD5 or silhouette hash collisions).
-  - `dotnet build godot/ProjectMenagerie.csproj` (sandboxed, 100% offline): `0 Warning(s), 0 Error(s)` (`22.56s`).
-  - `dotnet run --project godot/Tests/MenagerieTests.csproj -c Release` (sandboxed): all checks passed (`TestModularRigSpecs`, `TestModularAssetsUniqueness`, RNG, Genome, Battle Determinism, Save) + `10,000`-battle balance sim in `2.56s` (median `8` rounds, `47.74%–53.63%`).
+  - `node tools/generate-godot-presets.mjs`: `36 pure archetypes covering 23/23 bodies`.
+  - `dotnet build godot/ProjectMenagerie.csproj -c Debug --no-restore` (sandboxed, 100% offline): `0 Warning(s), 0 Error(s)` (`22.50s`).
+  - `dotnet run --project godot/Tests/MenagerieTests.csproj -c Release --no-restore` (sandboxed): all checks passed (`TestModularRigSpecs`, `TestModularAssetsUniqueness`, `TestPureArchetypesAndRandomizer`, RNG, Genome, Battle Determinism, Save) + `10,000`-battle balance sim in `2.71s` (median `8` rounds, `47.74%–53.63%`).
   - `npm run lint`: `0 errors, 0 warnings`.
-  - Godot 4.7.2 `--headless --path godot res://Scenes/creatures/RigOrbitVerification.tscn` (`BypassSandbox: true`): `[OK] RigOrbitVerification passed (23 .tres bodies + 216 .tres parts x 4 angles x 3 billboard modes)`.
+  - Godot 4.7.2 `--headless --path godot res://Scenes/creatures/RigOrbitVerification.tscn` (`BypassSandbox: true`): `[OK] RigOrbitVerification passed` + `[OK] Prompt 3 verified (CreatureRegistry autoload: 6 classes, 23 bodies, 216 parts, 36 pure presets + deterministic randomizer & 6-card decks)`.
 
 ## In progress
-- Modular Creature & Mendelian Genetics Engine rollout: Prompts 1 & 2 complete; ready for Prompt 3.
+- Modular Creature & Mendelian Genetics Engine rollout: Prompts 1–3 complete; ready for Prompt 4.
 
 ## Next (max 5)
-1. Execute **Prompt 3**: build the `CreatureRegistry` autoload singleton, **36 Pure Archetypes**, and deterministic procedural creature randomizer in Godot 4.7.2 C#.
-2. Execute **Prompt 4**: build the **Punnett-square Mendelian genetics & breeding engine** (dominant/recessive alleles, purity score, mutation rolls).
+1. Execute **Prompt 4**: implement the **Punnett-square Mendelian genetics & breeding engine** (`BreedingEngine`, `37.5% D / 9.375% R1 / 3.125% R2` parental allele transmission weights, `CalculateBreedingProbabilities`, and 1,000-cross `pure_01` × `pure_07` headless verification).
+2. Wire the modular creature generator & breeding lab into the playable Godot 4.7.2 game loop alongside Phase 3 (Summoning).
 3. Answer Interview **Round 4 (Protagonist and companions)** and **Round 5 (Conflict, factions, and summoning lore)** to integrate with Phase 3 (Summoning).
 
 ## Open questions for the user
