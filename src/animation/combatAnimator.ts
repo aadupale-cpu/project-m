@@ -26,6 +26,7 @@ export interface AnimatedSpriteUnit {
   readonly container: Phaser.GameObjects.Container;
   readonly shadow: Phaser.GameObjects.Ellipse;
   readonly sprite: Phaser.GameObjects.Sprite;
+  readonly baseSpriteScale: number;
   animState: CreatureAnimState;
   spring: SpringState;
   hopZ: number;
@@ -60,8 +61,8 @@ export function tickUnitRig(
   const breathSquash = 1 + wave * 0.025;
 
   unit.sprite.setScale(
-    springScale.scaleX * (2 - breathSquash),
-    springScale.scaleY * breathSquash,
+    unit.baseSpriteScale * springScale.scaleX * (2 - breathSquash),
+    unit.baseSpriteScale * springScale.scaleY * breathSquash,
   );
   unit.sprite.y = 4 - unit.hopZ + bobY;
 }

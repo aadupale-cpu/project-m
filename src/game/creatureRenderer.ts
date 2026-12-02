@@ -3,7 +3,12 @@ import { registerSlicedCreatureSheet } from '../animation/sheetImporter';
 import type { ContentRegistry } from '../core/contentLoader';
 import type { CreatureInstance } from '../core/types';
 import { assembleCreatureStrip, renderPoseFrame } from '../creatures/assembler';
-import type { ElementalLut, IsoFacing, NeoPixelPose } from '../creatures/schema';
+import {
+  CLASS_PALETTE_LUTS,
+  type ElementalLut,
+  type IsoFacing,
+  type NeoPixelPose,
+} from '../creatures/schema';
 import { gridToCanvas, type PixelGrid } from './pixelDraw';
 
 export type CreaturePose = NeoPixelPose;
@@ -14,6 +19,7 @@ export interface CreatureTextureBundle {
   readonly lut: ElementalLut;
   readonly facing: IsoFacing;
   readonly frames: Record<NeoPixelPose, string>;
+  readonly isHdSheet: boolean;
 }
 
 export function getGenomeSignature(creature: CreatureInstance): string {
@@ -44,6 +50,21 @@ export function ensureCreatureTextures(
   registry: ContentRegistry,
   facing: IsoFacing = 'front-left',
 ): CreatureTextureBundle {
+  const frameDef = registry.framesById.get(creature.genome.frameId);
+  const lut = CLASS_PALETTE_LUTS[frameDef?.class ?? 'tide'];
+  const hdKey = `hd_sheet_${creature.genome.frameId}`;
+
+  if (scene.textures.exists(hdKey)) {
+    return {
+      sheetKey: hdKey,
+      normalKey: '',
+      lut,
+      facing,
+      frames: { idle: 'idle', ready: 'ready', attack: 'attack', cast: 'cast' },
+      isHdSheet: true,
+    };
+  }
+
   const sig = `${getGenomeSignature(creature)}:${facing}`;
   const sheetKey = `creature:sheet:${sig}`;
   const normalKey = `creature:normal:${sig}`;
@@ -63,6 +84,7 @@ export function ensureCreatureTextures(
     lut: assembled.lut,
     facing,
     frames: sliced.frames,
+    isHdSheet: false,
   };
 }
 

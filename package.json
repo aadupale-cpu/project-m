@@ -18,6 +18,7 @@
     "sim:gacha": "tsx tools/sim-gacha.ts",
     "sim:economy": "tsx tools/sim-economy.ts",
     "process:assets": "node tools/process-assets.mjs",
+    "pack:creature": "node tools/pack-creature-sheet.mjs",
     "generate:manifest": "tsx tools/generate-redesign-manifest.ts"
   },
   "dependencies": {

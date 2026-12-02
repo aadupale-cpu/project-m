@@ -11,6 +11,13 @@ import { createCreatureFromFrame } from '../core/genome';
 import { loadStarterRegistry } from '../data/combat/bundle';
 import { impulseSpring, spawnElementalPixelBurst } from '../rendering/billboardUnit';
 import {
+  ARENA_TEXTURE_KEY,
+  createArenaBackdrop,
+  layoutArenaBackdrop,
+  tickArenaMotes,
+  type ArenaBackdropLayer,
+} from './arenaBackdrop';
+import {
   createUnitVisual,
   positionUnitVisual,
   spawnFloatingLabel,
@@ -33,6 +40,7 @@ export class BattleScene extends Phaser.Scene {
   private bgGraphics?: Phaser.GameObjects.Graphics;
   private terrainGraphics?: Phaser.GameObjects.Graphics;
   private gridGraphics?: Phaser.GameObjects.Graphics;
+  private backdrop?: ArenaBackdropLayer;
   private cfg?: IsoConfig;
   private units = new Map<string, UnitVisual>();
   private props: { sprite: Phaser.GameObjects.Image; gx: number; gy: number; elev: number }[] = [];
@@ -52,14 +60,17 @@ export class BattleScene extends Phaser.Scene {
     this.units.clear();
     this.props = [];
     this.elapsedSec = 0;
-    this.bgGraphics = this.add.graphics().setDepth(0);
+    this.bgGraphics = this.add.graphics().setDepth(-2);
+    this.backdrop = createArenaBackdrop(this, this.scale.width, this.scale.height);
     this.terrainGraphics = this.add.graphics().setDepth(1);
-    this.gridGraphics = this.add.graphics().setDepth(2);
+    this.gridGraphics = this.add.graphics().setDepth(4);
 
-    this.addProp(0, 0, 0, 'tile_prop_6');
-    this.addProp(3, 0, 0.5, 'tile_prop_4');
-    this.addProp(6, 0, 2, 'tile_prop_5');
-    this.addProp(6, 4, 0, 'tile_prop_3');
+    if (!this.textures.exists(ARENA_TEXTURE_KEY)) {
+      this.addProp(0, 0, 0, 'tile_prop_6');
+      this.addProp(3, 0, 0.5, 'tile_prop_4');
+      this.addProp(6, 0, 2, 'tile_prop_5');
+      this.addProp(6, 4, 0, 'tile_prop_3');
+    }
 
     if (data?.state) {
       this.syncBattleState(data.state);
@@ -99,6 +110,9 @@ export class BattleScene extends Phaser.Scene {
     if (!this.cfg) return;
     const dtSec = delta * 0.001;
     this.elapsedSec += dtSec;
+    if (this.backdrop) {
+      tickArenaMotes(this.backdrop, this.scale.width, this.scale.height, this.elapsedSec, this.reducedMotion);
+    }
     for (const vis of this.units.values()) {
       tickUnitRig(vis, this.cfg, dtSec, this.elapsedSec, this.reducedMotion);
     }
@@ -113,6 +127,7 @@ export class BattleScene extends Phaser.Scene {
   private syncBattleState(state: BattleState): void {
     this.currentState = state;
     const registry = loadStarterRegistry();
+    const flatArena = this.textures.exists(ARENA_TEXTURE_KEY);
     const allUnits = [...state.player.combatants, ...state.enemy.combatants];
     const seen = new Set(allUnits.map((u) => u.uid));
 
@@ -129,7 +144,7 @@ export class BattleScene extends Phaser.Scene {
         const creature = createCreatureFromFrame(unit.uid, unit.frameId, registry);
         const facing = unit.side === 'player' ? 'front-right' : 'front-left';
         const bundle = ensureCreatureTextures(this, creature, registry, facing);
-        vis = createUnitVisual(this, unit, bundle, idx, (uid) => {
+        vis = createUnitVisual(this, unit, bundle, idx, flatArena, (uid) => {
           this.bus.emit('battle:unitClicked', { uid });
         });
         this.units.set(unit.uid, vis);
@@ -210,16 +225,22 @@ export class BattleScene extends Phaser.Scene {
   }
 
   private layoutScene(width: number, height: number): void {
-    if (!this.bgGraphics || !this.terrainGraphics) return;
+    if (!this.bgGraphics || !this.terrainGraphics || !this.backdrop) return;
     drawVolumetricBeams(this.bgGraphics, width, height);
-    this.cfg = buildArenaConfig(width, height, 7, 5);
-    drawDioramaTerrain(this.terrainGraphics, this.cfg);
-    for (const vis of this.units.values()) positionUnitVisual(vis, this.cfg);
-    const propScale = this.cfg.tileW / 185;
-    for (const pr of this.props) {
-      const p = isoToScreen(pr.gx, pr.gy, pr.elev, this.cfg);
-      pr.sprite.setPosition(p.x, p.y + 4).setScale(propScale).setDepth(15 + p.y);
+    const { hasImage, tileCfg } = layoutArenaBackdrop(this.backdrop, width, height);
+    if (hasImage) {
+      this.cfg = tileCfg;
+      this.terrainGraphics.clear();
+    } else {
+      this.cfg = buildArenaConfig(width, height, 7, 5);
+      drawDioramaTerrain(this.terrainGraphics, this.cfg);
+      const propScale = this.cfg.tileW / 185;
+      for (const pr of this.props) {
+        const p = isoToScreen(pr.gx, pr.gy, pr.elev, this.cfg);
+        pr.sprite.setPosition(p.x, p.y + 4).setScale(propScale).setDepth(15 + p.y);
+      }
     }
+    for (const vis of this.units.values()) positionUnitVisual(vis, this.cfg);
     this.redrawGrid();
   }
 

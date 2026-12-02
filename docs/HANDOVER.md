@@ -46,21 +46,21 @@
 - `src/creatures/`: Modular bean-silhouette NeoPixel schema (`schema.ts` — facing z-orders, pivots, elemental palette LUTs), parts (`beanParts.ts`), and 4-pose sheet + normal-map assembler (`assembler.ts`).
 - `src/rendering/`: WebGL `HD2DLitSpritePipeline` (`litSpritePipeline.ts`), pure damped spring & shadow projection math (`springPhysics.ts`, `isoMath.ts`), and elemental pixel bursts (`billboardUnit.ts`).
 - `src/animation/`: 4-column horizontal sheet slicer (`sliceMath.ts`, `sheetImporter.ts`) and combat hop/attack/cast/recoil state machine (`combatAnimator.ts`).
-- `src/game/`: Phaser 3 scenes & 2.5D pixel rendering (`createGame.ts`, `BootScene.ts`, `TitleScene.ts`, `BattleScene.ts`, `battleVisuals.ts`, `isoArena.ts`, `pixelDraw.ts`, `creatureParts.ts`, `creatureRenderer.ts`).
+- `src/game/`: Phaser 3 scenes & 2.5D pixel rendering (`createGame.ts`, `BootScene.ts`, `TitleScene.ts`, `BattleScene.ts`, `arenaBackdrop.ts`, `battleVisuals.ts`, `isoArena.ts`, `pixelDraw.ts`, `creatureParts.ts`, `creatureRenderer.ts`).
 - `src/ui/`: Mobile-first DOM overlays & PWA (`styles.css`, `titleOverlay.ts`, `teamSelect.ts`, `battleHud.ts`, `battleResult.ts`, `battleController.ts`, `settingsModal.ts`, `pwaUpdate.ts`).
 - `src/save/`: Atomic IndexedDB saves & `.json` export/import (`db.ts`).
-- `tools/`: `generate-redesign-manifest.ts` (`assets/prompts/creature_redesign_manifest.json`), `process-assets.mjs` + `process-assets.d.mts`, `validate-data.ts`, `sim-battle.ts`, `generate-icons.mjs`, and stubs `sim-gacha.ts`, `sim-economy.ts`.
-- `assets/raw/` -> `public/assets/processed/tiles/`: Generated 2.5D verdant diorama tileset sliced into `sprite_00.png`..`sprite_07.png` + `atlas.json`.
+- `tools/`: `pack-creature-sheet.mjs` + `pack-creature-sheet.d.mts` (`512x128` 4-pose sheet packer), `generate-redesign-manifest.ts` (`assets/prompts/creature_redesign_manifest.json`), `process-assets.mjs` + `process-assets.d.mts`, `validate-data.ts`, `sim-battle.ts`, `generate-icons.mjs`, and stubs `sim-gacha.ts`, `sim-economy.ts`.
+- `assets/raw/` -> `public/assets/processed/`: Generated `arenas/verdant_ruin_arena.jpg` (`1280x720`), 6 starter `creatures/frame_*.png` (`512x128` 4-pose sheets), and `tiles/sprite_00..07.png` + `atlas.json`.
 - `research/`: `01-tonal-contrast-grimdark-worldbuilding.md`, `02-biopunk-megacity-catacombs.md`, `03-modular-anatomy-creature-naming.md`.
 
 ---
 
 ## 4. Verified Baseline & Commands
-- `npm run check`: `tsc --noEmit`, `eslint .`, `vitest run` (`11` files, `28` tests), `validate:data` (`68` strings, `3` placeholders, `canonVersion=4`, `worldYear=3337`, `6` frames, `36` parts, `24` cards, `12` passives).
-- `npm run sim:battle`: `10,000` battles in `2.81s`, median `8` rounds (`IQR [7, 9]`), classes in `48.36–53.98%`, max part/card delta `57.68%` (`+7.68` pts).
-- `npm run build`: `25` precache entries (`1517.44 KiB`, under `5 MB`, `dist/sw.js`).
-- `npm run test:e2e` (`BypassSandbox: true`): `4 passed (1.3m)` — Playtest Script A desktop `1280x720` (`57.5s`) + phone `390x844` (`16.3s`, `>= 30` FPS) + title desktop (`2.4s`) + phone (`686ms`).
-- `npm run test:offline` (`BypassSandbox: true`): `1 passed (9.8s)` — offline load, full round battle, IndexedDB save, and offline reload with zero external requests.
+- `npm run check`: `tsc --noEmit`, `eslint .`, `vitest run` (`11` files, `29` tests), `validate:data` (`68` strings, `3` placeholders, `canonVersion=4`, `worldYear=3337`, `6` frames, `36` parts, `24` cards, `12` passives).
+- `npm run sim:battle`: `10,000` battles in `2.91s`, median `8` rounds (`IQR [7, 9]`), classes in `48.36–53.98%`, max part/card delta `57.68%` (`+7.68` pts).
+- `npm run build`: `32` precache entries (`2148.93 KiB`, under `5 MB`, `dist/sw.js`).
+- `npm run test:e2e` (`BypassSandbox: true`): `4 passed (59.6s)` — Playtest Script A desktop `1280x720` (`37.7s`) + phone `390x844` (`14.8s`, `>= 30` FPS) + title desktop (`3.0s`) + phone (`756ms`).
+- `npm run test:offline` (`BypassSandbox: true`): `1 passed (11.9s)` — offline load, full round battle, IndexedDB save, and offline reload with zero external requests.
 
 ---
 

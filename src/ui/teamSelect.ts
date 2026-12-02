@@ -4,7 +4,6 @@ import type { AppEvents, EventBus } from '../core/eventBus';
 import { computeCreatureStats, createCreatureFromFrame } from '../core/genome';
 import { formatString, getString, type StringTable } from '../core/strings';
 import type { ClassId, FrameDef } from '../core/types';
-import { renderCreaturePortraitUrl } from '../game/creatureRenderer';
 
 const CLASS_ICON: Record<ClassId, string> = {
   tide: '●',
@@ -93,10 +92,11 @@ function createFramePickButton(
   btn.className = 'creature-pick-btn';
   btn.dataset.testid = `pick-${frame.id}`;
 
-  const img = document.createElement('img');
-  img.src = renderCreaturePortraitUrl(sample, registry);
-  img.alt = frame.name;
-  img.className = 'creature-portrait';
+  const portrait = document.createElement('div');
+  portrait.className = 'creature-portrait creature-portrait-hd';
+  portrait.setAttribute('role', 'img');
+  portrait.setAttribute('aria-label', frame.name);
+  portrait.style.backgroundImage = `url('/assets/processed/creatures/${frame.id}.png')`;
 
   const info = document.createElement('div');
   info.className = 'creature-pick-info';
@@ -116,7 +116,7 @@ function createFramePickButton(
     info.append(loreEl);
   }
   info.append(role);
-  btn.append(img, info);
+  btn.append(portrait, info);
   btn.addEventListener('click', () => onToggle(frame.id));
   return { btn, role };
 }

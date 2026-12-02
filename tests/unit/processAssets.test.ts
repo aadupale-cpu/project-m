@@ -6,6 +6,7 @@ import {
   resizeNearest,
   sliceConnectedRegions,
 } from '../../tools/process-assets.mjs';
+import { packFourPoseSheet } from '../../tools/pack-creature-sheet.mjs';
 
 describe('2.5D asset processor', () => {
   it('round-trips RGBA PNG encoding/decoding and removes border background while preserving interior dark outlines', () => {
@@ -53,5 +54,45 @@ describe('2.5D asset processor', () => {
 
     const resized = resizeNearest(keyed, w, h, 8, 8);
     expect(resized.length).toBe(8 * 8 * 4);
+  });
+
+  it('packs 4 horizontal creature poses into a 512x128 sheet preserving detached particles', () => {
+    const w = 64;
+    const h = 16;
+    const rgba = Buffer.alloc(w * h * 4);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const idx = (y * w + x) * 4;
+        rgba[idx] = 28;
+        rgba[idx + 1] = 30;
+        rgba[idx + 2] = 36;
+        rgba[idx + 3] = 255;
+      }
+    }
+    // Place 4 sprites centered at x = 8, 24, 40, 56 plus a detached sparkle on pose 3
+    for (const cx of [8, 24, 40, 56]) {
+      for (let y = 4; y <= 11; y++) {
+        for (let x = cx - 3; x <= cx + 3; x++) {
+          const idx = (y * w + x) * 4;
+          rgba[idx] = 240;
+          rgba[idx + 1] = 160;
+          rgba[idx + 2] = 72;
+          rgba[idx + 3] = 255;
+        }
+      }
+    }
+    // Detached sparkle near pose 3 (x=42, y=1)
+    const sIdx = (1 * w + 42) * 4;
+    rgba[sIdx] = 255;
+    rgba[sIdx + 1] = 240;
+    rgba[sIdx + 2] = 120;
+    rgba[sIdx + 3] = 255;
+
+    const packed = packFourPoseSheet({ width: w, height: h, rgba }, { tolerance: 24, frameSize: 128 });
+    expect(packed.width).toBe(512);
+    expect(packed.height).toBe(128);
+    expect(packed.rgba[3]).toBe(0);
+    expect(packed.boxes.every((b) => !b.empty)).toBe(true);
+    expect(packed.boxes[2]?.y).toBe(1); // detached sparkle preserved inside pose 3 box
   });
 });

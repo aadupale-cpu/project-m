@@ -283,6 +283,12 @@ input:focus-visible {
   flex-shrink: 0;
 }
 
+.creature-portrait-hd {
+  background-size: 400% 100%;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+}
+
 .creature-pick-info {
   display: flex;
   flex-direction: column;
