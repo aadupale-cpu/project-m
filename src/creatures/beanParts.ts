@@ -26,25 +26,26 @@ export function drawBeanBaseBody(
   cy: number,
   pose: NeoPixelPose,
 ): void {
-  const squat = pose === 'ready' ? 1 : pose === 'cast' ? -3 : 0;
-  const rx = rig === 'chibi_plump_bud' ? 17 : pose === 'ready' ? 16.5 : 15.5;
-  const ry = pose === 'cast' ? 15 : rig === 'chibi_round_fin' ? 13 : 13.5;
+  const isCast = pose === 'cast';
+  const squat = pose === 'ready' ? 2 : isCast ? -2 : 0;
+  const rx = isCast ? 14 : rig === 'chibi_plump_bud' ? 19 : 18;
+  const ry = isCast ? 14.5 : rig === 'chibi_round_fin' ? 11.5 : 12;
   const by = cy + squat;
 
-  // Chubby cat/beast ears or bud nubs rising from the bean torso silhouette
-  fillTriangle(grid, cx - 12, by - 8, cx - 15, by - 20, cx - 4, by - 12, lut.midtone);
-  fillTriangle(grid, cx + 4, by - 12, cx + 13, by - 20, cx + 12, by - 7, lut.deepShadow);
-  fillTriangle(grid, cx - 11, by - 10, cx - 13, by - 17, cx - 6, by - 12, lut.highlight);
+  // Chubby cat/beast ears rising from the horizontal bean-loaf silhouette
+  fillTriangle(grid, cx - 12, by - 7, cx - 15, by - 18, cx - 4, by - 10, lut.midtone);
+  fillTriangle(grid, cx + 4, by - 10, cx + 13, by - 18, cx + 11, by - 6, lut.deepShadow);
+  fillTriangle(grid, cx - 11, by - 8, cx - 13, by - 15, cx - 6, by - 10, lut.highlight);
 
   if (rig === 'chibi_cube_husk') {
-    fillRect(grid, cx - 15, by - 12, 30, 24, lut.midtone);
-    fillRect(grid, cx - 12, by + 2, 20, 10, lut.belly);
+    fillRect(grid, cx - 17, by - 10, 34, 21, lut.midtone);
+    fillRect(grid, cx - 13, by + 2, 22, 8, lut.belly);
     return;
   }
   fillEllipse(grid, cx, by, rx, ry, lut.midtone);
-  fillEllipse(grid, cx - 4, by - 5, rx * 0.62, ry * 0.45, lut.highlight);
-  fillEllipse(grid, cx + 4, by + 6, rx * 0.58, ry * 0.42, lut.deepShadow);
-  fillEllipse(grid, cx - 2, by + 6, rx * 0.54, ry * 0.44, lut.belly);
+  fillEllipse(grid, cx - 4, by - 4, rx * 0.62, ry * 0.45, lut.highlight);
+  fillEllipse(grid, cx + 4, by + 5, rx * 0.58, ry * 0.42, lut.deepShadow);
+  fillEllipse(grid, cx - 2, by + 5, rx * 0.54, ry * 0.44, lut.belly);
 }
 
 export function drawBeanEyes(
@@ -126,16 +127,19 @@ export function drawBeanLimbs(
   const fy = cy + (pose === 'cast' ? 10 : 12);
 
   if (pose === 'cast') {
-    fillEllipse(grid, cx - 11, cy - 2, 3.5, 4.5, lut.highlight);
-    fillEllipse(grid, cx + 7, cy - 3, 3.5, 4.5, c);
+    fillEllipse(grid, cx - 10, cy - 2, 3.2, 4.2, lut.highlight);
+    fillEllipse(grid, cx + 6, cy - 3, 3.2, 4.2, c);
     fillEllipse(grid, cx - 6, fy + 2, 4, 3, dark);
     fillEllipse(grid, cx + 5, fy + 2, 4, 3, dark);
     return;
   }
-  const stride = pose === 'attack' ? 4 : pose === 'ready' ? 2 : 0;
-  fillEllipse(grid, cx - 9 - stride, fy, 4.5, 3, lut.highlight);
-  fillEllipse(grid, cx + 7 + stride * 0.5, fy, 4.5, 3, dark);
-  fillEllipse(grid, cx - 14 - stride, cy + 4, 4, 3.5, c);
+  // 4 stubby quadruped legs under the horizontal bean-loaf body
+  const splay = pose === 'ready' ? 2 : 0;
+  const lunge = pose === 'attack' ? 4 : 0;
+  fillEllipse(grid, cx - 13 - lunge - splay, fy - 1, 3.8, 3.2, lut.highlight);
+  fillEllipse(grid, cx - 4 - lunge, fy + 1, 3.8, 3.2, c);
+  fillEllipse(grid, cx + 7 + lunge * 0.6, fy, 3.8, 3.2, dark);
+  fillEllipse(grid, cx + 14 + lunge + splay, fy - 1, 3.6, 3, dark);
 }
 
 export function drawNeoPixelPoseVfx(

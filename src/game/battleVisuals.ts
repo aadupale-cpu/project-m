@@ -34,8 +34,8 @@ export function createUnitVisual(
   const auraRing = scene.add.ellipse(0, 2, 46, 18, 0xf2b84b, 0).setStrokeStyle(2, 0xf2b84b, 0.9);
   auraRing.setVisible(false);
 
-  const baseSpriteScale = bundle.isHdSheet ? 0.62 : 1;
-  const originY = bundle.isHdSheet ? 0.92 : 0.85;
+  const baseSpriteScale = bundle.isHdSheet ? 0.66 : 1;
+  const originY = bundle.isHdSheet ? 0.90 : 0.85;
   const sprite = scene.add
     .sprite(0, 4, bundle.sheetKey, bundle.frames.ready)
     .setOrigin(0.5, originY)
@@ -47,10 +47,10 @@ export function createUnitVisual(
   sprite.setInteractive({ useHandCursor: true });
   sprite.on('pointerdown', () => onClick(unit.uid));
 
-  const barBg = scene.add.rectangle(0, -64, 46, 7, 0x1e2229, 0.92).setStrokeStyle(1, 0xf8f3e6, 0.7);
+  const barBg = scene.add.rectangle(0, -58, 46, 7, 0x1e2229, 0.92).setStrokeStyle(1, 0xf8f3e6, 0.7);
   const hpColor = unit.side === 'player' ? 0x52b788 : 0xf06d54;
-  const hpFill = scene.add.rectangle(-22, -64, 44, 5, hpColor, 1).setOrigin(0, 0.5);
-  const shieldFill = scene.add.rectangle(-22, -70, 0, 3, 0x7dbfe8, 1).setOrigin(0, 0.5);
+  const hpFill = scene.add.rectangle(-22, -58, 44, 5, hpColor, 1).setOrigin(0, 0.5);
+  const shieldFill = scene.add.rectangle(-22, -64, 0, 3, 0x7dbfe8, 1).setOrigin(0, 0.5);
 
   container.add([shadow, auraRing, sprite, barBg, hpFill, shieldFill]);
   return {

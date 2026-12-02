@@ -23,8 +23,8 @@ function rgbToHex(rgb: readonly [number, number, number]): string {
 function buildCreaturePrompt(frame: FrameDef, className: string, midHex: string): string {
   return [
     `2.5D HD-2D NeoPixel tactical RPG sprite sheet for ${frame.name} (${className} organ caste).`,
-    'Preserve a round, chubby bean-shaped torso with stubby limbs, oversized expressive eyes revealing subtle once-human vestiges,',
-    `base midtone ${midHex}, and 6 modular anatomical trait anchors (crest, eyes, maw, mantle, limbs, tail) matching rig ${frame.rig}.`,
+    'Preserve a quadruped horizontal chubby bean-loaf torso resting on 4 stubby legs (wider than tall, standing on all 4 legs in idle/ready, leaping quadruped pounce in attack, rearing onto hind legs in cast),',
+    `oversized expressive eyes revealing subtle once-human vestiges, base midtone ${midHex}, and 6 modular anatomical trait anchors (crest, eyes, maw, mantle, limbs, tail) matching rig ${frame.rig}.`,
     'Render in high-bit crisp pixel art with dark pixel-art sel-out outlines, subtle ordered dithering,',
     'warm top-left golden-hour rim lighting, and grounded contact shadows.',
     'Display 4 consistent isometric 3/4 view poses side by side: idle bounce, combat ready stance, forward lunge attack, and elemental cast pose',

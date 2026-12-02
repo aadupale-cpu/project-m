@@ -7,7 +7,7 @@
 - **Tactical Clarity**: Toggleable translucent glowing tactical grid overlay on arena tiles (glowing blue for ally/movement range, glowing amber for valid attack targets).
 
 ## 2. Creature Design Grammar (Chibi + Body Horror)
-- **Body Types**: Chunky, rounded, expressive chibi base silhouettes with 6 swappable modular part slots (`Crest`, `Eyes`, `Maw`, `Mantle`, `Limbs`, `Tail`).
+- **Body Types**: Quadruped horizontal chubby egg/bean-loaf silhouettes resting low on 4 stubby legs (wider than tall, NO bipedal standing torsos — rearing onto hind legs only in `cast` poses) with 6 swappable modular part slots (`Crest`, `Eyes`, `Maw`, `Mantle`, `Limbs`, `Tail`).
 - **Tonal Contrast**: Candy-bright, high-contrast palettes and adorable proportions paired with grotesque, unmistakable biotech/body-horror modular traits (surgical stitches, cracked halos, crimson third eyes, bone cleavers, marrow spikes).
 - **Four Tactical States**: Every creature renders cleanly in `idle`, `stance`, `attack` (leaping lunge + pixel VFX), and `cast` (glowing aura motes).
 

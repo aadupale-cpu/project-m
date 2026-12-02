@@ -185,7 +185,7 @@
         "limbs": "part_tide_limbs",
         "tail": "part_tide_tail"
       },
-      "prompt": "2.5D HD-2D NeoPixel tactical RPG sprite sheet for Brine-Tot (Ichor organ caste). Preserve a round, chubby bean-shaped torso with stubby limbs, oversized expressive eyes revealing subtle once-human vestiges, base midtone #4caed8, and 6 modular anatomical trait anchors (crest, eyes, maw, mantle, limbs, tail) matching rig chibi_round_fin. Render in high-bit crisp pixel art with dark pixel-art sel-out outlines, subtle ordered dithering, warm top-left golden-hour rim lighting, and grounded contact shadows. Display 4 consistent isometric 3/4 view poses side by side: idle bounce, combat ready stance, forward lunge attack, and elemental cast pose on a solid dark charcoal background (#1C1E24), no text, no labels, no borders."
+      "prompt": "2.5D HD-2D NeoPixel tactical RPG sprite sheet for Brine-Tot (Ichor organ caste). Preserve a quadruped horizontal chubby bean-loaf torso resting on 4 stubby legs (wider than tall, standing on all 4 legs in idle/ready, leaping quadruped pounce in attack, rearing onto hind legs in cast), oversized expressive eyes revealing subtle once-human vestiges, base midtone #4caed8, and 6 modular anatomical trait anchors (crest, eyes, maw, mantle, limbs, tail) matching rig chibi_round_fin. Render in high-bit crisp pixel art with dark pixel-art sel-out outlines, subtle ordered dithering, warm top-left golden-hour rim lighting, and grounded contact shadows. Display 4 consistent isometric 3/4 view poses side by side: idle bounce, combat ready stance, forward lunge attack, and elemental cast pose on a solid dark charcoal background (#1C1E24), no text, no labels, no borders."
     },
     {
       "id": "frame_ember",
@@ -210,7 +210,7 @@
         "limbs": "part_ember_limbs",
         "tail": "part_ember_tail"
       },
-      "prompt": "2.5D HD-2D NeoPixel tactical RPG sprite sheet for Fever-Pup (Pyre organ caste). Preserve a round, chubby bean-shaped torso with stubby limbs, oversized expressive eyes revealing subtle once-human vestiges, base midtone #f27e38, and 6 modular anatomical trait anchors (crest, eyes, maw, mantle, limbs, tail) matching rig chibi_round_horn. Render in high-bit crisp pixel art with dark pixel-art sel-out outlines, subtle ordered dithering, warm top-left golden-hour rim lighting, and grounded contact shadows. Display 4 consistent isometric 3/4 view poses side by side: idle bounce, combat ready stance, forward lunge attack, and elemental cast pose on a solid dark charcoal background (#1C1E24), no text, no labels, no borders."
+      "prompt": "2.5D HD-2D NeoPixel tactical RPG sprite sheet for Fever-Pup (Pyre organ caste). Preserve a quadruped horizontal chubby bean-loaf torso resting on 4 stubby legs (wider than tall, standing on all 4 legs in idle/ready, leaping quadruped pounce in attack, rearing onto hind legs in cast), oversized expressive eyes revealing subtle once-human vestiges, base midtone #f27e38, and 6 modular anatomical trait anchors (crest, eyes, maw, mantle, limbs, tail) matching rig chibi_round_horn. Render in high-bit crisp pixel art with dark pixel-art sel-out outlines, subtle ordered dithering, warm top-left golden-hour rim lighting, and grounded contact shadows. Display 4 consistent isometric 3/4 view poses side by side: idle bounce, combat ready stance, forward lunge attack, and elemental cast pose on a solid dark charcoal background (#1C1E24), no text, no labels, no borders."
     },
     {
       "id": "frame_bloom",
@@ -235,7 +235,7 @@
         "limbs": "part_bloom_limbs",
         "tail": "part_bloom_tail"
       },
-      "prompt": "2.5D HD-2D NeoPixel tactical RPG sprite sheet for Moss-Kin (Spore organ caste). Preserve a round, chubby bean-shaped torso with stubby limbs, oversized expressive eyes revealing subtle once-human vestiges, base midtone #5cc080, and 6 modular anatomical trait anchors (crest, eyes, maw, mantle, limbs, tail) matching rig chibi_plump_bud. Render in high-bit crisp pixel art with dark pixel-art sel-out outlines, subtle ordered dithering, warm top-left golden-hour rim lighting, and grounded contact shadows. Display 4 consistent isometric 3/4 view poses side by side: idle bounce, combat ready stance, forward lunge attack, and elemental cast pose on a solid dark charcoal background (#1C1E24), no text, no labels, no borders."
+      "prompt": "2.5D HD-2D NeoPixel tactical RPG sprite sheet for Moss-Kin (Spore organ caste). Preserve a quadruped horizontal chubby bean-loaf torso resting on 4 stubby legs (wider than tall, standing on all 4 legs in idle/ready, leaping quadruped pounce in attack, rearing onto hind legs in cast), oversized expressive eyes revealing subtle once-human vestiges, base midtone #5cc080, and 6 modular anatomical trait anchors (crest, eyes, maw, mantle, limbs, tail) matching rig chibi_plump_bud. Render in high-bit crisp pixel art with dark pixel-art sel-out outlines, subtle ordered dithering, warm top-left golden-hour rim lighting, and grounded contact shadows. Display 4 consistent isometric 3/4 view poses side by side: idle bounce, combat ready stance, forward lunge attack, and elemental cast pose on a solid dark charcoal background (#1C1E24), no text, no labels, no borders."
     },
     {
       "id": "frame_gale",
@@ -260,7 +260,7 @@
         "limbs": "part_gale_limbs",
         "tail": "part_gale_tail"
       },
-      "prompt": "2.5D HD-2D NeoPixel tactical RPG sprite sheet for Twitch-Pip (Nerve organ caste). Preserve a round, chubby bean-shaped torso with stubby limbs, oversized expressive eyes revealing subtle once-human vestiges, base midtone #eeb242, and 6 modular anatomical trait anchors (crest, eyes, maw, mantle, limbs, tail) matching rig chibi_plump_wing. Render in high-bit crisp pixel art with dark pixel-art sel-out outlines, subtle ordered dithering, warm top-left golden-hour rim lighting, and grounded contact shadows. Display 4 consistent isometric 3/4 view poses side by side: idle bounce, combat ready stance, forward lunge attack, and elemental cast pose on a solid dark charcoal background (#1C1E24), no text, no labels, no borders."
+      "prompt": "2.5D HD-2D NeoPixel tactical RPG sprite sheet for Twitch-Pip (Nerve organ caste). Preserve a quadruped horizontal chubby bean-loaf torso resting on 4 stubby legs (wider than tall, standing on all 4 legs in idle/ready, leaping quadruped pounce in attack, rearing onto hind legs in cast), oversized expressive eyes revealing subtle once-human vestiges, base midtone #eeb242, and 6 modular anatomical trait anchors (crest, eyes, maw, mantle, limbs, tail) matching rig chibi_plump_wing. Render in high-bit crisp pixel art with dark pixel-art sel-out outlines, subtle ordered dithering, warm top-left golden-hour rim lighting, and grounded contact shadows. Display 4 consistent isometric 3/4 view poses side by side: idle bounce, combat ready stance, forward lunge attack, and elemental cast pose on a solid dark charcoal background (#1C1E24), no text, no labels, no borders."
     },
     {
       "id": "frame_stone",
@@ -285,7 +285,7 @@
         "limbs": "part_stone_limbs",
         "tail": "part_stone_tail"
       },
-      "prompt": "2.5D HD-2D NeoPixel tactical RPG sprite sheet for Marrow-Cub (Marrow organ caste). Preserve a round, chubby bean-shaped torso with stubby limbs, oversized expressive eyes revealing subtle once-human vestiges, base midtone #98a0b2, and 6 modular anatomical trait anchors (crest, eyes, maw, mantle, limbs, tail) matching rig chibi_cube_husk. Render in high-bit crisp pixel art with dark pixel-art sel-out outlines, subtle ordered dithering, warm top-left golden-hour rim lighting, and grounded contact shadows. Display 4 consistent isometric 3/4 view poses side by side: idle bounce, combat ready stance, forward lunge attack, and elemental cast pose on a solid dark charcoal background (#1C1E24), no text, no labels, no borders."
+      "prompt": "2.5D HD-2D NeoPixel tactical RPG sprite sheet for Marrow-Cub (Marrow organ caste). Preserve a quadruped horizontal chubby bean-loaf torso resting on 4 stubby legs (wider than tall, standing on all 4 legs in idle/ready, leaping quadruped pounce in attack, rearing onto hind legs in cast), oversized expressive eyes revealing subtle once-human vestiges, base midtone #98a0b2, and 6 modular anatomical trait anchors (crest, eyes, maw, mantle, limbs, tail) matching rig chibi_cube_husk. Render in high-bit crisp pixel art with dark pixel-art sel-out outlines, subtle ordered dithering, warm top-left golden-hour rim lighting, and grounded contact shadows. Display 4 consistent isometric 3/4 view poses side by side: idle bounce, combat ready stance, forward lunge attack, and elemental cast pose on a solid dark charcoal background (#1C1E24), no text, no labels, no borders."
     },
     {
       "id": "frame_umbra",
@@ -310,7 +310,7 @@
         "limbs": "part_umbra_limbs",
         "tail": "part_umbra_tail"
       },
-      "prompt": "2.5D HD-2D NeoPixel tactical RPG sprite sheet for Hymn-Doll (Choir organ caste). Preserve a round, chubby bean-shaped torso with stubby limbs, oversized expressive eyes revealing subtle once-human vestiges, base midtone #9868d4, and 6 modular anatomical trait anchors (crest, eyes, maw, mantle, limbs, tail) matching rig chibi_round_shroud. Render in high-bit crisp pixel art with dark pixel-art sel-out outlines, subtle ordered dithering, warm top-left golden-hour rim lighting, and grounded contact shadows. Display 4 consistent isometric 3/4 view poses side by side: idle bounce, combat ready stance, forward lunge attack, and elemental cast pose on a solid dark charcoal background (#1C1E24), no text, no labels, no borders."
+      "prompt": "2.5D HD-2D NeoPixel tactical RPG sprite sheet for Hymn-Doll (Choir organ caste). Preserve a quadruped horizontal chubby bean-loaf torso resting on 4 stubby legs (wider than tall, standing on all 4 legs in idle/ready, leaping quadruped pounce in attack, rearing onto hind legs in cast), oversized expressive eyes revealing subtle once-human vestiges, base midtone #9868d4, and 6 modular anatomical trait anchors (crest, eyes, maw, mantle, limbs, tail) matching rig chibi_round_shroud. Render in high-bit crisp pixel art with dark pixel-art sel-out outlines, subtle ordered dithering, warm top-left golden-hour rim lighting, and grounded contact shadows. Display 4 consistent isometric 3/4 view poses side by side: idle bounce, combat ready stance, forward lunge attack, and elemental cast pose on a solid dark charcoal background (#1C1E24), no text, no labels, no borders."
     }
   ],
   "modularParts": [

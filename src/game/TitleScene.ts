@@ -30,7 +30,7 @@ interface DioramaActor {
   elev: number;
 }
 
-const TITLE_FRAMES = ['frame_tide', 'frame_ember', 'frame_umbra'] as const;
+const TITLE_FRAMES = ['frame_bloom', 'frame_gale', 'frame_stone'] as const;
 
 export class TitleScene extends Phaser.Scene {
   private readonly bus: EventBus<AppEvents>;
@@ -68,10 +68,10 @@ export class TitleScene extends Phaser.Scene {
       const creature = createCreatureFromFrame(`title_${i}`, frameId, registry);
       const bundle = ensureCreatureTextures(this, creature, registry, c[3]);
       const shadow = this.add.ellipse(0, 0, 42, 14, 0x10141c, 0.45).setDepth(3);
-      const baseSpriteScale = bundle.isHdSheet ? 0.62 : 1;
+      const baseSpriteScale = bundle.isHdSheet ? 0.66 : 1;
       const sprite = this.add
         .sprite(0, 0, bundle.sheetKey, bundle.frames.idle)
-        .setOrigin(0.5, bundle.isHdSheet ? 0.92 : 0.85)
+        .setOrigin(0.5, bundle.isHdSheet ? 0.90 : 0.85)
         .setDepth(4);
       if (bundle.isHdSheet && c[3] === 'front-left') {
         sprite.setFlipX(true);

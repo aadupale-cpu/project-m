@@ -49,21 +49,22 @@
 - `src/game/`: Phaser 3 scenes & 2.5D pixel rendering (`createGame.ts`, `BootScene.ts`, `TitleScene.ts`, `BattleScene.ts`, `arenaBackdrop.ts`, `battleVisuals.ts`, `isoArena.ts`, `pixelDraw.ts`, `creatureParts.ts`, `creatureRenderer.ts`).
 - `src/ui/`: Mobile-first DOM overlays & PWA (`styles.css`, `titleOverlay.ts`, `teamSelect.ts`, `battleHud.ts`, `battleResult.ts`, `battleController.ts`, `settingsModal.ts`, `pwaUpdate.ts`).
 - `src/save/`: Atomic IndexedDB saves & `.json` export/import (`db.ts`).
-- `tools/`: `pack-creature-sheet.mjs` + `pack-creature-sheet.d.mts` (`512x128` 4-pose sheet packer), `generate-redesign-manifest.ts` (`assets/prompts/creature_redesign_manifest.json`), `process-assets.mjs` + `process-assets.d.mts`, `validate-data.ts`, `sim-battle.ts`, `generate-icons.mjs`, and stubs `sim-gacha.ts`, `sim-economy.ts`.
-- `assets/raw/` -> `public/assets/processed/`: Generated `arenas/verdant_ruin_arena.jpg` (`1280x720`), 6 starter `creatures/frame_*.png` (`512x128` 4-pose sheets), and `tiles/sprite_00..07.png` + `atlas.json`.
+- `tools/`: `pack-creature-sheet.mjs` + `pack-creature-sheet.d.mts` (`512x128` 4-pose sheet packer), `recolor-quadruped.mjs` (HSV hue-shift LUT tool), `generate-redesign-manifest.ts` (`assets/prompts/creature_redesign_manifest.json`), `process-assets.mjs` + `process-assets.d.mts`, `validate-data.ts`, `sim-battle.ts`, `generate-icons.mjs`, and stubs `sim-gacha.ts`, `sim-economy.ts`.
+- `assets/raw/` -> `public/assets/processed/`: Generated `arenas/verdant_ruin_arena.jpg` (`1280x720`), 6 quadruped `creatures/frame_*.png` (`frame_bloom`, `frame_gale`, `frame_stone` unique + temporary LUT variants `frame_tide`, `frame_ember`, `frame_umbra` pending quota reset), and `tiles/sprite_00..07.png` + `atlas.json`.
 - `research/`: `01-tonal-contrast-grimdark-worldbuilding.md`, `02-biopunk-megacity-catacombs.md`, `03-modular-anatomy-creature-naming.md`.
 
 ---
 
 ## 4. Verified Baseline & Commands
 - `npm run check`: `tsc --noEmit`, `eslint .`, `vitest run` (`11` files, `29` tests), `validate:data` (`68` strings, `3` placeholders, `canonVersion=4`, `worldYear=3337`, `6` frames, `36` parts, `24` cards, `12` passives).
-- `npm run sim:battle`: `10,000` battles in `2.91s`, median `8` rounds (`IQR [7, 9]`), classes in `48.36–53.98%`, max part/card delta `57.68%` (`+7.68` pts).
-- `npm run build`: `32` precache entries (`2148.93 KiB`, under `5 MB`, `dist/sw.js`).
-- `npm run test:e2e` (`BypassSandbox: true`): `4 passed (59.6s)` — Playtest Script A desktop `1280x720` (`37.7s`) + phone `390x844` (`14.8s`, `>= 30` FPS) + title desktop (`3.0s`) + phone (`756ms`).
-- `npm run test:offline` (`BypassSandbox: true`): `1 passed (11.9s)` — offline load, full round battle, IndexedDB save, and offline reload with zero external requests.
+- `npm run sim:battle`: `10,000` battles in `3.26s`, median `8` rounds (`IQR [7, 9]`), classes in `48.36–53.98%`, max part/card delta `57.68%` (`+7.68` pts).
+- `npm run build`: `32` precache entries (`2145.01 KiB`, under `5 MB`, `dist/sw.js`).
+- `npm run test:e2e` (`BypassSandbox: true`): `4 passed (1.1m)` — Playtest Script A desktop `1280x720` (`40.1s`) + phone `390x844` (`15.2s`, `>= 30` FPS) + title desktop (`3.3s`) + phone (`822ms`).
+- `npm run test:offline` (`BypassSandbox: true`): `1 passed (12.7s)` — offline load, full round battle, IndexedDB save, and offline reload with zero external requests.
 
 ---
 
 ## 5. Next Up After Break
 1. **Interview Round 4 (Protagonist & companions)** & **Round 5 (Conflict, factions & summoning lore)** using Inspiration Cards from `research/03-modular-anatomy-creature-naming.md`.
 2. **Phase 3 (Summoning)**: Build Starter/Standard/Featured/Part banners, pity counters, odds/history modal, skippable summon sequence, collection codex, Echo conversion, star promotion, and `sim:gacha`.
+3. Regenerate unique quadruped art for `frame_tide`, `frame_ember`, and `frame_umbra` once `image-generator` quota resets (~3h32m from 2026-12-02 14:05 UTC+7).
