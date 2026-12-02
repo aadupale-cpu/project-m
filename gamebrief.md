@@ -1,7 +1,7 @@
 # Project Menagerie (`project-m`) — Comprehensive Device Handoff & Game Brief
 
 > **Repository**: `https://github.com/aadupale-cpu/project-m` (branch `main`, private)
-> **Last Updated**: 2026-12-02 · **Canon Version**: `4` · **Current Phase**: Phase 2 Complete + **9-Class Modular Creature System in progress** (6 Basic + 3 Rare classes, 23 bodies, 216 parts, 54 pure archetypes, Rare Shiny palettes) | Next: Part/preset generation + manifest + build + tests
+> **Last Updated**: 2026-12-02 · **Canon Version**: `7` · **Current Phase**: Phase 2 Complete + Canon Rounds 1–7 Locked; Phase 3 Summoning Ready** (6 Basic + 3 Rare classes, 23 bodies, 216 parts, 54 pure archetypes, Rare Shiny palettes) | Next: Part/preset generation + manifest + build + tests
 > **Note**: This file (`gamebrief.md`) is the living cross-device handoff brief. Do **not** edit the original installer bundle `GAME_BRIEF.md`.
 
 ---
@@ -114,7 +114,7 @@ node tools/generate-godot-presets.mjs  # **54** homozygous pure_01..pure_54.tres
 | **Phase 1** | Deterministic core, PRNG, genome, 3v3 battle engine, `sim:battle` (10k battles) | Round 2 | **DONE** | Ported to pure C# in `godot/Core/` & `godot/Tests/` |
 | **Phase 2** | Playable 3v3 battle slice, 3D diorama arena, quadruped rigs, UI, saves | Round 3 | **DONE** | Ported to **Godot 4.7.2 Mono (.NET 10 / C#)** in `godot/` |
 | **Modular Engine (Prompts 1–4 + 9-Class Upgrade)** | 3D `Marker3D` socket rig, 23 unique bodies + 216 distinct parts + 239 `.tres`, **54 pure archetypes (6 per 9 classes)** + `CreatureRegistry` autoload + procedural randomizer, Punnett-square Mendelian breeding (`37.5/9.375/3.125`), Interactive 3D Creature Lab, **Rare Shiny palettes for Class_07/08/09** | — | **IN PROGRESS** | 9 classes defined; part/preset generation + manifest + build + tests pending |
-| **Phase 3** | **Summoning System** (Starter/Standard/Featured/Part banners, pity 10/60/80, rates/history UI, codex, Echo duplicates, `sim:gacha` 1M pulls) | Rounds 4 & 5 | **NEXT** | Build in Godot 4.7.2 C# using `CreatureRegistry` & `CreatureGenerator` |
+| **Phase 3** | **Summoning System** (Starter/Standard/Featured/Part banners, pity `10/60/80`, rates/history UI, codex, Echo duplicates, `sim:gacha` 1M pulls) | Rounds 4 & 5 | **IN PROGRESS** | Build in Godot 4.7.2 C# using `CreatureRegistry` & `CreatureGenerator`; gacha UI, pity counters, banner art, collection codex |
 | **Phase 4** | **Open World MVP** (Region 1 hub/route/trial, roaming wild creatures, taming, shrine, 3 save slots + autosave, mapgen/validator) | Round 6 | Pending | — |
 | **Phase 5** | **Story Slice** (Quest engine, flags/counters, dialogue graphs, Chapter 1 start-to-boss, `/story-compile`) | Round 7 | Pending | — |
 | **Phase 6** | **Progression & Economy** (XP/leveling, stars, Refit Bench, Breeding/Egg hatching by steps, shops, gathering, `sim:economy`) | Round 8 | Pending | Mendelian breeding core already complete! |
@@ -234,6 +234,6 @@ All learned rules are committed inside `.agents/rules/` and `.agents/skills/`:
    - Implement pure C# `SummonEngine.cs` (`godot/Core/`) with dedicated saved `RngStream`, Starter/Standard/Featured/Part banners, pity (`10` Epic, `60` soft / `80` hard Legendary, 50/50 featured guarantee), Echo duplicate conversion, and `1,000,000`-pull `sim:gacha` verification in `godot/Tests/`.
    - Build the Godot 4.7.2 Summoning Shrine UI (exact rates, pity counters, pool, last 200 pulls, spend confirmation, skippable summon reveal onto `ModularCreature3D.tscn`) + Collection Codex.
 3. **Interview Rounds 4 & 5**:
-   - Run `/interview-round` for **Round 4 (Protagonist & Companions)** and **Round 5 (Conflict, Factions & Summoning Lore)** to lock canon for Phase 3–5.
+   - Run `/interview-round` for **Round 7 (Chapters and Set Pieces)** to lock canon for Phase 5 (boss styles, chapter count, twists, set pieces).
 4. **Bridge Bred/Summoned Creatures into 3v3 Battle**:
    - Allow saving bred/summoned `CreatureGenomeResource` creatures into the player's roster in `user://slot_0.json` and selecting them in `MainController.cs` Team Select to fight in the 3D Biopunk Trench-Bastion arena.
