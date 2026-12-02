@@ -1,10 +1,11 @@
 {
-  "canonVersion": 1,
+  "canonVersion": 2,
   "compiledAt": "2026-12-02",
   "sections": [
     "pitch",
     "tone",
     "rating",
-    "inspirations"
+    "inspirations",
+    "world"
   ]
 }

@@ -5,10 +5,11 @@ import { loadStarterRegistry } from '../../src/data/combat/bundle';
 import { validateDataDir } from '../../tools/validate-data';
 
 describe('data validation', () => {
-  it('validates src/data strings, combat data, and placeholder metadata', () => {
+  it('validates src/data strings, combat data, world canon, and placeholder metadata', () => {
     const result = validateDataDir(path.resolve('src/data'));
     expect(result.stringCount).toBeGreaterThan(10);
-    expect(result.canonVersion).toBe(1);
+    expect(result.canonVersion).toBe(2);
+    expect(result.worldYear).toBe(3337);
     expect(result.placeholderCount).toBeGreaterThan(0);
     expect(result.frames).toBe(6);
     expect(result.parts).toBe(36);

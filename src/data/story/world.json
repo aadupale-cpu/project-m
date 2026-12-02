@@ -1,0 +1,12 @@
+{
+  "canonVersion": 2,
+  "year": 3337,
+  "techParadigm": "biotech",
+  "settingKind": "megacity-catacombs",
+  "creatureOrigin": "once-human-homunculi",
+  "conscription": true,
+  "catastrophe": "unexpected-returned-messiah-relic-war",
+  "openingHook": "excised-sector-night-descent",
+  "openingHookTag": "AGENT-CHOICE",
+  "placeholder": true
+}

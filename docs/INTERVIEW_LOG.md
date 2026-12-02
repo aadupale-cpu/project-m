@@ -9,3 +9,10 @@ One Canon Card per locked round, with the round number, date, and canonVersion.
 - **Play Pattern & Platform (4A&D)**: Phone-first short bursts and offline commute sessions (portrait + landscape mobile UX, desktop supported).
 - **Opening Probe (5D — No pause, straight into play)**: Brisk arcade-first entry establishing a bright, snappy facade before dark story and combat hit.
 - **Reference Inspirations**: *Trench Crusade* (stalemated grimdark attrition warfare, zealotry, gruesome sanctity — themes only) and part-based chibi vector battlers (modular base bodies + swappable parts — aesthetics/mechanics only).
+
+## Round 2: World premise (2026-12-02, canonVersion: 2) [LOCKED]
+- **Setting & Era (1D + custom)**: Year **3337** — a multi-tiered industrial-medieval megacity stacked over endless catacombs, driven by **biotechnology instead of machines or cyberpunk**.
+- **Creature Origin (2A + custom)**: Living war-homunculi / flesh-relics that **were once human**, bio-modified and stitched with swappable modular parts beneath bright, cutesy silhouettes.
+- **Society & Grafting (3A)**: Mandatory wartime conscription — every squad splices salvaged bio-parts to survive the front.
+- **Central Catastrophe (4B + custom)**: The awaited Messiah returned—not as humanity expected—shattering into living relics that sparked endless biotech attrition wars (100% original fictional cosmology).
+- **Probe (`5C` `[AGENT-CHOICE]`)**: March straight into the excised sector after dark — implies a bold survival-horror expedition into erased catacomb tiers to uncover the buried truth of the first human conversions.

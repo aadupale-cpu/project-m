@@ -1,6 +1,6 @@
 # Story Bible
 
-canonVersion: 1
+canonVersion: 2
 
 Tags: [LOCKED] user-approved. [AGENT-CHOICE] decided by the agent on request. [PARKED] revisit later. [PLACEHOLDER] temporary content.
 
@@ -27,7 +27,13 @@ Tags: [LOCKED] user-approved. [AGENT-CHOICE] decided by the agent on request. [P
 - Part-based chibi vector battlers (aesthetic/mechanical inspiration only): distinct base body types, 6 swappable visual/card parts, and bright cutesy palettes. 100% original creatures, parts, cards, and lore.
 
 ## World
-Premise. Geography and scale. Society and magic. Central tension. Timeline.
+[LOCKED]
+- **Era & Tech Paradigm**: Year **3337**. Humanity evolved through **biotechnology**—flesh-sculpting, living organs, wetware, and grown organic structures—instead of mechanical machines or steel cyberpunk.
+- **Geography & Scale**: A multi-tiered industrial-medieval megacity stacked endlessly atop ancient catacombs, draped in bright pastel facades that mask war-scarred tiers and vertical stratification.
+- **Creature Origin**: Living war-homunculi / flesh-relics that **were once human**—bio-engineered into bright, cutesy chibi vessels built to accept 6 swappable modular bio-parts (`Crest`, `Eyes`, `Maw`, `Mantle`, `Limbs`, `Tail`).
+- **Society & Grafting**: Mandatory wartime conscription—every squad splices salvaged bio-parts onto their vessels to survive the endless attrition front.
+- **Central Catastrophe & Tension**: The awaited Messiah returned—not as humanity expected—shattering into living relics whose remains ignited endless biotech attrition wars across the megacity and catacombs (100% original fictional cosmology; no real-world sacred figures).
+- **Opening Hook (`5C` `[AGENT-CHOICE]`)**: After finding a fallen courier's map with a sector violently cut out, the protagonist descends directly into the erased catacomb sector after dark to uncover the buried truth of the first human conversions.
 
 ## Regions
 One card each: name, biome, mood, landmark, level band, hub, secret, signature creatures.
@@ -52,7 +58,8 @@ Outline per chapter: goal, set piece, boss, reveal, rewards.
 ## Glossary
 
 ## Open questions
-- Origin of the endless war, why creatures exist as modular vessels, and how society treats part-grafting (Round 2).
+- Six biotech/body-horror class themes, creature design language, naming style, and Legendary tier identity (Round 3).
 
 ## Change log
 - 2026-12-02 | canonVersion 1 | Locked Round 1 (Vibe & promise): dark fantasy + heavy body horror/gore (`2C`) in contrasting bright cutesy modular flat-vector art; mobile-first brisk pacing.
+- 2026-12-02 | canonVersion 2 | Locked Round 2 (World premise): year 3337 biotech megacity-catacombs, once-human modular war-homunculi, mandatory wartime grafting, unexpected returned-Messiah relic war, and 5C [AGENT-CHOICE] dark catacomb descent.

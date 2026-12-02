@@ -11,6 +11,19 @@ export const MetaSchema = z.object({
   placeholderKeys: z.array(z.string().min(1)),
 });
 
+export const WorldSchema = z.object({
+  canonVersion: z.number().int().min(0),
+  year: z.number().int().min(1),
+  techParadigm: z.string().min(1),
+  settingKind: z.string().min(1),
+  creatureOrigin: z.string().min(1),
+  conscription: z.boolean(),
+  catastrophe: z.string().min(1),
+  openingHook: z.string().min(1),
+  openingHookTag: z.string().min(1),
+  placeholder: z.boolean().optional(),
+});
+
 const ClassIdSchema = z.enum(['tide', 'ember', 'bloom', 'gale', 'stone', 'umbra']);
 const SlotSchema = z.enum(['crest', 'eyes', 'maw', 'mantle', 'limbs', 'tail']);
 const RaritySchema = z.enum(['common', 'uncommon', 'rare', 'epic', 'legendary']);
@@ -133,6 +146,7 @@ export interface DataValidationResult {
   stringCount: number;
   placeholderCount: number;
   canonVersion: number;
+  worldYear: number;
   frames: number;
   parts: number;
   cards: number;
@@ -146,6 +160,10 @@ function readJson(filePath: string): unknown {
 export function validateDataDir(dataDir: string): DataValidationResult {
   const strings = StringTableSchema.parse(readJson(path.join(dataDir, 'strings', 'en.json')));
   const meta = MetaSchema.parse(readJson(path.join(dataDir, 'meta.json')));
+  const world = WorldSchema.parse(readJson(path.join(dataDir, 'story', 'world.json')));
+  if (world.canonVersion !== meta.canonVersion) {
+    throw new Error(`world.json canonVersion ${world.canonVersion} mismatches meta.json ${meta.canonVersion}`);
+  }
 
   for (const key of meta.placeholderKeys) {
     if (!(key in strings)) {
@@ -167,6 +185,7 @@ export function validateDataDir(dataDir: string): DataValidationResult {
     stringCount: Object.keys(strings).length,
     placeholderCount: meta.placeholderKeys.length,
     canonVersion: meta.canonVersion,
+    worldYear: world.year,
     frames: registry.framesById.size,
     parts: registry.partsById.size,
     cards: registry.cardsById.size,
@@ -181,6 +200,6 @@ const isEntrypoint =
 if (isEntrypoint) {
   const s = validateDataDir(path.resolve('src/data'));
   console.log(
-    `validate:data ok (${s.stringCount} strings, ${s.placeholderCount} placeholders, canonVersion=${s.canonVersion}, frames=${s.frames}, parts=${s.parts}, cards=${s.cards}, passives=${s.passives})`,
+    `validate:data ok (${s.stringCount} strings, ${s.placeholderCount} placeholders, canonVersion=${s.canonVersion}, worldYear=${s.worldYear}, frames=${s.frames}, parts=${s.parts}, cards=${s.cards}, passives=${s.passives})`,
   );
 }
