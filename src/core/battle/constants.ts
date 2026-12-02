@@ -1,0 +1,16 @@
+export const STARTING_ENERGY = 3;
+export const ENERGY_PER_ROUND = 2;
+export const MAX_ENERGY = 10;
+export const MAX_HAND_SIZE = 6;
+export const COMBO_STEP = 0.1;
+export const COMBO_CAP = 0.3;
+export const CRIT_MULT = 1.5;
+export const CRIT_CAP = 0.4;
+export const CRIT_DIVISOR = 200;
+export const RESOLVE_PER_DEFEAT = 50;
+export const RESOLVE_MAX = 100;
+export const LAST_STAND_POWER_BONUS = 0.25;
+export const LAST_STAND_ENERGY_BONUS = 1;
+export const LAST_STAND_DURATION = 2;
+export const LOW_HP_THRESHOLD = 0.35;
+export const MAX_ROUNDS = 30;

@@ -1,0 +1,311 @@
+[
+  {
+    "id": "card_tide_maw",
+    "name": "Serrated Clamp [PLACEHOLDER]",
+    "class": "tide",
+    "cost": 1,
+    "target": "enemy",
+    "reach": "melee",
+    "effects": [{ "kind": "damage", "value": 40 }],
+    "tags": ["strike"],
+    "loreKey": "lore.card.card_tide_maw"
+  },
+  {
+    "id": "card_tide_mantle",
+    "name": "Saline Carapace [PLACEHOLDER]",
+    "class": "tide",
+    "cost": 1,
+    "target": "ally",
+    "reach": "ranged",
+    "effects": [
+      { "kind": "shield", "value": 28 },
+      { "kind": "cleanse" }
+    ],
+    "tags": ["defense"],
+    "loreKey": "lore.card.card_tide_mantle"
+  },
+  {
+    "id": "card_tide_limbs",
+    "name": "Riptide Flail [PLACEHOLDER]",
+    "class": "tide",
+    "cost": 2,
+    "target": "all-enemies",
+    "reach": "ranged",
+    "effects": [{ "kind": "damage", "value": 34 }],
+    "tags": ["aoe"],
+    "loreKey": "lore.card.card_tide_limbs"
+  },
+  {
+    "id": "card_tide_tail",
+    "name": "Needle Fin [PLACEHOLDER]",
+    "class": "tide",
+    "cost": 0,
+    "target": "enemy",
+    "reach": "ranged",
+    "effects": [
+      { "kind": "damage", "value": 10 },
+      { "kind": "draw", "value": 1 }
+    ],
+    "retain": true,
+    "tags": ["utility"],
+    "loreKey": "lore.card.card_tide_tail"
+  },
+  {
+    "id": "card_ember_maw",
+    "name": "Cinder Bite [PLACEHOLDER]",
+    "class": "ember",
+    "cost": 1,
+    "target": "enemy",
+    "reach": "melee",
+    "effects": [
+      { "kind": "damage", "value": 31 },
+      { "kind": "status", "status": "wound", "duration": 2, "potency": 8 }
+    ],
+    "tags": ["strike"],
+    "loreKey": "lore.card.card_ember_maw"
+  },
+  {
+    "id": "card_ember_mantle",
+    "name": "Ash Shroud [PLACEHOLDER]",
+    "class": "ember",
+    "cost": 1,
+    "target": "self",
+    "reach": "ranged",
+    "effects": [
+      { "kind": "shield", "value": 30 },
+      { "kind": "status", "status": "haste", "duration": 1, "potency": 25 }
+    ],
+    "tags": ["defense"],
+    "loreKey": "lore.card.card_ember_mantle"
+  },
+  {
+    "id": "card_ember_limbs",
+    "name": "Pyre Cleaver [PLACEHOLDER]",
+    "class": "ember",
+    "cost": 2,
+    "target": "enemy",
+    "reach": "melee",
+    "effects": [{ "kind": "damage", "value": 75 }],
+    "tags": ["burst"],
+    "loreKey": "lore.card.card_ember_limbs"
+  },
+  {
+    "id": "card_ember_tail",
+    "name": "Scorch Whip [PLACEHOLDER]",
+    "class": "ember",
+    "cost": 0,
+    "target": "enemy",
+    "reach": "ranged",
+    "effects": [{ "kind": "damage", "value": 15 }],
+    "retain": true,
+    "tags": ["poke"],
+    "loreKey": "lore.card.card_ember_tail"
+  },
+  {
+    "id": "card_bloom_maw",
+    "name": "Thorn Gnaw [PLACEHOLDER]",
+    "class": "bloom",
+    "cost": 1,
+    "target": "enemy",
+    "reach": "melee",
+    "effects": [
+      { "kind": "damage", "value": 38 },
+      { "kind": "heal", "value": 10 }
+    ],
+    "tags": ["drain"],
+    "loreKey": "lore.card.card_bloom_maw"
+  },
+  {
+    "id": "card_bloom_mantle",
+    "name": "Votive Husk [PLACEHOLDER]",
+    "class": "bloom",
+    "cost": 1,
+    "target": "lowest-hp-ally",
+    "reach": "ranged",
+    "effects": [
+      { "kind": "heal", "value": 25 },
+      { "kind": "status", "status": "regen", "duration": 2, "potency": 12 }
+    ],
+    "tags": ["support"],
+    "loreKey": "lore.card.card_bloom_mantle"
+  },
+  {
+    "id": "card_bloom_limbs",
+    "name": "Briar Crush [PLACEHOLDER]",
+    "class": "bloom",
+    "cost": 2,
+    "target": "enemy",
+    "reach": "melee",
+    "effects": [
+      { "kind": "damage", "value": 68 },
+      { "kind": "status", "status": "slow", "duration": 2, "potency": 25 }
+    ],
+    "tags": ["control"],
+    "loreKey": "lore.card.card_bloom_limbs"
+  },
+  {
+    "id": "card_bloom_tail",
+    "name": "Pollen Needle [PLACEHOLDER]",
+    "class": "bloom",
+    "cost": 1,
+    "target": "enemy",
+    "reach": "ranged",
+    "effects": [
+      { "kind": "damage", "value": 40 },
+      { "kind": "cleanse" }
+    ],
+    "retain": true,
+    "tags": ["ranged"],
+    "loreKey": "lore.card.card_bloom_tail"
+  },
+  {
+    "id": "card_gale_maw",
+    "name": "Gale Snap [PLACEHOLDER]",
+    "class": "gale",
+    "cost": 1,
+    "target": "enemy",
+    "reach": "ranged",
+    "effects": [{ "kind": "damage", "value": 34 }],
+    "tags": ["ranged"],
+    "loreKey": "lore.card.card_gale_maw"
+  },
+  {
+    "id": "card_gale_mantle",
+    "name": "Pinion Cloak [PLACEHOLDER]",
+    "class": "gale",
+    "cost": 1,
+    "target": "all-allies",
+    "reach": "ranged",
+    "effects": [{ "kind": "shield", "value": 18 }],
+    "tags": ["defense"],
+    "loreKey": "lore.card.card_gale_mantle"
+  },
+  {
+    "id": "card_gale_limbs",
+    "name": "Siren Dive [PLACEHOLDER]",
+    "class": "gale",
+    "cost": 2,
+    "target": "all-enemies",
+    "reach": "ranged",
+    "effects": [{ "kind": "damage", "value": 34 }],
+    "tags": ["aoe"],
+    "loreKey": "lore.card.card_gale_limbs"
+  },
+  {
+    "id": "card_gale_tail",
+    "name": "Feather Quill [PLACEHOLDER]",
+    "class": "gale",
+    "cost": 0,
+    "target": "enemy",
+    "reach": "ranged",
+    "effects": [{ "kind": "damage", "value": 12 }],
+    "retain": true,
+    "tags": ["utility"],
+    "loreKey": "lore.card.card_gale_tail"
+  },
+  {
+    "id": "card_stone_maw",
+    "name": "Slab Jaw [PLACEHOLDER]",
+    "class": "stone",
+    "cost": 1,
+    "target": "enemy",
+    "reach": "melee",
+    "effects": [{ "kind": "damage", "value": 44 }],
+    "tags": ["strike"],
+    "loreKey": "lore.card.card_stone_maw"
+  },
+  {
+    "id": "card_stone_mantle",
+    "name": "Bastion Plate [PLACEHOLDER]",
+    "class": "stone",
+    "cost": 1,
+    "target": "self",
+    "reach": "ranged",
+    "effects": [
+      { "kind": "shield", "value": 34 },
+      { "kind": "status", "status": "guard", "duration": 2, "potency": 20 }
+    ],
+    "tags": ["defense"],
+    "loreKey": "lore.card.card_stone_mantle"
+  },
+  {
+    "id": "card_stone_limbs",
+    "name": "Trench Hammer [PLACEHOLDER]",
+    "class": "stone",
+    "cost": 2,
+    "target": "enemy",
+    "reach": "melee",
+    "effects": [
+      { "kind": "damage", "value": 76 },
+      { "kind": "status", "status": "stun", "duration": 1, "chance": 0.5 }
+    ],
+    "tags": ["control"],
+    "loreKey": "lore.card.card_stone_limbs"
+  },
+  {
+    "id": "card_stone_tail",
+    "name": "Iron Pendulum [PLACEHOLDER]",
+    "class": "stone",
+    "cost": 1,
+    "target": "enemy",
+    "reach": "ranged",
+    "effects": [{ "kind": "damage", "value": 42 }],
+    "retain": true,
+    "tags": ["ranged"],
+    "loreKey": "lore.card.card_stone_tail"
+  },
+  {
+    "id": "card_umbra_maw",
+    "name": "Hollow Fang [PLACEHOLDER]",
+    "class": "umbra",
+    "cost": 1,
+    "target": "enemy",
+    "reach": "melee",
+    "effects": [
+      { "kind": "damage", "value": 34 },
+      { "kind": "status", "status": "fear", "duration": 2, "potency": 20 }
+    ],
+    "tags": ["debuff"],
+    "loreKey": "lore.card.card_umbra_maw"
+  },
+  {
+    "id": "card_umbra_mantle",
+    "name": "Wailing Shawl [PLACEHOLDER]",
+    "class": "umbra",
+    "cost": 1,
+    "target": "ally",
+    "reach": "ranged",
+    "effects": [
+      { "kind": "shield", "value": 30 },
+      { "kind": "draw", "value": 1 }
+    ],
+    "tags": ["support"],
+    "loreKey": "lore.card.card_umbra_mantle"
+  },
+  {
+    "id": "card_umbra_limbs",
+    "name": "Marrow Lance [PLACEHOLDER]",
+    "class": "umbra",
+    "cost": 2,
+    "target": "enemy",
+    "reach": "ranged",
+    "effects": [{ "kind": "damage", "value": 74 }],
+    "tags": ["burst"],
+    "loreKey": "lore.card.card_umbra_limbs"
+  },
+  {
+    "id": "card_umbra_tail",
+    "name": "Suture Lash [PLACEHOLDER]",
+    "class": "umbra",
+    "cost": 0,
+    "target": "enemy",
+    "reach": "ranged",
+    "effects": [
+      { "kind": "damage", "value": 10 },
+      { "kind": "status", "status": "wound", "duration": 1, "potency": 5 }
+    ],
+    "retain": true,
+    "tags": ["dot"],
+    "loreKey": "lore.card.card_umbra_tail"
+  }
+]

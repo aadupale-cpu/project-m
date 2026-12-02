@@ -1,33 +1,151 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
+import { buildContentRegistry, type ClassTable, type StatusDef } from '../src/core/contentLoader';
+import type { CardDef, FrameDef, PartDef, PassiveDef } from '../src/core/types';
 
-export const StringTableSchema = z.record(
-  z.string().min(1),
-  z.string().min(1),
-);
-
+export const StringTableSchema = z.record(z.string().min(1), z.string().min(1));
 export const MetaSchema = z.object({
   canonVersion: z.number().int().min(0),
   placeholder: z.boolean(),
   placeholderKeys: z.array(z.string().min(1)),
 });
 
+const ClassIdSchema = z.enum(['tide', 'ember', 'bloom', 'gale', 'stone', 'umbra']);
+const SlotSchema = z.enum(['crest', 'eyes', 'maw', 'mantle', 'limbs', 'tail']);
+const RaritySchema = z.enum(['common', 'uncommon', 'rare', 'epic', 'legendary']);
+const StatusIdSchema = z.enum(['guard', 'wound', 'stun', 'haste', 'slow', 'fear', 'regen']);
+
+const StatsSchema = z.object({
+  hp: z.number().finite(),
+  speed: z.number().finite(),
+  power: z.number().finite(),
+  guard: z.number().finite(),
+  focus: z.number().finite(),
+});
+
+const EffectSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('damage'), value: z.number().positive() }),
+  z.object({ kind: z.literal('shield'), value: z.number().positive() }),
+  z.object({ kind: z.literal('heal'), value: z.number().positive() }),
+  z.object({
+    kind: z.literal('status'),
+    status: StatusIdSchema,
+    duration: z.number().int().positive(),
+    potency: z.number().positive().optional(),
+    chance: z.number().min(0).max(1).optional(),
+  }),
+  z.object({ kind: z.literal('energy'), value: z.number().int() }),
+  z.object({ kind: z.literal('draw'), value: z.number().int().positive() }),
+  z.object({ kind: z.literal('cleanse') }),
+]);
+
+const ClassTableSchema = z.object({
+  advantageMult: z.number().positive(),
+  disadvantageMult: z.number().positive(),
+  sameClassMult: z.number().positive(),
+  classes: z.array(
+    z.object({
+      id: ClassIdSchema,
+      name: z.string().min(1),
+      beats: ClassIdSchema,
+      weakTo: ClassIdSchema,
+      colorHex: z.string().min(1),
+      iconShape: z.string().min(1),
+      placeholder: z.boolean().optional(),
+    }),
+  ).length(6),
+});
+
+const StatusListSchema = z.array(
+  z.object({
+    id: StatusIdSchema,
+    name: z.string().min(1),
+    kind: z.enum(['buff', 'debuff']),
+    stacking: z.enum(['add', 'max', 'refresh']),
+    defaultPotency: z.number().positive(),
+    placeholder: z.boolean().optional(),
+  }),
+).length(7);
+
+const CardListSchema = z.array(
+  z.object({
+    id: z.string().min(1),
+    name: z.string().min(1),
+    class: ClassIdSchema,
+    cost: z.number().int().min(0),
+    target: z.enum(['enemy', 'all-enemies', 'ally', 'all-allies', 'self', 'lowest-hp-ally']),
+    reach: z.enum(['melee', 'ranged']),
+    effects: z.array(EffectSchema).min(1),
+    retain: z.boolean().optional(),
+    tags: z.array(z.string()).optional(),
+    loreKey: z.string().optional(),
+  }),
+).min(24);
+
+const PassiveListSchema = z.array(
+  z.object({
+    id: z.string().min(1),
+    name: z.string().min(1),
+    trigger: z.enum(['battleStart', 'roundStart', 'onHit', 'onKill', 'onDamaged', 'lowHp']),
+    effects: z.array(EffectSchema).min(1),
+    loreKey: z.string().optional(),
+  }),
+).min(12);
+
+const PartListSchema = z.array(
+  z.object({
+    id: z.string().min(1),
+    name: z.string().min(1),
+    slot: SlotSchema,
+    class: ClassIdSchema,
+    rarity: RaritySchema,
+    statMods: StatsSchema.partial(),
+    cardId: z.string().min(1).optional(),
+    passiveId: z.string().min(1).optional(),
+    art: z.object({
+      shape: z.string().min(1),
+      palette: z.array(z.string()).optional(),
+      accent: z.string().optional(),
+    }),
+    loreKey: z.string().optional(),
+    placeholder: z.boolean().optional(),
+  }),
+).min(36);
+
+const FrameListSchema = z.array(
+  z.object({
+    id: z.string().min(1),
+    name: z.string().min(1),
+    class: ClassIdSchema,
+    rarityFloor: RaritySchema,
+    baseStats: StatsSchema,
+    growth: StatsSchema,
+    rig: z.string().min(1),
+    partPools: z.record(SlotSchema, z.array(z.string().min(1)).min(1)),
+    habitats: z.array(z.string().min(1)),
+    loreKey: z.string().optional(),
+    placeholder: z.boolean().optional(),
+  }),
+).min(6);
+
 export interface DataValidationResult {
   stringCount: number;
   placeholderCount: number;
   canonVersion: number;
+  frames: number;
+  parts: number;
+  cards: number;
+  passives: number;
+}
+
+function readJson(filePath: string): unknown {
+  return JSON.parse(fs.readFileSync(filePath, 'utf8')) as unknown;
 }
 
 export function validateDataDir(dataDir: string): DataValidationResult {
-  const stringsPath = path.join(dataDir, 'strings', 'en.json');
-  const metaPath = path.join(dataDir, 'meta.json');
-
-  const rawStrings = JSON.parse(fs.readFileSync(stringsPath, 'utf8')) as unknown;
-  const strings = StringTableSchema.parse(rawStrings);
-
-  const rawMeta = JSON.parse(fs.readFileSync(metaPath, 'utf8')) as unknown;
-  const meta = MetaSchema.parse(rawMeta);
+  const strings = StringTableSchema.parse(readJson(path.join(dataDir, 'strings', 'en.json')));
+  const meta = MetaSchema.parse(readJson(path.join(dataDir, 'meta.json')));
 
   for (const key of meta.placeholderKeys) {
     if (!(key in strings)) {
@@ -35,10 +153,24 @@ export function validateDataDir(dataDir: string): DataValidationResult {
     }
   }
 
+  const combatDir = path.join(dataDir, 'combat');
+  const classes = ClassTableSchema.parse(readJson(path.join(combatDir, 'classes.json'))) as ClassTable;
+  const statuses = StatusListSchema.parse(readJson(path.join(combatDir, 'statuses.json'))) as StatusDef[];
+  const cards = CardListSchema.parse(readJson(path.join(combatDir, 'cards.json'))) as CardDef[];
+  const passives = PassiveListSchema.parse(readJson(path.join(combatDir, 'passives.json'))) as PassiveDef[];
+  const parts = PartListSchema.parse(readJson(path.join(combatDir, 'parts.json'))) as PartDef[];
+  const frames = FrameListSchema.parse(readJson(path.join(combatDir, 'frames.json'))) as FrameDef[];
+
+  const registry = buildContentRegistry({ classes, statuses, cards, passives, parts, frames });
+
   return {
     stringCount: Object.keys(strings).length,
     placeholderCount: meta.placeholderKeys.length,
     canonVersion: meta.canonVersion,
+    frames: registry.framesById.size,
+    parts: registry.partsById.size,
+    cards: registry.cardsById.size,
+    passives: registry.passivesById.size,
   };
 }
 
@@ -47,8 +179,8 @@ const isEntrypoint =
   path.resolve(process.argv[1]) === path.resolve('tools/validate-data.ts');
 
 if (isEntrypoint) {
-  const summary = validateDataDir(path.resolve('src/data'));
+  const s = validateDataDir(path.resolve('src/data'));
   console.log(
-    `validate:data ok (${summary.stringCount} strings, ${summary.placeholderCount} placeholders, canonVersion=${summary.canonVersion})`,
+    `validate:data ok (${s.stringCount} strings, ${s.placeholderCount} placeholders, canonVersion=${s.canonVersion}, frames=${s.frames}, parts=${s.parts}, cards=${s.cards}, passives=${s.passives})`,
   );
 }

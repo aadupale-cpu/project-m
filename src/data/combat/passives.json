@@ -1,0 +1,95 @@
+[
+  {
+    "id": "pas_tide_crest",
+    "name": "Brine Plating [PLACEHOLDER]",
+    "trigger": "battleStart",
+    "effects": [{ "kind": "shield", "value": 20 }],
+    "loreKey": "lore.passive.pas_tide_crest"
+  },
+  {
+    "id": "pas_tide_eyes",
+    "name": "Suture Tears [PLACEHOLDER]",
+    "trigger": "onDamaged",
+    "effects": [{ "kind": "heal", "value": 5 }],
+    "loreKey": "lore.passive.pas_tide_eyes"
+  },
+  {
+    "id": "pas_ember_crest",
+    "name": "Spark Pulse [PLACEHOLDER]",
+    "trigger": "battleStart",
+    "effects": [{ "kind": "status", "status": "haste", "duration": 2, "potency": 25 }],
+    "loreKey": "lore.passive.pas_ember_crest"
+  },
+  {
+    "id": "pas_ember_eyes",
+    "name": "Cauterize Gaze [PLACEHOLDER]",
+    "trigger": "onHit",
+    "effects": [{ "kind": "status", "status": "wound", "duration": 2, "potency": 8, "chance": 0.3 }],
+    "loreKey": "lore.passive.pas_ember_eyes"
+  },
+  {
+    "id": "pas_bloom_crest",
+    "name": "Sap Drip [PLACEHOLDER]",
+    "trigger": "roundStart",
+    "effects": [
+      { "kind": "heal", "value": 9 },
+      { "kind": "shield", "value": 4 }
+    ],
+    "loreKey": "lore.passive.pas_bloom_crest"
+  },
+  {
+    "id": "pas_bloom_eyes",
+    "name": "Spore Panic [PLACEHOLDER]",
+    "trigger": "lowHp",
+    "effects": [
+      { "kind": "shield", "value": 30 },
+      { "kind": "status", "status": "regen", "duration": 2, "potency": 12 }
+    ],
+    "loreKey": "lore.passive.pas_bloom_eyes"
+  },
+  {
+    "id": "pas_gale_crest",
+    "name": "Draft Whistle [PLACEHOLDER]",
+    "trigger": "battleStart",
+    "effects": [{ "kind": "shield", "value": 16 }],
+    "loreKey": "lore.passive.pas_gale_crest"
+  },
+  {
+    "id": "pas_gale_eyes",
+    "name": "Pinion Stare [PLACEHOLDER]",
+    "trigger": "onHit",
+    "effects": [{ "kind": "status", "status": "slow", "duration": 1, "potency": 25, "chance": 0.3 }],
+    "loreKey": "lore.passive.pas_gale_eyes"
+  },
+  {
+    "id": "pas_stone_crest",
+    "name": "Mortar Shell [PLACEHOLDER]",
+    "trigger": "roundStart",
+    "effects": [{ "kind": "shield", "value": 12 }],
+    "loreKey": "lore.passive.pas_stone_crest"
+  },
+  {
+    "id": "pas_stone_eyes",
+    "name": "Grim Visage [PLACEHOLDER]",
+    "trigger": "onDamaged",
+    "effects": [{ "kind": "status", "status": "fear", "duration": 1, "potency": 20, "chance": 0.5 }],
+    "loreKey": "lore.passive.pas_stone_eyes"
+  },
+  {
+    "id": "pas_umbra_crest",
+    "name": "Marrow Tithe [PLACEHOLDER]",
+    "trigger": "onKill",
+    "effects": [
+      { "kind": "energy", "value": 1 },
+      { "kind": "heal", "value": 12 }
+    ],
+    "loreKey": "lore.passive.pas_umbra_crest"
+  },
+  {
+    "id": "pas_umbra_eyes",
+    "name": "Third-Eye Dread [PLACEHOLDER]",
+    "trigger": "onHit",
+    "effects": [{ "kind": "status", "status": "fear", "duration": 1, "potency": 20, "chance": 0.35 }],
+    "loreKey": "lore.passive.pas_umbra_eyes"
+  }
+]
