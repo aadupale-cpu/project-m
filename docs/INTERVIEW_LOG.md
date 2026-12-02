@@ -39,3 +39,10 @@ One Canon Card per locked round, with the round number, date, and canonVersion.
 - **Stakes escalation (R5-Q4 = A,B)**: Both local-to-regional-to-world AND personal-to-world.
 - **Probe (R5-Q5 = D)**: Expose them — warn the village, turn the Echo-Scholars into enemies. Confrontational, transparency-over-utility.
 
+
+## Round 6: Regions and world exploration (2026-12-02, canonVersion: 7) [LOCKED]
+- **Biomes (R6-Q1 = F)**: 9 biomes — Desert, Tundra, Swamp, Fungal Caverns, Lava Flats, Sunken City, Emerald Jungle, Crystal Mesa, Mist Shrouds. Each creature type (Ichor/Pyre/Spore/Nerve/Marrow/Choir) populates all 9 biomes adapted to local conditions.
+- **Home base (R6-Q2 = D)**: Caravan — Mobile settlement, trade routes, weekly circuits. Player's mobile sanctuary between adventures, with NPC traders, salvage kiosk, and creature storage.
+- **Region gating (R6-Q3 = B + custom)**: No region gating at the beginning — all regions unlocked from the start if the player can find a way to go there. Abilities exist (swim, climb, glide) and open shortcuts / secret areas but do not block progression.
+- **Secrets (R6-Q4 = D)**: Both hidden region + per-region secrets — a post-game hidden region + per-region secret treasures/lore caches/optional bosses.
+- **Probe (R6-Q5 = B + custom)**: A ruin on a ridge — but ancient structures in year 3337 look like modern buildings. The ridge ruin appears as a half-buried modernist concrete/steel edifice, partially submerged in mist, functionally ancient but visually contemporary.

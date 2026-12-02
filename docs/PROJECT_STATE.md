@@ -1,7 +1,7 @@
 # Project State
 
-- Phase: 2 (complete — ported to **Godot 4.7.2 Mono (.NET 10 / C#)**; 9-class / 54-archetype / Rare-Shiny expansion verified; canon Rounds 1–5 locked; ready for Phase 3 Summoning on Godot 4)
-- canonVersion: 6
+- Phase: 2 (complete — ported to **Godot 4.7.2 Mono (.NET 10 / C#)**; 9-class / 54-archetype / Rare-Shiny expansion verified; canon Rounds 1–7 locked; ready for Phase 3 Summoning on Godot 4)
+- canonVersion: 7
 - Last session: 2026-12-02
 
 ## Done
@@ -39,8 +39,16 @@
   - Left panel: **54 Pure Archetypes** browser, deterministic procedural randomizer (`PureClass`, `WeightedClass`, `FullHybrid`) + 3 color harmony modes (`ClassUnified`, `AccentPreserved`, `SplitComplement`), and manual Class / 23-Body / 6-Slot (36 varieties each) stepper.
   - Right panel: Parent A / Parent B Mendelian Breeding Lab with live Punnett-square probability preview, 1-click breeding onto the 3D rig, 8-locus `D | R1 | R2` inspector, and compiled 6-card battle deck readout.
 - **Manifest**: `docs/NanoBanana_9Class_Manifest.json` created (9 classes, 23 bodies, 216 parts, 54 archetypes, Rare Shiny specs).
+- **Canon Rounds 1–7 locked** (docs/STORY_BIBLE.md canonVersion: 7, docs/INTERVIEW_LOG.md):
+  - Round 1: dark fantasy + bright cutesy contrast, Mature 17+, mobile-first brisk pacing
+  - Round 2: year 3337 biotech megacity-catacombs, once-human war-homunculi, mandatory grafting, returned-Messiah relic war
+  - Round 3: 6 organ-class castes (Ichor/Pyre/Spore/Nerve/Marrow/Choir), porcelain-plush chibi with human vestiges, clinical-folk names, Splinters of the Returned legendaries
+  - Round 4: fully custom exiled protagonist; companions Rival + Scholar-Healer + Trickster (all attractive females, romance threads); dialogue agency = flag-setting choices; probe = demand truth about mentor
+  - Round 5: Antagonist = The Taint; Factions = Graft-Surgeon Guild + Warden Order + Echo-Scholars + Catacomb Scavengers; Summoning = four shrine sources (memory, land energy, Echo-marrow bargains, starlight), earned-currency-only, Starter/Standard/Featured/Part banners with drop rates + pity counters; stakes = local-to-world AND personal-to-world; probe = expose Echo-Scholars
+  - Round 6: 9 biomes × 6 creature types; mobile Caravan home base; no region gating at start; abilities open shortcuts but don't block progression; both hidden region + per-region secrets; ancient 3337 ruins appear as modern buildings
+- **Story data compiled** (`godot/Data/story/`): `.compiled` canonVersion 7 with `cast`, `factions`, `antagonist`, `summoning`, `regions` sections; `cast.json`, `factions.json`, `regions.json` created; `strings/en.json` updated with all lore keys.
 - **New tool**: `tools/generate-pixel-style-assets.mjs` — upscales 1× PNGs to 4× pixel_style with `.tres` path remapping and MD5 uniqueness verification.
-- **Canon Rounds 1–5 locked** (docs/STORY_BIBLE.md canonVersion: 6, docs/INTERVIEW_LOG.md):
+- **Canon Rounds 1–5 locked** (docs/STORY_BIBLE.md canonVersion: 7, docs/INTERVIEW_LOG.md):
   - Round 1: dark fantasy + bright cutesy contrast, Mature 17+, mobile-first brisk pacing
   - Round 2: year 3337 biotech megacity-catacombs, once-human war-homunculi, mandatory grafting, returned-Messiah relic war
   - Round 3: 6 organ-class castes (Ichor/Pyre/Spore/Nerve/Marrow/Choir), porcelain-plush chibi with human vestiges, clinical-folk names, Splinters of the Returned legendaries
