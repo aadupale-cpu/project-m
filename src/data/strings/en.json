@@ -1,0 +1,23 @@
+{
+  "app.title": "Project Menagerie",
+  "app.subtitle": "Offline Creature Adventure [PLACEHOLDER]",
+  "app.buildBadge": "Phase 0 Preview",
+  "title.newGame": "New Adventure",
+  "title.continue": "Continue",
+  "title.settings": "Settings",
+  "title.offlineReady": "Offline cache ready",
+  "title.saveCreated": "Adventure saved locally for offline play.",
+  "title.saveLoaded": "Loaded local save (Day {day}).",
+  "settings.heading": "Settings",
+  "settings.reducedMotion": "Reduce motion",
+  "settings.largeText": "Large text",
+  "settings.exportSave": "Export Save (.json)",
+  "settings.importSave": "Import Save (.json)",
+  "settings.importSuccess": "Save imported and verified.",
+  "settings.importError": "Invalid or corrupted save file.",
+  "settings.close": "Close",
+  "pwa.updateAvailable": "Update available for offline play.",
+  "pwa.reloadNow": "Reload now",
+  "pwa.dismiss": "Later",
+  "phase0.previewNotice": "Phase 0 Foundation: Battle and world arrive in upcoming phases."
+}
