@@ -305,6 +305,19 @@ public partial class CreatureLabController : Node3D
         };
         row.AddChild(bbBtn);
 
+        Button styleBtn = UiHelper.MakeButton(_reg.PreferPixelStyle ? "Art: Pixel-Style 4x" : "Art: Legacy 1x", new Color("2a4236"), new Color("7ce8b4"), 13);
+        styleBtn.CustomMinimumSize = new Vector2(146, 34);
+        styleBtn.Pressed += () =>
+        {
+            _reg.SetStylePack(!_reg.PreferPixelStyle);
+            styleBtn.Text = _reg.PreferPixelStyle ? "Art: Pixel-Style 4x" : "Art: Legacy 1x";
+            _reg.HydrateGenome(_parentA);
+            _reg.HydrateGenome(_parentB);
+            _reg.HydrateGenome(_activeGenome);
+            RefreshRigAndPanels();
+        };
+        row.AddChild(styleBtn);
+
         topPanel.AddChild(row);
         canvas.AddChild(topPanel);
 

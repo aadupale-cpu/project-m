@@ -15,6 +15,8 @@ public partial class CreatureRegistry : Node
 {
     public static CreatureRegistry? Instance { get; private set; }
 
+    [Export] public bool PreferPixelStyle { get; set; } = true;
+
     private static readonly (PartData.PartSlot Slot, string Folder)[] SlotFolders =
     {
         (PartData.PartSlot.Eyes, "eyes"),
@@ -48,9 +50,23 @@ public partial class CreatureRegistry : Node
         if (Instance == this) Instance = null;
     }
 
+    public void SetStylePack(bool preferPixelStyle)
+    {
+        if (PreferPixelStyle == preferPixelStyle && _loaded) return;
+        PreferPixelStyle = preferPixelStyle;
+        _loaded = false;
+        _bodiesById.Clear();
+        _partsById.Clear();
+        _partsBySlot.Clear();
+        _purePresetsById.Clear();
+        EnsureLoaded();
+    }
+
     public void EnsureLoaded()
     {
         if (_loaded) return;
+
+        string dataRoot = PreferPixelStyle ? "res://Data/pixel_style" : "res://Data";
 
         foreach (ClassSpec spec in ClassCatalog.All)
         {
@@ -60,7 +76,9 @@ public partial class CreatureRegistry : Node
         for (int b = 1; b <= 23; b++)
         {
             string bodyId = $"body_{b:D2}";
-            string path = $"res://Data/bodies/{bodyId}.tres";
+            string path = $"{dataRoot}/bodies/{bodyId}.tres";
+            if (!ResourceLoader.Exists(path))
+                path = $"res://Data/bodies/{bodyId}.tres";
             BodyData? body = ResourceLoader.Load<BodyData>(path);
             if (body == null)
                 throw new InvalidOperationException($"CreatureRegistry failed to load {path}");
@@ -75,7 +93,9 @@ public partial class CreatureRegistry : Node
                 for (int v = 1; v <= 6; v++)
                 {
                     string partId = $"{folder}_c{c:D2}_v{v:D2}";
-                    string path = $"res://Data/parts/{folder}/{partId}.tres";
+                    string path = $"{dataRoot}/parts/{folder}/{partId}.tres";
+                    if (!ResourceLoader.Exists(path))
+                        path = $"res://Data/parts/{folder}/{partId}.tres";
                     PartData? part = ResourceLoader.Load<PartData>(path);
                     if (part == null)
                         throw new InvalidOperationException($"CreatureRegistry failed to load {path}");
