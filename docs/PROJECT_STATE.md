@@ -29,20 +29,24 @@
   - Generated **36 canonical Pure Archetypes** (`godot/Data/presets/pure_01.tres`..`pure_36.tres` via `tools/generate-godot-presets.mjs`): 6 sets per Class across 6 Classes, covering all 23 bodies, with homozygous `D == R1 == R2` on every locus.
   - Registered `CreatureRegistry` autoload singleton (`godot/project.godot` + `godot/Game/CreatureRegistry.cs`) indexing all 6 classes, 23 bodies, 216 parts, and 36 pure presets.
   - Built `CreatureGenerator.cs` + `ModularCreatureGenerator` (deterministic `RngStream` randomizer supporting `PureClass`, `WeightedClass`, and `FullHybrid` rolls, 3 color harmony shader modes on `ModularCreature3D.cs`, and 6-card battle deck compilation with `1.10x` class synergy).
+- **Prompt 4 Punnett Square & Mendelian Genetics Breeding Engine (`godot/Core/BreedingEngineCore.cs`, `godot/Game/BreedingEngine.cs`)**:
+  - Implemented pure deterministic C# `BreedingEngineCore.BreedCreatures` across all 8 independent loci using exact parental transmission weights (`37.5% D / 9.375% R1 / 3.125% R2` per parent = `50% + 50% = 100%`), constructing the Punnett cross for `D` while retaining the unexpressed transmitted parent allele in `R1` and drawing `R2` from the remaining parental pool.
+  - Implemented `CalculateBreedingProbabilities` (exact analytical percentage breakdown summing to `100.0%` per locus for all 8 loci before breeding) and `BreedingEngine.BreedAndMount` (hydrates offspring, mounts directly onto `ModularCreature3D.tscn` with cohesive color harmony, and compiles its 6-card battle deck immediately).
 - **Verified checks in this session**:
-  - `node tools/generate-godot-presets.mjs`: `36 pure archetypes covering 23/23 bodies`.
-  - `dotnet build godot/ProjectMenagerie.csproj -c Debug --no-restore` (sandboxed, 100% offline): `0 Warning(s), 0 Error(s)` (`22.50s`).
-  - `dotnet run --project godot/Tests/MenagerieTests.csproj -c Release --no-restore` (sandboxed): all checks passed (`TestModularRigSpecs`, `TestModularAssetsUniqueness`, `TestPureArchetypesAndRandomizer`, RNG, Genome, Battle Determinism, Save) + `10,000`-battle balance sim in `2.71s` (median `8` rounds, `47.74%–53.63%`).
-  - `npm run lint`: `0 errors, 0 warnings`.
-  - Godot 4.7.2 `--headless --path godot res://Scenes/creatures/RigOrbitVerification.tscn` (`BypassSandbox: true`): `[OK] RigOrbitVerification passed` + `[OK] Prompt 3 verified (CreatureRegistry autoload: 6 classes, 23 bodies, 216 parts, 36 pure presets + deterministic randomizer & 6-card decks)`.
+  - `dotnet build godot/ProjectMenagerie.csproj -c Debug --no-restore` (sandboxed, 100% offline): `0 Warning(s), 0 Error(s)` (`22.59s`).
+  - `dotnet run --project godot/Tests/MenagerieTests.csproj -c Release --no-restore` (sandboxed): all checks passed (`TestModularRigSpecs`, `TestModularAssetsUniqueness`, `TestPureArchetypesAndRandomizer`, `TestMendelianBreeding` — 1,000 crosses `pure_01` × `pure_07`: `class=49.9%`, `horn=54.0%`, exact `37.5/9.375/3.125` weights) + `10,000`-battle balance sim in `2.48s` (median `8` rounds, `47.74%–53.63%`).
+  - Godot 4.7.2 `--headless --path godot res://Scenes/creatures/RigOrbitVerification.tscn` (`BypassSandbox: true`):
+    - `[OK] RigOrbitVerification passed (23 .tres bodies + 216 .tres parts x 4 angles x 3 billboard modes)`
+    - `[OK] Prompt 3 verified (CreatureRegistry autoload: 6 classes, 23 bodies, 216 parts, 36 pure presets + deterministic randomizer & 6-card decks)`
+    - `[OK] Prompt 4 verified (1000 crosses pure_01 x pure_07: class=50.2%, body=49.3%, 100% R1/R2 retention + direct ModularCreature3D mount & 6-card deck)`
 
 ## In progress
-- Modular Creature & Mendelian Genetics Engine rollout: Prompts 1–3 complete; ready for Prompt 4.
+- All 4 prompts of the **Godot 2.5D/3D Modular Creature & Mendelian Genetics Engine** are complete and verified.
 
 ## Next (max 5)
-1. Execute **Prompt 4**: implement the **Punnett-square Mendelian genetics & breeding engine** (`BreedingEngine`, `37.5% D / 9.375% R1 / 3.125% R2` parental allele transmission weights, `CalculateBreedingProbabilities`, and 1,000-cross `pure_01` × `pure_07` headless verification).
-2. Wire the modular creature generator & breeding lab into the playable Godot 4.7.2 game loop alongside Phase 3 (Summoning).
-3. Answer Interview **Round 4 (Protagonist and companions)** and **Round 5 (Conflict, factions, and summoning lore)** to integrate with Phase 3 (Summoning).
+1. Wire the **Modular Creature & Breeding Engine** (`CreatureRegistry`, `CreatureGenerator`, `BreedingEngine`, `ModularCreature3D.tscn`) into a playable **Summoning & Breeding Lab** UI in Godot 4.7.2 (Phase 3).
+2. Answer Interview **Round 4 (Protagonist and companions)** and **Round 5 (Conflict, factions, and summoning lore)** to lock canon for Phase 3.
+3. Run `/phase-report` after Phase 3 builds and passes verification.
 
 ## Open questions for the user
 - How does the live 3D Biopunk Trench-Bastion arena feel, and do you prefer `6-Part Rig` or `HD Sheet` as the default creature display mode?

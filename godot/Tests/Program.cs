@@ -259,6 +259,68 @@ internal static class Program
         Console.WriteLine("[OK] 36 Pure Archetypes (.tres + 23/23 bodies) & Deterministic ModularCreatureGenerator");
     }
 
+    private static void TestMendelianBreeding()
+    {
+        ModularGenomeData pure01 = ModularCreatureGenerator.CreatePureArchetype(1); // Class_01
+        ModularGenomeData pure07 = ModularCreatureGenerator.CreatePureArchetype(7); // Class_02
+
+        // 1. Analytical pre-breed probability check: pure_01 x pure_07 must be exact 50% / 50% on all 8 loci.
+        BreedingProbabilityReport report = BreedingEngineCore.CalculateBreedingProbabilities(pure01, pure07);
+        Assert(report.ByLocus.Count == 8, $"Expected 8 loci in breeding report, got {report.ByLocus.Count}");
+        foreach (var kv in report.ByLocus)
+        {
+            double sum = kv.Value.Sum(x => x.DominantPercent);
+            Assert(Math.Abs(sum - 100.0) < 1e-6, $"Probability sum != 100% on {kv.Key}: {sum}");
+            Assert(kv.Value.Count == 2, $"Expected 2 alleles on {kv.Key} for pure_01 x pure_07");
+            Assert(Math.Abs(kv.Value[0].DominantPercent - 50.0) < 1e-6, $"Expected 50% on {kv.Key}");
+        }
+
+        // 2. 1,000-cross test (pure_01 x pure_07): D splits ~50/50 and unexpressed parent allele is retained in R1/R2.
+        const int crosses = 1000;
+        RngStream rng = RngStream.Create("mendel-pure01-pure07-v1");
+        int classACount = 0;
+        int hornACount = 0;
+        for (int i = 0; i < crosses; i++)
+        {
+            ModularGenomeData child = BreedingEngineCore.BreedCreatures(pure01, pure07, rng);
+            if (child.CreatureClass.Dominant == pure01.CreatureClass.Dominant) classACount++;
+            if (child.Horn.Dominant == pure01.Horn.Dominant) hornACount++;
+
+            string unexpressedClass = child.CreatureClass.Dominant == pure01.CreatureClass.Dominant
+                ? pure07.CreatureClass.Dominant
+                : pure01.CreatureClass.Dominant;
+            Assert(
+                child.CreatureClass.Recessive1 == unexpressedClass || child.CreatureClass.Recessive2 == unexpressedClass,
+                "Unexpressed parent class allele lost from R1/R2");
+
+            string unexpressedHorn = child.Horn.Dominant == pure01.Horn.Dominant
+                ? pure07.Horn.Dominant
+                : pure01.Horn.Dominant;
+            Assert(
+                child.Horn.Recessive1 == unexpressedHorn || child.Horn.Recessive2 == unexpressedHorn,
+                "Unexpressed parent horn allele lost from R1/R2");
+        }
+        double classAPct = 100.0 * classACount / crosses;
+        double hornAPct = 100.0 * hornACount / crosses;
+        Assert(classAPct >= 44.0 && classAPct <= 56.0, $"pure_01 x pure_07 class D split out of bounds: {classAPct:F2}%");
+        Assert(hornAPct >= 44.0 && hornAPct <= 56.0, $"pure_01 x pure_07 horn D split out of bounds: {hornAPct:F2}%");
+
+        // 3. Heterozygous weight test: Parent A has (A_D, A_R1, A_R2) x Parent B pure (B, B, B).
+        //    Expected D%: B=50%, A_D=37.5%, A_R1=9.375%, A_R2=3.125%.
+        var hetA = pure01 with
+        {
+            Horn = new GeneLocus("horn_c01_v01", "horn_c03_v02", "horn_c05_v03"),
+        };
+        BreedingProbabilityReport hetReport = BreedingEngineCore.CalculateBreedingProbabilities(hetA, pure07);
+        var hornProbs = hetReport.ByLocus["horn"].ToDictionary(x => x.AlleleId, x => x.DominantPercent);
+        Assert(Math.Abs(hornProbs[pure07.Horn.Dominant] - 50.0) < 1e-6, "Expected 50% for pure parent B");
+        Assert(Math.Abs(hornProbs["horn_c01_v01"] - 37.5) < 1e-6, "Expected 37.5% for A.D");
+        Assert(Math.Abs(hornProbs["horn_c03_v02"] - 9.375) < 1e-6, "Expected 9.375% for A.R1");
+        Assert(Math.Abs(hornProbs["horn_c05_v03"] - 3.125) < 1e-6, "Expected 3.125% for A.R2");
+
+        Console.WriteLine($"[OK] Mendelian BreedingEngineCore (1000 crosses pure_01 x pure_07: class={classAPct:F1}%, horn={hornAPct:F1}%; exact 37.5/9.375/3.125 weights verified)");
+    }
+
     public static int Main(string[] args)
     {
         string dataDir = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "Data"));
@@ -273,6 +335,7 @@ internal static class Program
         TestModularRigSpecs();
         TestModularAssetsUniqueness(godotDir);
         TestPureArchetypesAndRandomizer(godotDir);
+        TestMendelianBreeding();
         TestBattleDeterminismAndSave(reg);
         TestBalanceSim(reg);
         return 0;

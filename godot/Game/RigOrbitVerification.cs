@@ -179,6 +179,37 @@ public partial class RigOrbitVerification : Node3D
         }
 
         GD.Print("[OK] Prompt 3 verified (CreatureRegistry autoload: 6 classes, 23 bodies, 216 parts, 36 pure presets + deterministic randomizer & 6-card decks)");
+
+        // Prompt 4 verification: Mendelian Punnett-square breeding (pure_01.tres x pure_07.tres x 1,000 crosses)
+        CreatureGenomeResource pure01 = reg.GetPurePreset("pure_01");
+        CreatureGenomeResource pure07 = reg.GetPurePreset("pure_07");
+        Godot.Collections.Dictionary probs = BreedingEngine.CalculateBreedingProbabilities(pure01, pure07);
+        if (probs.Count != 8)
+            throw new InvalidOperationException($"Expected 8 loci in breeding probabilities, got {probs.Count}");
+
+        int p1ClassWins = 0;
+        int p1BodyWins = 0;
+        for (int i = 0; i < 1000; i++)
+        {
+            CreatureGenomeResource child = BreedingEngine.BreedCreatures(pure01, pure07, $"godot_breed_{i}", reg);
+            if (child.CreatureClassLocus?.Dominant == "Class_01") p1ClassWins++;
+            if (child.BodyLocus?.Dominant == pure01.BodyLocus?.Dominant) p1BodyWins++;
+
+            string expectedRec = child.CreatureClassLocus?.Dominant == "Class_01" ? "Class_02" : "Class_01";
+            if (child.CreatureClassLocus?.Recessive1 != expectedRec && child.CreatureClassLocus?.Recessive2 != expectedRec)
+                throw new InvalidOperationException($"Offspring {i} lost unexpressed parent class allele from R1/R2");
+        }
+
+        double p1ClassPct = p1ClassWins / 10.0;
+        double p1BodyPct = p1BodyWins / 10.0;
+        if (p1ClassPct < 44.0 || p1ClassPct > 56.0 || p1BodyPct < 44.0 || p1BodyPct > 56.0)
+            throw new InvalidOperationException($"1,000-cross split out of bounds: class={p1ClassPct:F1}%, body={p1BodyPct:F1}%");
+
+        var (mountedChild, bredDeck) = BreedingEngine.BreedAndMount(_rig, pure01, pure07, "godot_mount_demo", reg);
+        if (mountedChild.Body == null || bredDeck.Count != 6)
+            throw new InvalidOperationException("BreedAndMount failed to hydrate body or compile 6-card deck");
+
+        GD.Print($"[OK] Prompt 4 verified (1000 crosses pure_01 x pure_07: class={p1ClassPct:F1}%, body={p1BodyPct:F1}%, 100% R1/R2 retention + direct ModularCreature3D mount & 6-card deck)");
     }
 
     private void PositionCamera(float yawDeg, float pitchDeg, float dist)
