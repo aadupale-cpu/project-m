@@ -1,0 +1,18 @@
+{
+  "canonVersion": 4,
+  "tag": "AGENT-CHOICE",
+  "designLanguage": "porcelain-plush-chibi-with-human-vestiges",
+  "namingStyle": "clinical-folk-compounds",
+  "legendaryIdentity": "splinters-of-the-returned",
+  "emotionalAnchorSlot": "eyes",
+  "wildLore": "Feral or abandoned conscript homunculi grafting scavenged catacomb bone and flora to endure.",
+  "summonedLore": "Reconstituted at living biotech reliquary shrines from preserved Echo-marrow rather than fresh human conscription.",
+  "classes": {
+    "tide": { "name": "Ichor", "theme": "lymphatic-brine", "loreKey": "lore.class.tide" },
+    "ember": { "name": "Pyre", "theme": "metabolic-furnace", "loreKey": "lore.class.ember" },
+    "bloom": { "name": "Spore", "theme": "symbiotic-mycoflora", "loreKey": "lore.class.bloom" },
+    "gale": { "name": "Nerve", "theme": "bioelectric-ganglia", "loreKey": "lore.class.gale" },
+    "stone": { "name": "Marrow", "theme": "calcified-carapace", "loreKey": "lore.class.stone" },
+    "umbra": { "name": "Choir", "theme": "vocal-reliquary", "loreKey": "lore.class.umbra" }
+  }
+}

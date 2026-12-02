@@ -29,6 +29,24 @@ const SlotSchema = z.enum(['crest', 'eyes', 'maw', 'mantle', 'limbs', 'tail']);
 const RaritySchema = z.enum(['common', 'uncommon', 'rare', 'epic', 'legendary']);
 const StatusIdSchema = z.enum(['guard', 'wound', 'stun', 'haste', 'slow', 'fear', 'regen']);
 
+const ClassLoreEntrySchema = z.object({
+  name: z.string().min(1),
+  theme: z.string().min(1),
+  loreKey: z.string().min(1),
+});
+
+const CreaturesLoreSchema = z.object({
+  canonVersion: z.number().int().min(0),
+  tag: z.string().min(1),
+  designLanguage: z.string().min(1),
+  namingStyle: z.string().min(1),
+  legendaryIdentity: z.string().min(1),
+  emotionalAnchorSlot: SlotSchema,
+  wildLore: z.string().min(1),
+  summonedLore: z.string().min(1),
+  classes: z.record(ClassIdSchema, ClassLoreEntrySchema),
+});
+
 const StatsSchema = z.object({
   hp: z.number().finite(),
   speed: z.number().finite(),
@@ -157,12 +175,34 @@ function readJson(filePath: string): unknown {
   return JSON.parse(fs.readFileSync(filePath, 'utf8')) as unknown;
 }
 
+function validateLoreKeys(
+  strings: Record<string, string>,
+  creatures: z.infer<typeof CreaturesLoreSchema>,
+  frames: readonly FrameDef[],
+): void {
+  for (const entry of Object.values(creatures.classes)) {
+    const text = strings[entry.loreKey];
+    if (!text) throw new Error(`Missing class loreKey in en.json: ${entry.loreKey}`);
+    if (text.length > 140) throw new Error(`Lore key exceeds 140 chars: ${entry.loreKey}`);
+  }
+  for (const frame of frames) {
+    if (!frame.loreKey) continue;
+    const text = strings[frame.loreKey];
+    if (!text) throw new Error(`Missing frame loreKey in en.json: ${frame.loreKey}`);
+    if (text.length > 140) throw new Error(`Lore key exceeds 140 chars: ${frame.loreKey}`);
+  }
+}
+
 export function validateDataDir(dataDir: string): DataValidationResult {
   const strings = StringTableSchema.parse(readJson(path.join(dataDir, 'strings', 'en.json')));
   const meta = MetaSchema.parse(readJson(path.join(dataDir, 'meta.json')));
   const world = WorldSchema.parse(readJson(path.join(dataDir, 'story', 'world.json')));
+  const creatures = CreaturesLoreSchema.parse(readJson(path.join(dataDir, 'story', 'creatures.json')));
   if (world.canonVersion !== meta.canonVersion) {
     throw new Error(`world.json canonVersion ${world.canonVersion} mismatches meta.json ${meta.canonVersion}`);
+  }
+  if (creatures.canonVersion !== meta.canonVersion) {
+    throw new Error(`creatures.json canonVersion ${creatures.canonVersion} mismatches meta.json ${meta.canonVersion}`);
   }
 
   for (const key of meta.placeholderKeys) {
@@ -179,6 +219,7 @@ export function validateDataDir(dataDir: string): DataValidationResult {
   const parts = PartListSchema.parse(readJson(path.join(combatDir, 'parts.json'))) as PartDef[];
   const frames = FrameListSchema.parse(readJson(path.join(combatDir, 'frames.json'))) as FrameDef[];
 
+  validateLoreKeys(strings, creatures, frames);
   const registry = buildContentRegistry({ classes, statuses, cards, passives, parts, frames });
 
   return {

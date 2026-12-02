@@ -290,6 +290,12 @@ input:focus-visible {
   font-size: 0.76rem;
 }
 
+.creature-lore {
+  color: var(--ink-muted);
+  font-size: 0.7rem;
+  line-height: 1.25;
+}
+
 .diff-row,
 .team-footer,
 .team-actions {

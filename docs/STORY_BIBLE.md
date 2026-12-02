@@ -1,6 +1,6 @@
 # Story Bible
 
-canonVersion: 3
+canonVersion: 4
 
 Tags: [LOCKED] user-approved. [AGENT-CHOICE] decided by the agent on request. [PARKED] revisit later. [PLACEHOLDER] temporary content.
 
@@ -45,7 +45,19 @@ Name, want, method, face, relationship to the player.
 One voice card each: name, role, want, flaw, speech pattern, arc.
 
 ## Creatures
-Class set and themes. Design language. Naming rules. Legendary tier. Wild versus summoned lore.
+`[AGENT-CHOICE]` (Round 3 locked by agent per user `"surprise me"`; any item can be edited later):
+- **Six Organ-Class Castes (`R3-Q1`)**:
+  - **Ichor** (`tide`): lymphatic brine, pressurized gill-sacs, osmotic shielding/cleanse (beats Pyre, weak to Spore).
+  - **Pyre** (`ember`): metabolic furnace glands, fever-blood, high-tempo strikes (beats Spore, weak to Ichor).
+  - **Spore** (`bloom`): symbiotic myco-flora, regenerative moss grafts (beats Ichor, weak to Pyre).
+  - **Nerve** (`gale`): bio-electric ganglia, synaptic feather-filaments (beats Marrow, weak to Choir).
+  - **Marrow** (`stone`): calcified ossified carapace plates, bone-ram guard (beats Choir, weak to Nerve).
+  - **Choir** (`umbra`): hollow vocal-reliquaries, third-eye dread-hymns (beats Nerve, weak to Marrow).
+- **Design Language (`R3-Q2`)**: Porcelain-plush `3/4` isometric chibi silhouettes (`frames`) that each retain one subtle human vestige (stitched button-eye, suture ribbon, glass vial, lullaby scar), carrying 6 swappable bio-parts escalating from crude catacomb bone-sutures (`Common`) to radiant spire-porcelain relic-flesh (`Legendary`).
+- **Naming Style (`R3-Q3`)**: Plain clinical-folk compounds pairing tender nursery/pet diminutives with anatomical/biotech qualifiers (`Brine-Tot`, `Fever-Pup`, `Moss-Kin`, `Twitch-Pip`, `Marrow-Cub`, `Hymn-Doll`).
+- **Legendary Tier Identity (`R3-Q4`)**: **Splinters of the Returned** — living relic-shards shed by the shattered, unexpected Messiah-entity (`Round 2`), bioluminescent porcelain-and-gold organs sealed in deep catacomb vaults (100% original fictional cosmology).
+- **Emotional Anchor (`R3-Q5` Probe — Cornered & Wounded)**: **Its Eyes (`Eyes` slot)** make you care first. Beneath the bright chibi shell and combat grafts, the `Eyes` slot betrays that the vessel was once human; art and story give eyes priority visual contrast and wounded expressiveness.
+- **Wild vs. Summoned Lore**: Wild vessels are feral or abandoned conscript homunculi grafting scavenged trench bone and flora to endure; Summoned vessels are reconstituted at living biotech reliquary shrines (Round 5) from preserved Echo-marrow rather than fresh human conscription.
 
 ## Summoning lore
 Source. Cost. Shrines. Banner names.
@@ -58,9 +70,11 @@ Outline per chapter: goal, set piece, boss, reveal, rewards.
 ## Glossary
 
 ## Open questions
-- Six biotech/body-horror class themes, creature design language, naming style, and Legendary tier identity (Round 3).
+- Protagonist origin, inciting descent motive, companion archetypes, and dialogue agency (Round 4).
+- Antagonist structure, megacity/catacomb factions, and summoning shrine costs (Round 5).
 
 ## Change log
 - 2026-12-02 | canonVersion 1 | Locked Round 1 (Vibe & promise): dark fantasy + heavy body horror/gore (`2C`) in contrasting bright cutesy modular flat-vector art; mobile-first brisk pacing.
 - 2026-12-02 | canonVersion 2 | Locked Round 2 (World premise): year 3337 biotech megacity-catacombs, once-human modular war-homunculi, mandatory wartime grafting, unexpected returned-Messiah relic war, and 5C [AGENT-CHOICE] dark catacomb descent.
 - 2026-12-02 | canonVersion 3 | Revised visual direction per user PDF: 2.5D HD-2D neo-pixel isometric arenas + 3/4 isometric chunky chibi modular creatures (see docs/ART_BIBLE.md).
+- 2026-12-02 | canonVersion 4 | Locked Round 3 (Creatures & classes) via [AGENT-CHOICE]: 6 organ-class castes (Ichor, Pyre, Spore, Nerve, Marrow, Choir), porcelain-plush chibi + human-vestige design, clinical-folk compound names, Splinters of the Returned legendaries, and Eyes emotional anchor.

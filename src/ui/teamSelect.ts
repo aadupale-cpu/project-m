@@ -81,11 +81,13 @@ function createDifficultyBar(
 
 function createFramePickButton(
   frame: FrameDef,
+  strings: StringTable,
   registry: ContentRegistry,
   onToggle: (frameId: string) => void,
 ): { btn: HTMLButtonElement; role: HTMLElement } {
   const sample = createCreatureFromFrame(`box_${frame.id}`, frame.id, registry);
   const stats = computeCreatureStats(sample, registry);
+  const classDef = registry.classesById.get(frame.class);
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'creature-pick-btn';
@@ -99,14 +101,21 @@ function createFramePickButton(
   const info = document.createElement('div');
   info.className = 'creature-pick-info';
   const nameEl = document.createElement('strong');
-  nameEl.textContent = `${CLASS_ICON[frame.class]} ${frame.name.replace(' [PLACEHOLDER]', '')}`;
+  nameEl.textContent = `${CLASS_ICON[frame.class]} ${frame.name.replace(' [PLACEHOLDER]', '')} · ${classDef?.name ?? frame.class}`;
   const statEl = document.createElement('span');
   statEl.textContent = `HP ${stats.hp} · SPD ${stats.speed} · PWR ${stats.power}`;
   const role = document.createElement('span');
   role.className = 'pill role-pill';
   role.hidden = true;
 
-  info.append(nameEl, statEl, role);
+  info.append(nameEl, statEl);
+  if (frame.loreKey) {
+    const loreEl = document.createElement('small');
+    loreEl.className = 'creature-lore';
+    loreEl.textContent = getString(strings, frame.loreKey);
+    info.append(loreEl);
+  }
+  info.append(role);
   btn.append(img, info);
   btn.addEventListener('click', () => onToggle(frame.id));
   return { btn, role };
@@ -149,6 +158,7 @@ function updateTeamSelectState(
 
 function populateFrameGrid(
   grid: HTMLElement,
+  strings: StringTable,
   registry: ContentRegistry,
   onToggle: (id: string) => void,
 ): {
@@ -158,7 +168,7 @@ function populateFrameGrid(
   const frameBtns = new Map<string, HTMLButtonElement>();
   const roleBadges = new Map<string, HTMLElement>();
   for (const frame of registry.framesById.values()) {
-    const item = createFramePickButton(frame, registry, onToggle);
+    const item = createFramePickButton(frame, strings, registry, onToggle);
     frameBtns.set(frame.id, item.btn);
     roleBadges.set(frame.id, item.role);
     grid.append(item.btn);
@@ -199,7 +209,7 @@ export function createTeamSelect(
   let selected: string[] = [];
   let aiTier: AiTier = 'normal';
 
-  const { frameBtns, roleBadges } = populateFrameGrid(grid, registry, (id) => {
+  const { frameBtns, roleBadges } = populateFrameGrid(grid, strings, registry, (id) => {
     selected = selected.includes(id)
       ? selected.filter((f) => f !== id)
       : selected.length < 3

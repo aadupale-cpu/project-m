@@ -5,57 +5,57 @@
   "classes": [
     {
       "id": "tide",
-      "name": "Tide [PLACEHOLDER]",
+      "name": "Ichor",
       "beats": "ember",
       "weakTo": "bloom",
       "colorHex": "#4ca3d9",
       "iconShape": "circle",
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "ember",
-      "name": "Ember [PLACEHOLDER]",
+      "name": "Pyre",
       "beats": "bloom",
       "weakTo": "tide",
       "colorHex": "#f06d54",
       "iconShape": "flame",
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "bloom",
-      "name": "Bloom [PLACEHOLDER]",
+      "name": "Spore",
       "beats": "tide",
       "weakTo": "ember",
       "colorHex": "#52b788",
       "iconShape": "leaf",
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "gale",
-      "name": "Gale [PLACEHOLDER]",
+      "name": "Nerve",
       "beats": "stone",
       "weakTo": "umbra",
       "colorHex": "#f2b84b",
       "iconShape": "diamond",
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "stone",
-      "name": "Stone [PLACEHOLDER]",
+      "name": "Marrow",
       "beats": "umbra",
       "weakTo": "gale",
       "colorHex": "#8d99ae",
       "iconShape": "square",
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "umbra",
-      "name": "Umbra [PLACEHOLDER]",
+      "name": "Choir",
       "beats": "gale",
       "weakTo": "stone",
       "colorHex": "#9b72cf",
       "iconShape": "crescent",
-      "placeholder": true
+      "placeholder": false
     }
   ]
 }

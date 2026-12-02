@@ -1,7 +1,7 @@
 [
   {
     "id": "frame_tide",
-    "name": "Dew Vessel [PLACEHOLDER]",
+    "name": "Brine-Tot",
     "class": "tide",
     "rarityFloor": "common",
     "baseStats": { "hp": 145, "speed": 31, "power": 31, "guard": 29, "focus": 25 },
@@ -17,11 +17,11 @@
     },
     "habitats": ["placeholder_front"],
     "loreKey": "lore.frame.frame_tide",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "frame_ember",
-    "name": "Cinder Vessel [PLACEHOLDER]",
+    "name": "Fever-Pup",
     "class": "ember",
     "rarityFloor": "common",
     "baseStats": { "hp": 140, "speed": 31, "power": 31, "guard": 26, "focus": 25 },
@@ -37,11 +37,11 @@
     },
     "habitats": ["placeholder_front"],
     "loreKey": "lore.frame.frame_ember",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "frame_bloom",
-    "name": "Sprout Vessel [PLACEHOLDER]",
+    "name": "Moss-Kin",
     "class": "bloom",
     "rarityFloor": "common",
     "baseStats": { "hp": 161, "speed": 31, "power": 33, "guard": 30, "focus": 24 },
@@ -57,11 +57,11 @@
     },
     "habitats": ["placeholder_front"],
     "loreKey": "lore.frame.frame_bloom",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "frame_gale",
-    "name": "Pinion Vessel [PLACEHOLDER]",
+    "name": "Twitch-Pip",
     "class": "gale",
     "rarityFloor": "common",
     "baseStats": { "hp": 136, "speed": 31, "power": 30, "guard": 25, "focus": 25 },
@@ -77,11 +77,11 @@
     },
     "habitats": ["placeholder_front"],
     "loreKey": "lore.frame.frame_gale",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "frame_stone",
-    "name": "Mortar Vessel [PLACEHOLDER]",
+    "name": "Marrow-Cub",
     "class": "stone",
     "rarityFloor": "common",
     "baseStats": { "hp": 161, "speed": 30, "power": 36, "guard": 33, "focus": 24 },
@@ -97,11 +97,11 @@
     },
     "habitats": ["placeholder_front"],
     "loreKey": "lore.frame.frame_stone",
-    "placeholder": true
+    "placeholder": false
   },
   {
     "id": "frame_umbra",
-    "name": "Votive Vessel [PLACEHOLDER]",
+    "name": "Hymn-Doll",
     "class": "umbra",
     "rarityFloor": "common",
     "baseStats": { "hp": 141, "speed": 31, "power": 30, "guard": 26, "focus": 25 },
@@ -117,6 +117,6 @@
     },
     "habitats": ["placeholder_front"],
     "loreKey": "lore.frame.frame_umbra",
-    "placeholder": true
+    "placeholder": false
   }
 ]

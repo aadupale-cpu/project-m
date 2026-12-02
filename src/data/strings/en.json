@@ -54,5 +54,17 @@
   "result.summary": "Resolved in {rounds} rounds ({tier} AI).",
   "result.retry": "Retry",
   "result.switchTeam": "Switch Team",
-  "result.quitTitle": "Quit to Title"
+  "result.quitTitle": "Quit to Title",
+  "lore.class.tide": "Ichor vessels filter salted war-lymph through candy-blue gill sacs to wash trench rot away.",
+  "lore.class.ember": "Pyre vessels stoke bright fever-glands beneath porcelain cheeks, trading pulse for heat.",
+  "lore.class.bloom": "Spore vessels weave pastel moss through old sutures, knitting ruined grafts back shut.",
+  "lore.class.gale": "Nerve vessels string golden ganglia beneath feather-plush hides to twitch ahead of blows.",
+  "lore.class.stone": "Marrow vessels grow chalk-white bone shields over rounded bellies, built to hold the breach.",
+  "lore.class.umbra": "Choir vessels hum half-remembered lullabies from third-eye cavities where names once lived.",
+  "lore.frame.frame_tide": "Stitched pearl eyes still blink when salt hits the visor.",
+  "lore.frame.frame_ember": "A warm porcelain smile hides twin fever vials beneath the chin.",
+  "lore.frame.frame_bloom": "Plump sprout cheeks carry wet sutures that smell of cellar rain.",
+  "lore.frame.frame_gale": "Button-bright eyes track every heartbeat an instant too soon.",
+  "lore.frame.frame_stone": "Box-shaped ossified ribs guard the cracked tag on its wrist.",
+  "lore.frame.frame_umbra": "Glass eyes reflect candlelight long after the lantern goes out."
 }

@@ -16,3 +16,11 @@ One Canon Card per locked round, with the round number, date, and canonVersion.
 - **Society & Grafting (3A)**: Mandatory wartime conscription — every squad splices salvaged bio-parts to survive the front.
 - **Central Catastrophe (4B + custom)**: The awaited Messiah returned—not as humanity expected—shattering into living relics that sparked endless biotech attrition wars (100% original fictional cosmology).
 - **Probe (`5C` `[AGENT-CHOICE]`)**: March straight into the excised sector after dark — implies a bold survival-horror expedition into erased catacomb tiers to uncover the buried truth of the first human conversions.
+
+## Round 3: Creatures and classes (2026-12-02, canonVersion: 4) [AGENT-CHOICE]
+- **Six Organ-Class Castes (R3-Q1)**: **Ichor** (`tide`), **Pyre** (`ember`), **Spore** (`bloom`), **Nerve** (`gale`), **Marrow** (`stone`), and **Choir** (`umbra`).
+- **Creature Design Language (R3-Q2)**: Porcelain-plush `3/4` isometric chibi shells preserving one human vestige (button eye, suture ribbon, glass vial, lullaby scar), scaling from catacomb bone-sutures (`Common`) to spire-porcelain relic-flesh (`Legendary`).
+- **Naming Style (R3-Q3)**: Clinical-folk compounds pairing nursery/pet words with anatomical bio-terms (`Brine-Tot`, `Fever-Pup`, `Moss-Kin`, `Twitch-Pip`, `Marrow-Cub`, `Hymn-Doll`).
+- **Legendary Tier Identity (R3-Q4)**: **Splinters of the Returned** — bioluminescent living organs shed by the shattered, unexpected Messiah-entity, sealed in deep vaults.
+- **Emotional Anchor Probe (R3-Q5 — Its Eyes)**: Implies the `Eyes` slot carries highest humanity and narrative weight when cornered or wounded.
+- **Wild vs. Summoned Lore**: Wild vessels scavenge trench bone and flora; Summoned vessels form from Echo-marrow at reliquary shrines without fresh human conscription.
