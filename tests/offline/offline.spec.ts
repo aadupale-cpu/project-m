@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const ORIGIN = 'http://127.0.0.1:4173';
 
-test('loads and runs completely offline after first load with zero external requests', async ({
+test('loads, battles, and persists saves completely offline with zero external requests', async ({
   context,
   page,
 }) => {
@@ -52,6 +52,7 @@ test('loads and runs completely offline after first load with zero external requ
 
   await context.setOffline(true);
 
+  // Offline reload 1: verify save + launch a full 2.5D battle offline
   await page.reload({ waitUntil: 'load' });
   await expect(page.locator('#game-stage canvas')).toBeVisible();
   const continueBtn = page.getByTestId('btn-continue');
@@ -59,6 +60,23 @@ test('loads and runs completely offline after first load with zero external requ
   await continueBtn.click();
   await expect(page.getByTestId('status-note')).toContainText('Day 1');
 
+  await page.getByTestId('btn-battle').click();
+  await page.getByTestId('pick-frame_tide').click();
+  await page.getByTestId('pick-frame_ember').click();
+  await page.getByTestId('pick-frame_stone').click();
+  await page.getByTestId('ai-easy').click();
+  await page.getByTestId('btn-start-battle').click();
+  await expect(page.getByTestId('battle-hud')).toBeVisible();
+
+  await page.getByTestId('btn-speed').click();
+  await page.getByTestId('btn-speed').click();
+  await page.locator('[data-testid^="hand-card-"]:not([disabled])').first().click();
+  await page.locator('[data-testid^="target-btn-"]').first().click();
+  await page.getByTestId('btn-resolve').click();
+  await expect(page.getByTestId('battle-round')).toContainText('Round 2', { timeout: 10000 });
+  await page.getByTestId('btn-battle-quit').click();
+
+  // Offline reload 2: confirm app shell + save still intact
   await page.reload({ waitUntil: 'load' });
   await expect(page.locator('#game-stage canvas')).toBeVisible();
   await expect(page.getByTestId('btn-continue')).toBeEnabled();

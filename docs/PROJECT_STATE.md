@@ -1,31 +1,31 @@
 # Project State
 
-- Phase: 1 (complete — ready for Phase 2)
-- canonVersion: 2
+- Phase: 2 (battle slice verified; awaiting Round 3 answers & /phase-report)
+- canonVersion: 3
 - Last session: 2026-12-02
 
 ## Done
-- Implemented deterministic PRNG streams (`src/core/rng.ts`), content registry (`src/core/contentLoader.ts`), creature genome/stats (`src/core/genome.ts`), and headless 3v3 battle engine + Easy/Normal/Hard AI (`src/core/battle/`).
-- Built validated starter placeholder combat data (`src/data/combat/`: 6 classes, 7 statuses, 6 frames, 36 parts, 24 cards, 12 passives) and passed `npm run sim:battle` (`10,000` battles in `2.48s`, median `8` rounds, classes `48.36–53.98%`, max part/card delta `+7.68` pts).
-- Locked Round 2 canon (`canonVersion: 2`) in `docs/STORY_BIBLE.md` and `docs/INTERVIEW_LOG.md` (year 3337 biotech megacity-catacombs, once-human war-homunculi, mandatory wartime grafting, unexpected returned-Messiah relic war, `5C [AGENT-CHOICE]` dark catacomb descent).
-- Wrote `research/02-biopunk-megacity-catacombs.md` (4 sources, Respect & IP checks, 5 Inspiration Cards) and compiled canon v2 (`src/data/story/world.json`, `src/data/story/.compiled`, `src/data/meta.json`, `src/data/strings/en.json`, `DEFAULT_CANON_VERSION = 2`).
-- Saved session memory and handover documentation in `docs/HANDOVER.md` and `.agents/rules/windows-env.md`.
-- Verified `npm run check` (9 test files, 21 tests), `npm run build` (`1210.89 KiB`), `npm run test:e2e` (2 passed), and `npm run test:offline` (1 passed).
+- Updated art canon (`canonVersion: 3`) in `docs/ART_BIBLE.md` and `docs/STORY_BIBLE.md` for **2.5D HD-2D Neo-Pixel** visuals (`2:1` isometric diorama tiles, `3/4` isometric chunky chibi modular creatures, sel-out dark outlines, warm sunlit top-left + cool slate shadow contrast) and compiled `canonVersion=3` into `src/data/meta.json`, `src/data/story/world.json`, `src/data/story/.compiled`, and `src/core/saveSchema.ts`.
+- Built offline asset pipeline (`tools/process-assets.mjs` + `process-assets.d.mts`, `npm run process:assets`) and sliced `assets/raw/tiles_verdant_front.png` into 8 sprites (`sprite_00.png`..`sprite_07.png`) + `atlas.json` in `public/assets/processed/tiles/`.
+- Built procedural modular 64x64 pixel creature renderer (`src/game/pixelDraw.ts`, `creatureParts.ts`, `creatureRenderer.ts`) covering all 6 body frames, 6 part slots, 36 starter parts, 4 poses (`idle`, `stance`, `attack`, `cast`), and portrait rendering.
+- Built 2.5D HD-2D Phaser `BattleScene` (`src/game/isoArena.ts`, `battleVisuals.ts`, `BattleScene.ts`, `BootScene.ts`) and DOM tactical UI (`src/ui/teamSelect.ts`, `battleHud.ts`, `battleResult.ts`, `battleController.ts`) supporting Team Select (6 starter creatures, Easy/Normal/Hard AI), card targeting, live damage preview, Undo, Speed (`1x/2x/3x`), tactical grid toggle, Victory/Defeat result screen, and IndexedDB battle counter persistence.
+- Verified after final edits: `npm run check` (10 unit test files, 22 tests; typecheck; eslint; validate:data), `npm run sim:battle` (`10,000` battles in `2.77s`, median `8` rounds), `npm run build` (`25` entries, `1505.18 KiB`), `npm run test:e2e` (`4 passed (1.4m)` across desktop + phone viewports including `>= 30` FPS check), and `npm run test:offline` (`1 passed (11.8s)` with offline battle + IndexedDB save + reload and zero external requests).
 
 ## In progress
-- None (Phase 1 exit criteria met; ready for break/handover or Phase 2 kickoff).
+- Round 3 Story Interview (Creatures & classes) and `/phase-report` to formally close Phase 2.
 
 ## Next (max 5)
-1. Review `docs/HANDOVER.md` when resuming after a break (or run `/resume-session`).
-2. Start Phase 2 (Battle slice): Phaser Battle scene, DOM hand UI, damage preview, procedural modular chibi+body-horror renderer, and 6-creature starter box team select.
-3. Run Interview Round 3 (Creatures and classes) using the 5 Inspiration Cards in `research/02-biopunk-megacity-catacombs.md`.
+1. Answer Interview Round 3 (Creatures and classes) so Round 3 canon can be locked and compiled.
+2. Run `/phase-report` for Phase 2 once Round 3 is locked (or generate a temporary placeholder report).
+3. Start Phase 3 (World & exploration): tilemap exploration, NPC dialogue, quests, and overworld traversal using the 2.5D HD-2D pipeline.
 
 ## Open questions for the user
-- Say `go` when ready for the Phase 2 plan and Round 3 (Creatures and classes).
+- Round 3 (Creatures & classes): 6 biotech class themes, creature design language, naming style, and Legendary tier identity (or say "surprise me" to lock defaults with `[AGENT-CHOICE]`).
 
 ## How to run
 - Dev server: `npm run dev`
 - Production preview (PWA active): `npm run build && npm run preview`
+- Asset processor: `npm run process:assets`
 - Checks (typecheck, lint, unit tests, data validation): `npm run check`
 - Battle balance sim (`10,000` battles): `npm run sim:battle`
 - E2E & Offline PWA tests (`BypassSandbox: true` on Windows): `npm run test:e2e`, `npm run test:offline`
