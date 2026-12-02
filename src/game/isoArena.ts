@@ -1,72 +1,29 @@
 import Phaser from 'phaser';
+import {
+  getElevationAt,
+  isoToScreen,
+  type IsoConfig,
+  type TileCoord,
+} from '../rendering/isoMath';
 
-export interface IsoConfig {
-  cols: number;
-  rows: number;
-  tileW: number;
-  tileH: number;
-  elevStep: number;
-  originX: number;
-  originY: number;
-}
+export { getElevationAt, isoToScreen, type IsoConfig, type TileCoord };
 
-export interface TileCoord {
-  gx: number;
-  gy: number;
-  elev: number;
-}
-
-export function isoToScreen(
-  gx: number,
-  gy: number,
-  elev: number,
-  cfg: IsoConfig,
-): { x: number; y: number } {
-  const x = cfg.originX + (gx - gy) * (cfg.tileW * 0.5);
-  const y = cfg.originY + (gx + gy) * (cfg.tileH * 0.5) - elev * cfg.elevStep;
-  return { x, y };
-}
-
-function drawIsoBlock(
+function drawBlockTopFace(
   g: Phaser.GameObjects.Graphics,
-  gx: number,
-  gy: number,
-  elev: number,
-  cfg: IsoConfig,
-  kind: 'moss' | 'stone' | 'water',
+  p: { x: number; y: number },
+  hw: number,
+  hh: number,
+  kind: 'moss' | 'stone' | 'water' | 'stair',
 ): void {
-  const p = isoToScreen(gx, gy, elev, cfg);
-  const hw = cfg.tileW * 0.5;
-  const hh = cfg.tileH * 0.5;
-  const depthH = 16 + elev * cfg.elevStep;
+  const topCol =
+    kind === 'moss'
+      ? 0x6ea858
+      : kind === 'water'
+        ? 0x67c7d8
+        : kind === 'stair'
+          ? 0xd4c7a4
+          : 0xc6b99a;
 
-  const topCol = kind === 'moss' ? 0x6ea858 : kind === 'water' ? 0x67c7d8 : 0xc6b99a;
-  const leftCol = kind === 'water' ? 0x3b8ea8 : 0x7c7466;
-  const rightCol = kind === 'water' ? 0x265c74 : 0x454a5c;
-
-  // Left (warm midtone) & right (cool slate shadow) vertical faces
-  g.fillStyle(leftCol, 1);
-  g.fillPoints(
-    [
-      { x: p.x - hw, y: p.y },
-      { x: p.x, y: p.y + hh },
-      { x: p.x, y: p.y + hh + depthH },
-      { x: p.x - hw, y: p.y + depthH },
-    ],
-    true,
-  );
-  g.fillStyle(rightCol, 1);
-  g.fillPoints(
-    [
-      { x: p.x, y: p.y + hh },
-      { x: p.x + hw, y: p.y },
-      { x: p.x + hw, y: p.y + depthH },
-      { x: p.x, y: p.y + hh + depthH },
-    ],
-    true,
-  );
-
-  // Top face + warm golden top-left rim edge
   g.fillStyle(topCol, kind === 'water' ? 0.88 : 1);
   g.fillPoints(
     [
@@ -87,8 +44,50 @@ function drawIsoBlock(
     ],
     true,
   );
-  g.lineStyle(2, 0xf5e2a8, 0.55);
+  g.lineStyle(2, 0xf5e2a8, 0.58);
   g.lineBetween(p.x - hw + 2, p.y, p.x, p.y - hh + 1);
+  if (kind === 'stair') {
+    g.lineStyle(1, 0x6d6556, 0.7);
+    g.lineBetween(p.x - hw * 0.45, p.y + hh * 0.25, p.x + hw * 0.45, p.y - hh * 0.25);
+  }
+}
+
+function drawIsoBlock(
+  g: Phaser.GameObjects.Graphics,
+  gx: number,
+  gy: number,
+  elev: number,
+  cfg: IsoConfig,
+  kind: 'moss' | 'stone' | 'water' | 'stair',
+): void {
+  const p = isoToScreen(gx, gy, elev, cfg);
+  const hw = cfg.tileW * 0.5;
+  const hh = cfg.tileH * 0.5;
+  const depthH = 16 + elev * cfg.elevStep;
+  const leftCol = kind === 'water' ? 0x3b8ea8 : 0x7c7466;
+  const rightCol = kind === 'water' ? 0x265c74 : 0x454a5c;
+
+  g.fillStyle(leftCol, 1);
+  g.fillPoints(
+    [
+      { x: p.x - hw, y: p.y },
+      { x: p.x, y: p.y + hh },
+      { x: p.x, y: p.y + hh + depthH },
+      { x: p.x - hw, y: p.y + depthH },
+    ],
+    true,
+  );
+  g.fillStyle(rightCol, 1);
+  g.fillPoints(
+    [
+      { x: p.x, y: p.y + hh },
+      { x: p.x + hw, y: p.y },
+      { x: p.x + hw, y: p.y + depthH },
+      { x: p.x, y: p.y + hh + depthH },
+    ],
+    true,
+  );
+  drawBlockTopFace(g, p, hw, hh, kind);
 }
 
 export function drawVolumetricBeams(
@@ -100,7 +99,6 @@ export function drawVolumetricBeams(
   g.fillStyle(0x1e2229, 1);
   g.fillRect(0, 0, width, height);
 
-  // Warm upper-left sun glow + cool lower-right vignette
   g.fillStyle(0x3a4838, 0.42);
   g.fillEllipse(width * 0.25, height * 0.22, width * 0.85, height * 0.7);
   g.fillStyle(0xf8dc8e, 0.08);
@@ -123,12 +121,6 @@ export function buildArenaConfig(
   return { cols, rows, tileW, tileH, elevStep, originX, originY };
 }
 
-export function getElevationAt(gx: number, gy: number): number {
-  if (gx >= 4 && gy <= 3) return 1;
-  if (gx === 6 && gy === 0) return 2;
-  return 0;
-}
-
 export function drawDioramaTerrain(
   g: Phaser.GameObjects.Graphics,
   cfg: IsoConfig,
@@ -140,8 +132,9 @@ export function drawDioramaTerrain(
       if (gy < 0 || gy >= cfg.rows) continue;
       const elev = getElevationAt(gx, gy);
       const isWater = gx === 0 && gy === cfg.rows - 1;
+      const isStair = gx === 3 && gy <= 2;
       const isMoss = (gx + gy) % 3 === 0 || gx === 0 || gy === 0;
-      const kind = isWater ? 'water' : isMoss ? 'moss' : 'stone';
+      const kind = isWater ? 'water' : isStair ? 'stair' : isMoss ? 'moss' : 'stone';
       drawIsoBlock(g, gx, gy, elev, cfg, kind);
     }
   }

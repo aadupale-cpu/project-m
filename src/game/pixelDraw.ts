@@ -1,5 +1,3 @@
-import Phaser from 'phaser';
-
 export type Rgb = readonly [number, number, number];
 
 export interface PixelGrid {
@@ -178,15 +176,4 @@ export function gridToCanvas(grid: PixelGrid): HTMLCanvasElement {
     ctx.putImageData(img, 0, 0);
   }
   return canvas;
-}
-
-export function registerGridTexture(
-  scene: Phaser.Scene,
-  key: string,
-  grid: PixelGrid,
-): void {
-  if (scene.textures.exists(key)) return;
-  const source = gridToCanvas(grid);
-  const tex = scene.textures.addCanvas(key, source);
-  tex?.setFilter(Phaser.Textures.FilterMode.NEAREST);
 }

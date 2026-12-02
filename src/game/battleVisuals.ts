@@ -1,16 +1,12 @@
 import Phaser from 'phaser';
+import { setUnitPoseFrame, type AnimatedSpriteUnit } from '../animation/combatAnimator';
 import type { BattleCombatant, TeamSide } from '../core/battle/state';
-import type { CreaturePose } from './creatureRenderer';
+import { createSpringState } from '../rendering/billboardUnit';
+import { applyHD2DPipeline } from '../rendering/litSpritePipeline';
+import type { CreatureTextureBundle } from './creatureRenderer';
 import { getElevationAt, isoToScreen, type IsoConfig, type TileCoord } from './isoArena';
 
-export interface UnitVisual {
-  uid: string;
-  side: TeamSide;
-  coord: TileCoord;
-  textures: Record<CreaturePose, string>;
-  container: Phaser.GameObjects.Container;
-  shadow: Phaser.GameObjects.Ellipse;
-  sprite: Phaser.GameObjects.Sprite;
+export interface UnitVisual extends AnimatedSpriteUnit {
   hpFill: Phaser.GameObjects.Rectangle;
   shieldFill: Phaser.GameObjects.Rectangle;
   auraRing: Phaser.GameObjects.Ellipse;
@@ -26,7 +22,8 @@ export function getUnitCoord(side: TeamSide, position: number): TileCoord {
 export function createUnitVisual(
   scene: Phaser.Scene,
   unit: BattleCombatant,
-  textures: Record<CreaturePose, string>,
+  bundle: CreatureTextureBundle,
+  slotIndex: number,
   onClick: (uid: string) => void,
 ): UnitVisual {
   const coord = getUnitCoord(unit.side, unit.position);
@@ -35,8 +32,10 @@ export function createUnitVisual(
   const auraRing = scene.add.ellipse(0, 2, 46, 18, 0xf2b84b, 0).setStrokeStyle(2, 0xf2b84b, 0.9);
   auraRing.setVisible(false);
 
-  const sprite = scene.add.sprite(0, 4, textures.stance).setOrigin(0.5, 0.85);
-  sprite.setFlipX(unit.side === 'player');
+  const sprite = scene.add
+    .sprite(0, 4, bundle.sheetKey, bundle.frames.ready)
+    .setOrigin(0.5, 0.85);
+  applyHD2DPipeline(sprite);
   sprite.setInteractive({ useHandCursor: true });
   sprite.on('pointerdown', () => onClick(unit.uid));
 
@@ -50,13 +49,19 @@ export function createUnitVisual(
     uid: unit.uid,
     side: unit.side,
     coord,
-    textures,
+    sheetKey: bundle.sheetKey,
     container,
     shadow,
     sprite,
     hpFill,
     shieldFill,
     auraRing,
+    animState: 'ready',
+    spring: createSpringState(),
+    hopZ: 0,
+    phaseOffset: slotIndex * 1.15,
+    facing: bundle.facing,
+    lut: bundle.lut,
   };
 }
 
@@ -72,7 +77,11 @@ export function updateUnitVisualBars(
   vis.auraRing.setVisible(lastStandActive && unit.hp > 0);
   vis.container.setAlpha(unit.hp > 0 ? 1 : 0.22);
   if (unit.hp <= 0) {
-    vis.sprite.setTexture(vis.textures.idle);
+    vis.animState = 'ko';
+    setUnitPoseFrame(vis, 'idle');
+  } else if (vis.animState === 'ko') {
+    vis.animState = 'ready';
+    setUnitPoseFrame(vis, 'ready');
   }
 }
 

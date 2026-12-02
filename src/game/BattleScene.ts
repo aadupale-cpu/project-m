@@ -1,9 +1,15 @@
 import Phaser from 'phaser';
+import {
+  playHitRecoil,
+  playHopAttackOrCast,
+  tickUnitRig,
+} from '../animation/combatAnimator';
 import type { AiTier } from '../core/battle/ai';
 import type { BattleLogEntry, BattleState } from '../core/battle/state';
 import type { AppEvents, BattleSpeed, EventBus } from '../core/eventBus';
 import { createCreatureFromFrame } from '../core/genome';
 import { loadStarterRegistry } from '../data/combat/bundle';
+import { impulseSpring, spawnElementalPixelBurst } from '../rendering/billboardUnit';
 import {
   createUnitVisual,
   positionUnitVisual,
@@ -34,6 +40,7 @@ export class BattleScene extends Phaser.Scene {
   private highlightedUids: string[] = [];
   private selectedUid: string | null = null;
   private currentState?: BattleState;
+  private elapsedSec = 0;
 
   constructor(bus: EventBus<AppEvents>, initialReducedMotion: boolean) {
     super({ key: 'BattleScene' });
@@ -44,12 +51,13 @@ export class BattleScene extends Phaser.Scene {
   create(data?: { state?: BattleState; aiTier?: AiTier }): void {
     this.units.clear();
     this.props = [];
+    this.elapsedSec = 0;
     this.bgGraphics = this.add.graphics().setDepth(0);
     this.terrainGraphics = this.add.graphics().setDepth(1);
     this.gridGraphics = this.add.graphics().setDepth(2);
 
     this.addProp(0, 0, 0, 'tile_prop_6');
-    this.addProp(3, 0, 0, 'tile_prop_4');
+    this.addProp(3, 0, 0.5, 'tile_prop_4');
     this.addProp(6, 0, 2, 'tile_prop_5');
     this.addProp(6, 4, 0, 'tile_prop_3');
 
@@ -87,6 +95,15 @@ export class BattleScene extends Phaser.Scene {
     this.bus.emit('scene:ready', { scene: 'BattleScene' });
   }
 
+  override update(_time: number, delta: number): void {
+    if (!this.cfg) return;
+    const dtSec = delta * 0.001;
+    this.elapsedSec += dtSec;
+    for (const vis of this.units.values()) {
+      tickUnitRig(vis, this.cfg, dtSec, this.elapsedSec, this.reducedMotion);
+    }
+  }
+
   private addProp(gx: number, gy: number, elev: number, key: string): void {
     if (!this.textures.exists(key)) return;
     const sprite = this.add.image(0, 0, key).setOrigin(0.5, 0.88).setDepth(10);
@@ -106,12 +123,13 @@ export class BattleScene extends Phaser.Scene {
       }
     }
 
-    for (const unit of allUnits) {
+    allUnits.forEach((unit, idx) => {
       let vis = this.units.get(unit.uid);
       if (!vis) {
         const creature = createCreatureFromFrame(unit.uid, unit.frameId, registry);
-        const textures = ensureCreatureTextures(this, creature, registry);
-        vis = createUnitVisual(this, unit, textures, (uid) => {
+        const facing = unit.side === 'player' ? 'front-right' : 'front-left';
+        const bundle = ensureCreatureTextures(this, creature, registry, facing);
+        vis = createUnitVisual(this, unit, bundle, idx, (uid) => {
           this.bus.emit('battle:unitClicked', { uid });
         });
         this.units.set(unit.uid, vis);
@@ -119,7 +137,7 @@ export class BattleScene extends Phaser.Scene {
       const ls =
         unit.side === 'player' ? state.player.lastStandRounds > 0 : state.enemy.lastStandRounds > 0;
       updateUnitVisualBars(vis, unit, ls);
-    }
+    });
 
     if (this.cfg) {
       for (const vis of this.units.values()) positionUnitVisual(vis, this.cfg);
@@ -148,36 +166,36 @@ export class BattleScene extends Phaser.Scene {
   private animateSingleEntry(entry: BattleLogEntry, stepMs: number): Promise<void> {
     if (entry.kind === 'cardPlayed') {
       const actor = this.units.get(entry.actorUid);
-      if (actor) {
-        actor.sprite.setTexture(actor.textures.attack);
-        const dx = actor.side === 'player' ? 14 : -14;
-        this.tweens.add({
-          targets: actor.sprite,
-          x: dx,
-          duration: Math.round(stepMs * 0.45),
-          yoyo: true,
-          onComplete: () => {
-            if (actor.sprite.scene) actor.sprite.setTexture(actor.textures.stance);
-          },
-        });
-      }
-      return this.waitMs(Math.round(stepMs * 0.55));
+      if (!actor) return Promise.resolve();
+      const card = loadStarterRegistry().cardsById.get(entry.cardId);
+      const isOffensive = card?.effects.some((e) => e.kind === 'damage') ?? true;
+      const target = entry.targetUid ? this.units.get(entry.targetUid) : undefined;
+      return playHopAttackOrCast(
+        this,
+        actor,
+        target,
+        isOffensive ? 'attack' : 'cast',
+        stepMs,
+        this.reducedMotion,
+        () => {},
+      );
     }
     if (entry.kind === 'damage') {
       const tgt = this.units.get(entry.targetUid);
-      if (tgt) {
-        const label = entry.crit ? `-${entry.amount}!` : `-${entry.amount}`;
-        spawnFloatingLabel(this, tgt.container.x, tgt.container.y, label, entry.crit ? '#fde047' : '#ff6b6b', stepMs * 1.4);
-      }
-      return this.waitMs(Math.round(stepMs * 0.65));
+      if (!tgt) return Promise.resolve();
+      const label = entry.crit ? `-${entry.amount}!` : `-${entry.amount}`;
+      spawnFloatingLabel(this, tgt.container.x, tgt.container.y, label, entry.crit ? '#fde047' : '#ff6b6b', stepMs * 1.4);
+      return playHitRecoil(this, tgt, stepMs, this.reducedMotion);
     }
     if (entry.kind === 'heal' || entry.kind === 'shield') {
       const tgt = this.units.get(entry.targetUid);
       if (tgt) {
         const color = entry.kind === 'heal' ? '#6ee7b7' : '#7dd3fc';
+        impulseSpring(tgt.spring, -0.8, 0.9);
+        spawnElementalPixelBurst(this, tgt.container.x, tgt.container.y, tgt.lut, entry.kind, this.reducedMotion);
         spawnFloatingLabel(this, tgt.container.x, tgt.container.y, `+${entry.amount}`, color, stepMs * 1.2);
       }
-      return this.waitMs(Math.round(stepMs * 0.45));
+      return this.waitMs(Math.round(stepMs * 0.4));
     }
     return Promise.resolve();
   }

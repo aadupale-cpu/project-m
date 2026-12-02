@@ -2,6 +2,8 @@ import Phaser from 'phaser';
 import type { AppEvents, EventBus } from '../core/eventBus';
 import { createCreatureFromFrame } from '../core/genome';
 import { loadStarterRegistry } from '../data/combat/bundle';
+import { createSpringState, stepSpring, type SpringState } from '../rendering/billboardUnit';
+import { applyHD2DPipeline } from '../rendering/litSpritePipeline';
 import { ensureCreatureTextures } from './creatureRenderer';
 import {
   buildArenaConfig,
@@ -14,6 +16,7 @@ import {
 interface DioramaActor {
   sprite: Phaser.GameObjects.Sprite;
   shadow: Phaser.GameObjects.Ellipse;
+  spring: SpringState;
   gx: number;
   gy: number;
   elev: number;
@@ -44,55 +47,53 @@ export class TitleScene extends Phaser.Scene {
     this.terrainGraphics = this.add.graphics().setDepth(1);
 
     const registry = loadStarterRegistry();
-    const coords: readonly [number, number, number, boolean][] = [
-      [1, 1, 0, true],
-      [2, 2, 0, true],
-      [3, 1, 1, false],
+    const coords: readonly [number, number, number, 'front-right' | 'front-left'][] = [
+      [1, 1, 0, 'front-right'],
+      [2, 2, 0, 'front-right'],
+      [3, 1, 1, 'front-left'],
     ];
 
     TITLE_FRAMES.forEach((frameId, i) => {
+      const c = coords[i] ?? [1, 1, 0, 'front-right'];
       const creature = createCreatureFromFrame(`title_${i}`, frameId, registry);
-      const textures = ensureCreatureTextures(this, creature, registry);
+      const bundle = ensureCreatureTextures(this, creature, registry, c[3]);
       const shadow = this.add.ellipse(0, 0, 40, 14, 0x10141c, 0.45).setDepth(3);
-      const sprite = this.add.sprite(0, 0, textures.stance).setOrigin(0.5, 0.85).setDepth(4);
-      const c = coords[i] ?? [1, 1, 0, true];
-      sprite.setFlipX(c[3]);
-      this.actors.push({ sprite, shadow, gx: c[0], gy: c[1], elev: c[2] });
+      const sprite = this.add.sprite(0, 0, bundle.sheetKey, bundle.frames.idle).setOrigin(0.5, 0.85).setDepth(4);
+      applyHD2DPipeline(sprite);
+      this.actors.push({ sprite, shadow, spring: createSpringState(), gx: c[0], gy: c[1], elev: c[2] });
     });
 
     this.addProp(0, 0, 0, 'tile_prop_4', 0.45);
     this.addProp(3, 0, 1, 'tile_prop_3', 0.48);
     this.layoutScene(this.scale.width, this.scale.height);
 
-    const unsubSettings = this.bus.on('ui:settingsChanged', (s) => {
-      this.reducedMotion = s.reducedMotion;
-    });
-    const unsubStart = this.bus.on('ui:openTeamSelect', () => {
-      // Keep diorama alive behind team select overlay.
-    });
-    const unsubBattle = this.bus.on('battle:stateSync', (payload) => {
-      this.scene.start('BattleScene', payload);
-    });
+    const unsubs = [
+      this.bus.on('ui:settingsChanged', (s) => { this.reducedMotion = s.reducedMotion; }),
+      this.bus.on('battle:stateSync', (payload) => { this.scene.start('BattleScene', payload); }),
+    ];
     this.scale.on('resize', this.handleResize, this);
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.scale.off('resize', this.handleResize, this);
-      unsubSettings();
-      unsubStart();
-      unsubBattle();
+      for (const off of unsubs) off();
     });
 
     this.bus.emit('scene:ready', { scene: 'TitleScene' });
   }
 
-  update(_time: number, delta: number): void {
+  override update(_time: number, delta: number): void {
     if (this.reducedMotion || !this.cfg) return;
     this.elapsedMs += delta;
+    const baseScale = this.cfg.tileW / 54;
     for (let i = 0; i < this.actors.length; i++) {
       const a = this.actors[i];
       if (!a) continue;
       const p = isoToScreen(a.gx, a.gy, a.elev, this.cfg);
-      a.sprite.y = p.y + 4 + Math.sin(this.elapsedMs * 0.004 + i * 1.4) * 3;
+      const wave = Math.sin(this.elapsedMs * 0.004 + i * 1.4);
+      const spr = stepSpring(a.spring, delta * 0.001);
+      const squash = 1 + wave * 0.03;
+      a.sprite.y = p.y + 4 + wave * 2.5;
+      a.sprite.setScale(baseScale * spr.scaleX * (2 - squash), baseScale * spr.scaleY * squash);
     }
   }
 
@@ -125,7 +126,7 @@ export class TitleScene extends Phaser.Scene {
     }
     for (const pr of this.props) {
       const p = isoToScreen(pr.gx, pr.gy, pr.elev, cfg);
-      pr.sprite.setPosition(p.x, p.y + 2).setScale((cfg.tileW / 180)).setDepth(10 + p.y - 1);
+      pr.sprite.setPosition(p.x, p.y + 2).setScale(cfg.tileW / 180).setDepth(10 + p.y - 1);
     }
   }
 }

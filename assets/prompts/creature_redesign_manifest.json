@@ -1,0 +1,1002 @@
+{
+  "schemaVersion": 1,
+  "canonVersion": 4,
+  "styleDna": {
+    "aesthetic": "2.5D HD-2D NeoPixel tactical RPG art on chubby bean-shaped modular vessels",
+    "chromaBackgroundHex": "#1C1E24",
+    "lighting": "top-left warm golden-hour rim light with cool slate/indigo lower-right bounce",
+    "outlines": "dark sel-out pixel contours with subtle 2x2 ordered dithering",
+    "constraints": "no text, no labels, no borders"
+  },
+  "targetSpecs": {
+    "frameResolution": {
+      "width": 128,
+      "height": 128
+    },
+    "sheetResolution": {
+      "width": 512,
+      "height": 128
+    },
+    "columns": 4,
+    "poses": [
+      "idle",
+      "ready",
+      "attack",
+      "cast"
+    ],
+    "pivotAnchors": {
+      "base_body": {
+        "x": 0.5,
+        "y": 0.56
+      },
+      "crest": {
+        "x": 0.5,
+        "y": 0.31
+      },
+      "eyes": {
+        "x": 0.44,
+        "y": 0.51
+      },
+      "maw": {
+        "x": 0.45,
+        "y": 0.62
+      },
+      "mantle": {
+        "x": 0.56,
+        "y": 0.48
+      },
+      "limbs": {
+        "x": 0.42,
+        "y": 0.75
+      },
+      "tail": {
+        "x": 0.77,
+        "y": 0.59
+      }
+    },
+    "zOrderByFacing": {
+      "front-left": [
+        "tail",
+        "mantle",
+        "base_body",
+        "limbs",
+        "crest",
+        "eyes",
+        "maw"
+      ],
+      "front-right": [
+        "tail",
+        "mantle",
+        "base_body",
+        "limbs",
+        "crest",
+        "eyes",
+        "maw"
+      ],
+      "back-left": [
+        "eyes",
+        "maw",
+        "limbs",
+        "base_body",
+        "crest",
+        "mantle",
+        "tail"
+      ],
+      "back-right": [
+        "eyes",
+        "maw",
+        "limbs",
+        "base_body",
+        "crest",
+        "mantle",
+        "tail"
+      ]
+    },
+    "normalMapBaking": {
+      "enabled": true,
+      "algorithm": "heightfield-sobel",
+      "tangentSpace": true,
+      "chromaKeyHex": "#1C1E24"
+    }
+  },
+  "paletteLuts": {
+    "tide": {
+      "casteName": "Ichor",
+      "outlineHex": "#1c1c28",
+      "deepShadowHex": "#2a5c8a",
+      "midtoneHex": "#4caed8",
+      "highlightHex": "#94e2f4",
+      "rimSpecularHex": "#ffe8a2",
+      "bellyHex": "#f8f0da",
+      "vfxAccentHex": "#76ecff"
+    },
+    "ember": {
+      "casteName": "Pyre",
+      "outlineHex": "#1c1c28",
+      "deepShadowHex": "#98362a",
+      "midtoneHex": "#f27e38",
+      "highlightHex": "#ffc05c",
+      "rimSpecularHex": "#ffe8a2",
+      "bellyHex": "#fceac2",
+      "vfxAccentHex": "#ffa648"
+    },
+    "bloom": {
+      "casteName": "Spore",
+      "outlineHex": "#1c1c28",
+      "deepShadowHex": "#2e6c4e",
+      "midtoneHex": "#5cc080",
+      "highlightHex": "#b0ea98",
+      "rimSpecularHex": "#ffe8a2",
+      "bellyHex": "#f8f0da",
+      "vfxAccentHex": "#bcf476"
+    },
+    "gale": {
+      "casteName": "Nerve",
+      "outlineHex": "#1c1c28",
+      "deepShadowHex": "#926226",
+      "midtoneHex": "#eeb242",
+      "highlightHex": "#ffe080",
+      "rimSpecularHex": "#ffe8a2",
+      "bellyHex": "#fcf4d4",
+      "vfxAccentHex": "#ffec6e"
+    },
+    "stone": {
+      "casteName": "Marrow",
+      "outlineHex": "#1c1c28",
+      "deepShadowHex": "#52586c",
+      "midtoneHex": "#98a0b2",
+      "highlightHex": "#d8dce2",
+      "rimSpecularHex": "#ffe8a2",
+      "bellyHex": "#f4eee0",
+      "vfxAccentHex": "#e0d6b8"
+    },
+    "umbra": {
+      "casteName": "Choir",
+      "outlineHex": "#1c1c28",
+      "deepShadowHex": "#4e347c",
+      "midtoneHex": "#9868d4",
+      "highlightHex": "#cca4f2",
+      "rimSpecularHex": "#ffe8a2",
+      "bellyHex": "#f2e8f6",
+      "vfxAccentHex": "#d492ff"
+    }
+  },
+  "creatures": [
+    {
+      "id": "frame_tide",
+      "name": "Brine-Tot",
+      "classId": "tide",
+      "casteName": "Ichor",
+      "rig": "chibi_round_fin",
+      "targetFrameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "normalMapBaking": true,
+      "defaultParts": {
+        "crest": "part_tide_crest",
+        "eyes": "part_tide_eyes",
+        "maw": "part_tide_maw",
+        "mantle": "part_tide_mantle",
+        "limbs": "part_tide_limbs",
+        "tail": "part_tide_tail"
+      },
+      "prompt": "2.5D HD-2D NeoPixel tactical RPG sprite sheet for Brine-Tot (Ichor organ caste). Preserve a round, chubby bean-shaped torso with stubby limbs, oversized expressive eyes revealing subtle once-human vestiges, base midtone #4caed8, and 6 modular anatomical trait anchors (crest, eyes, maw, mantle, limbs, tail) matching rig chibi_round_fin. Render in high-bit crisp pixel art with dark pixel-art sel-out outlines, subtle ordered dithering, warm top-left golden-hour rim lighting, and grounded contact shadows. Display 4 consistent isometric 3/4 view poses side by side: idle bounce, combat ready stance, forward lunge attack, and elemental cast pose on a solid dark charcoal background (#1C1E24), no text, no labels, no borders."
+    },
+    {
+      "id": "frame_ember",
+      "name": "Fever-Pup",
+      "classId": "ember",
+      "casteName": "Pyre",
+      "rig": "chibi_round_horn",
+      "targetFrameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "normalMapBaking": true,
+      "defaultParts": {
+        "crest": "part_ember_crest",
+        "eyes": "part_ember_eyes",
+        "maw": "part_ember_maw",
+        "mantle": "part_ember_mantle",
+        "limbs": "part_ember_limbs",
+        "tail": "part_ember_tail"
+      },
+      "prompt": "2.5D HD-2D NeoPixel tactical RPG sprite sheet for Fever-Pup (Pyre organ caste). Preserve a round, chubby bean-shaped torso with stubby limbs, oversized expressive eyes revealing subtle once-human vestiges, base midtone #f27e38, and 6 modular anatomical trait anchors (crest, eyes, maw, mantle, limbs, tail) matching rig chibi_round_horn. Render in high-bit crisp pixel art with dark pixel-art sel-out outlines, subtle ordered dithering, warm top-left golden-hour rim lighting, and grounded contact shadows. Display 4 consistent isometric 3/4 view poses side by side: idle bounce, combat ready stance, forward lunge attack, and elemental cast pose on a solid dark charcoal background (#1C1E24), no text, no labels, no borders."
+    },
+    {
+      "id": "frame_bloom",
+      "name": "Moss-Kin",
+      "classId": "bloom",
+      "casteName": "Spore",
+      "rig": "chibi_plump_bud",
+      "targetFrameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "normalMapBaking": true,
+      "defaultParts": {
+        "crest": "part_bloom_crest",
+        "eyes": "part_bloom_eyes",
+        "maw": "part_bloom_maw",
+        "mantle": "part_bloom_mantle",
+        "limbs": "part_bloom_limbs",
+        "tail": "part_bloom_tail"
+      },
+      "prompt": "2.5D HD-2D NeoPixel tactical RPG sprite sheet for Moss-Kin (Spore organ caste). Preserve a round, chubby bean-shaped torso with stubby limbs, oversized expressive eyes revealing subtle once-human vestiges, base midtone #5cc080, and 6 modular anatomical trait anchors (crest, eyes, maw, mantle, limbs, tail) matching rig chibi_plump_bud. Render in high-bit crisp pixel art with dark pixel-art sel-out outlines, subtle ordered dithering, warm top-left golden-hour rim lighting, and grounded contact shadows. Display 4 consistent isometric 3/4 view poses side by side: idle bounce, combat ready stance, forward lunge attack, and elemental cast pose on a solid dark charcoal background (#1C1E24), no text, no labels, no borders."
+    },
+    {
+      "id": "frame_gale",
+      "name": "Twitch-Pip",
+      "classId": "gale",
+      "casteName": "Nerve",
+      "rig": "chibi_plump_wing",
+      "targetFrameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "normalMapBaking": true,
+      "defaultParts": {
+        "crest": "part_gale_crest",
+        "eyes": "part_gale_eyes",
+        "maw": "part_gale_maw",
+        "mantle": "part_gale_mantle",
+        "limbs": "part_gale_limbs",
+        "tail": "part_gale_tail"
+      },
+      "prompt": "2.5D HD-2D NeoPixel tactical RPG sprite sheet for Twitch-Pip (Nerve organ caste). Preserve a round, chubby bean-shaped torso with stubby limbs, oversized expressive eyes revealing subtle once-human vestiges, base midtone #eeb242, and 6 modular anatomical trait anchors (crest, eyes, maw, mantle, limbs, tail) matching rig chibi_plump_wing. Render in high-bit crisp pixel art with dark pixel-art sel-out outlines, subtle ordered dithering, warm top-left golden-hour rim lighting, and grounded contact shadows. Display 4 consistent isometric 3/4 view poses side by side: idle bounce, combat ready stance, forward lunge attack, and elemental cast pose on a solid dark charcoal background (#1C1E24), no text, no labels, no borders."
+    },
+    {
+      "id": "frame_stone",
+      "name": "Marrow-Cub",
+      "classId": "stone",
+      "casteName": "Marrow",
+      "rig": "chibi_cube_husk",
+      "targetFrameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "normalMapBaking": true,
+      "defaultParts": {
+        "crest": "part_stone_crest",
+        "eyes": "part_stone_eyes",
+        "maw": "part_stone_maw",
+        "mantle": "part_stone_mantle",
+        "limbs": "part_stone_limbs",
+        "tail": "part_stone_tail"
+      },
+      "prompt": "2.5D HD-2D NeoPixel tactical RPG sprite sheet for Marrow-Cub (Marrow organ caste). Preserve a round, chubby bean-shaped torso with stubby limbs, oversized expressive eyes revealing subtle once-human vestiges, base midtone #98a0b2, and 6 modular anatomical trait anchors (crest, eyes, maw, mantle, limbs, tail) matching rig chibi_cube_husk. Render in high-bit crisp pixel art with dark pixel-art sel-out outlines, subtle ordered dithering, warm top-left golden-hour rim lighting, and grounded contact shadows. Display 4 consistent isometric 3/4 view poses side by side: idle bounce, combat ready stance, forward lunge attack, and elemental cast pose on a solid dark charcoal background (#1C1E24), no text, no labels, no borders."
+    },
+    {
+      "id": "frame_umbra",
+      "name": "Hymn-Doll",
+      "classId": "umbra",
+      "casteName": "Choir",
+      "rig": "chibi_round_shroud",
+      "targetFrameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "normalMapBaking": true,
+      "defaultParts": {
+        "crest": "part_umbra_crest",
+        "eyes": "part_umbra_eyes",
+        "maw": "part_umbra_maw",
+        "mantle": "part_umbra_mantle",
+        "limbs": "part_umbra_limbs",
+        "tail": "part_umbra_tail"
+      },
+      "prompt": "2.5D HD-2D NeoPixel tactical RPG sprite sheet for Hymn-Doll (Choir organ caste). Preserve a round, chubby bean-shaped torso with stubby limbs, oversized expressive eyes revealing subtle once-human vestiges, base midtone #9868d4, and 6 modular anatomical trait anchors (crest, eyes, maw, mantle, limbs, tail) matching rig chibi_round_shroud. Render in high-bit crisp pixel art with dark pixel-art sel-out outlines, subtle ordered dithering, warm top-left golden-hour rim lighting, and grounded contact shadows. Display 4 consistent isometric 3/4 view poses side by side: idle bounce, combat ready stance, forward lunge attack, and elemental cast pose on a solid dark charcoal background (#1C1E24), no text, no labels, no borders."
+    }
+  ],
+  "modularParts": [
+    {
+      "id": "part_tide_crest",
+      "name": "Gilded Gill-Crown [PLACEHOLDER]",
+      "slot": "crest",
+      "classId": "tide",
+      "casteName": "Ichor",
+      "shape": "gill_crown",
+      "accentHex": "#4ca3d9",
+      "pivotAnchor": {
+        "x": 0.5,
+        "y": 0.31
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular crest trait overlay \"Gilded Gill-Crown\" (Ichor organ caste, shape gill_crown, accent #4ca3d9). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_tide_eyes",
+      "name": "Stitched Pearls [PLACEHOLDER]",
+      "slot": "eyes",
+      "classId": "tide",
+      "casteName": "Ichor",
+      "shape": "stitched_pearls",
+      "accentHex": "#d93848",
+      "pivotAnchor": {
+        "x": 0.44,
+        "y": 0.51
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular eyes trait overlay \"Stitched Pearls\" (Ichor organ caste, shape stitched_pearls, accent #d93848). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_tide_maw",
+      "name": "Sawtooth Beak [PLACEHOLDER]",
+      "slot": "maw",
+      "classId": "tide",
+      "casteName": "Ichor",
+      "shape": "sawtooth_beak",
+      "accentHex": "#f7f1d6",
+      "pivotAnchor": {
+        "x": 0.45,
+        "y": 0.62
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular maw trait overlay \"Sawtooth Beak\" (Ichor organ caste, shape sawtooth_beak, accent #f7f1d6). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_tide_mantle",
+      "name": "Salted Shell [PLACEHOLDER]",
+      "slot": "mantle",
+      "classId": "tide",
+      "casteName": "Ichor",
+      "shape": "salted_shell",
+      "accentHex": "#7dbfe8",
+      "pivotAnchor": {
+        "x": 0.56,
+        "y": 0.48
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular mantle trait overlay \"Salted Shell\" (Ichor organ caste, shape salted_shell, accent #7dbfe8). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_tide_limbs",
+      "name": "Hooked Flippers [PLACEHOLDER]",
+      "slot": "limbs",
+      "classId": "tide",
+      "casteName": "Ichor",
+      "shape": "hooked_flippers",
+      "accentHex": "#4ca3d9",
+      "pivotAnchor": {
+        "x": 0.42,
+        "y": 0.75
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular limbs trait overlay \"Hooked Flippers\" (Ichor organ caste, shape hooked_flippers, accent #4ca3d9). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_tide_tail",
+      "name": "Spine Fin [PLACEHOLDER]",
+      "slot": "tail",
+      "classId": "tide",
+      "casteName": "Ichor",
+      "shape": "spine_fin",
+      "accentHex": "#d93848",
+      "pivotAnchor": {
+        "x": 0.77,
+        "y": 0.59
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular tail trait overlay \"Spine Fin\" (Ichor organ caste, shape spine_fin, accent #d93848). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_ember_crest",
+      "name": "Cracked Halo [PLACEHOLDER]",
+      "slot": "crest",
+      "classId": "ember",
+      "casteName": "Pyre",
+      "shape": "cracked_halo",
+      "accentHex": "#f2b84b",
+      "pivotAnchor": {
+        "x": 0.5,
+        "y": 0.31
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular crest trait overlay \"Cracked Halo\" (Pyre organ caste, shape cracked_halo, accent #f2b84b). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_ember_eyes",
+      "name": "Cinder Sockets [PLACEHOLDER]",
+      "slot": "eyes",
+      "classId": "ember",
+      "casteName": "Pyre",
+      "shape": "cinder_sockets",
+      "accentHex": "#f06d54",
+      "pivotAnchor": {
+        "x": 0.44,
+        "y": 0.51
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular eyes trait overlay \"Cinder Sockets\" (Pyre organ caste, shape cinder_sockets, accent #f06d54). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_ember_maw",
+      "name": "Brazier Grin [PLACEHOLDER]",
+      "slot": "maw",
+      "classId": "ember",
+      "casteName": "Pyre",
+      "shape": "brazier_grin",
+      "accentHex": "#f06d54",
+      "pivotAnchor": {
+        "x": 0.45,
+        "y": 0.62
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular maw trait overlay \"Brazier Grin\" (Pyre organ caste, shape brazier_grin, accent #f06d54). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_ember_mantle",
+      "name": "Cauterized Hide [PLACEHOLDER]",
+      "slot": "mantle",
+      "classId": "ember",
+      "casteName": "Pyre",
+      "shape": "cauterized_hide",
+      "accentHex": "#f4a27e",
+      "pivotAnchor": {
+        "x": 0.56,
+        "y": 0.48
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular mantle trait overlay \"Cauterized Hide\" (Pyre organ caste, shape cauterized_hide, accent #f4a27e). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_ember_limbs",
+      "name": "Bone Cleavers [PLACEHOLDER]",
+      "slot": "limbs",
+      "classId": "ember",
+      "casteName": "Pyre",
+      "shape": "bone_cleavers",
+      "accentHex": "#fff3de",
+      "pivotAnchor": {
+        "x": 0.42,
+        "y": 0.75
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular limbs trait overlay \"Bone Cleavers\" (Pyre organ caste, shape bone_cleavers, accent #fff3de). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_ember_tail",
+      "name": "Fuse Wick [PLACEHOLDER]",
+      "slot": "tail",
+      "classId": "ember",
+      "casteName": "Pyre",
+      "shape": "fuse_wick",
+      "accentHex": "#f06d54",
+      "pivotAnchor": {
+        "x": 0.77,
+        "y": 0.59
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular tail trait overlay \"Fuse Wick\" (Pyre organ caste, shape fuse_wick, accent #f06d54). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_bloom_crest",
+      "name": "Sutured Sprout [PLACEHOLDER]",
+      "slot": "crest",
+      "classId": "bloom",
+      "casteName": "Spore",
+      "shape": "sutured_sprout",
+      "accentHex": "#52b788",
+      "pivotAnchor": {
+        "x": 0.5,
+        "y": 0.31
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular crest trait overlay \"Sutured Sprout\" (Spore organ caste, shape sutured_sprout, accent #52b788). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_bloom_eyes",
+      "name": "Dew-Drop Beads [PLACEHOLDER]",
+      "slot": "eyes",
+      "classId": "bloom",
+      "casteName": "Spore",
+      "shape": "dew_beads",
+      "accentHex": "#7dcfa6",
+      "pivotAnchor": {
+        "x": 0.44,
+        "y": 0.51
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular eyes trait overlay \"Dew-Drop Beads\" (Spore organ caste, shape dew_beads, accent #7dcfa6). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_bloom_maw",
+      "name": "Briar Mandibles [PLACEHOLDER]",
+      "slot": "maw",
+      "classId": "bloom",
+      "casteName": "Spore",
+      "shape": "briar_mandibles",
+      "accentHex": "#d93848",
+      "pivotAnchor": {
+        "x": 0.45,
+        "y": 0.62
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular maw trait overlay \"Briar Mandibles\" (Spore organ caste, shape briar_mandibles, accent #d93848). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_bloom_mantle",
+      "name": "Woven Rib-Bark [PLACEHOLDER]",
+      "slot": "mantle",
+      "classId": "bloom",
+      "casteName": "Spore",
+      "shape": "rib_bark",
+      "accentHex": "#52b788",
+      "pivotAnchor": {
+        "x": 0.56,
+        "y": 0.48
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular mantle trait overlay \"Woven Rib-Bark\" (Spore organ caste, shape rib_bark, accent #52b788). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_bloom_limbs",
+      "name": "Tendon Vines [PLACEHOLDER]",
+      "slot": "limbs",
+      "classId": "bloom",
+      "casteName": "Spore",
+      "shape": "tendon_vines",
+      "accentHex": "#7dcfa6",
+      "pivotAnchor": {
+        "x": 0.42,
+        "y": 0.75
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular limbs trait overlay \"Tendon Vines\" (Spore organ caste, shape tendon_vines, accent #7dcfa6). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_bloom_tail",
+      "name": "Thorn Bulb [PLACEHOLDER]",
+      "slot": "tail",
+      "classId": "bloom",
+      "casteName": "Spore",
+      "shape": "thorn_bulb",
+      "accentHex": "#f2b84b",
+      "pivotAnchor": {
+        "x": 0.77,
+        "y": 0.59
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular tail trait overlay \"Thorn Bulb\" (Spore organ caste, shape thorn_bulb, accent #f2b84b). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_gale_crest",
+      "name": "Plumed Spine [PLACEHOLDER]",
+      "slot": "crest",
+      "classId": "gale",
+      "casteName": "Nerve",
+      "shape": "plumed_spine",
+      "accentHex": "#f2b84b",
+      "pivotAnchor": {
+        "x": 0.5,
+        "y": 0.31
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular crest trait overlay \"Plumed Spine\" (Nerve organ caste, shape plumed_spine, accent #f2b84b). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_gale_eyes",
+      "name": "Hollow Lenses [PLACEHOLDER]",
+      "slot": "eyes",
+      "classId": "gale",
+      "casteName": "Nerve",
+      "shape": "hollow_lenses",
+      "accentHex": "#f2b84b",
+      "pivotAnchor": {
+        "x": 0.44,
+        "y": 0.51
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular eyes trait overlay \"Hollow Lenses\" (Nerve organ caste, shape hollow_lenses, accent #f2b84b). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_gale_maw",
+      "name": "Siren Whistle [PLACEHOLDER]",
+      "slot": "maw",
+      "classId": "gale",
+      "casteName": "Nerve",
+      "shape": "siren_whistle",
+      "accentHex": "#f8f3e6",
+      "pivotAnchor": {
+        "x": 0.45,
+        "y": 0.62
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular maw trait overlay \"Siren Whistle\" (Nerve organ caste, shape siren_whistle, accent #f8f3e6). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_gale_mantle",
+      "name": "Ribbed Wing-Cape [PLACEHOLDER]",
+      "slot": "mantle",
+      "classId": "gale",
+      "casteName": "Nerve",
+      "shape": "wing_cape",
+      "accentHex": "#f2b84b",
+      "pivotAnchor": {
+        "x": 0.56,
+        "y": 0.48
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular mantle trait overlay \"Ribbed Wing-Cape\" (Nerve organ caste, shape wing_cape, accent #f2b84b). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_gale_limbs",
+      "name": "Needle Talons [PLACEHOLDER]",
+      "slot": "limbs",
+      "classId": "gale",
+      "casteName": "Nerve",
+      "shape": "needle_talons",
+      "accentHex": "#d93848",
+      "pivotAnchor": {
+        "x": 0.42,
+        "y": 0.75
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular limbs trait overlay \"Needle Talons\" (Nerve organ caste, shape needle_talons, accent #d93848). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_gale_tail",
+      "name": "Quill Fan [PLACEHOLDER]",
+      "slot": "tail",
+      "classId": "gale",
+      "casteName": "Nerve",
+      "shape": "quill_fan",
+      "accentHex": "#f2b84b",
+      "pivotAnchor": {
+        "x": 0.77,
+        "y": 0.59
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular tail trait overlay \"Quill Fan\" (Nerve organ caste, shape quill_fan, accent #f2b84b). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_stone_crest",
+      "name": "Riveted Horn [PLACEHOLDER]",
+      "slot": "crest",
+      "classId": "stone",
+      "casteName": "Marrow",
+      "shape": "riveted_horn",
+      "accentHex": "#8d99ae",
+      "pivotAnchor": {
+        "x": 0.5,
+        "y": 0.31
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular crest trait overlay \"Riveted Horn\" (Marrow organ caste, shape riveted_horn, accent #8d99ae). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_stone_eyes",
+      "name": "Visor Slits [PLACEHOLDER]",
+      "slot": "eyes",
+      "classId": "stone",
+      "casteName": "Marrow",
+      "shape": "visor_slits",
+      "accentHex": "#d93848",
+      "pivotAnchor": {
+        "x": 0.44,
+        "y": 0.51
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular eyes trait overlay \"Visor Slits\" (Marrow organ caste, shape visor_slits, accent #d93848). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_stone_maw",
+      "name": "Crusher Plate [PLACEHOLDER]",
+      "slot": "maw",
+      "classId": "stone",
+      "casteName": "Marrow",
+      "shape": "crusher_plate",
+      "accentHex": "#8d99ae",
+      "pivotAnchor": {
+        "x": 0.45,
+        "y": 0.62
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular maw trait overlay \"Crusher Plate\" (Marrow organ caste, shape crusher_plate, accent #8d99ae). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_stone_mantle",
+      "name": "Grafted Bastion [PLACEHOLDER]",
+      "slot": "mantle",
+      "classId": "stone",
+      "casteName": "Marrow",
+      "shape": "grafted_bastion",
+      "accentHex": "#8d99ae",
+      "pivotAnchor": {
+        "x": 0.56,
+        "y": 0.48
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular mantle trait overlay \"Grafted Bastion\" (Marrow organ caste, shape grafted_bastion, accent #8d99ae). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_stone_limbs",
+      "name": "Maul Knuckles [PLACEHOLDER]",
+      "slot": "limbs",
+      "classId": "stone",
+      "casteName": "Marrow",
+      "shape": "maul_knuckles",
+      "accentHex": "#d93848",
+      "pivotAnchor": {
+        "x": 0.42,
+        "y": 0.75
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular limbs trait overlay \"Maul Knuckles\" (Marrow organ caste, shape maul_knuckles, accent #d93848). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_stone_tail",
+      "name": "Censer Mace [PLACEHOLDER]",
+      "slot": "tail",
+      "classId": "stone",
+      "casteName": "Marrow",
+      "shape": "censer_mace",
+      "accentHex": "#8d99ae",
+      "pivotAnchor": {
+        "x": 0.77,
+        "y": 0.59
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular tail trait overlay \"Censer Mace\" (Marrow organ caste, shape censer_mace, accent #8d99ae). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_umbra_crest",
+      "name": "Bone Mitre [PLACEHOLDER]",
+      "slot": "crest",
+      "classId": "umbra",
+      "casteName": "Choir",
+      "shape": "bone_mitre",
+      "accentHex": "#9b72cf",
+      "pivotAnchor": {
+        "x": 0.5,
+        "y": 0.31
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular crest trait overlay \"Bone Mitre\" (Choir organ caste, shape bone_mitre, accent #9b72cf). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_umbra_eyes",
+      "name": "Third-Eye Brow [PLACEHOLDER]",
+      "slot": "eyes",
+      "classId": "umbra",
+      "casteName": "Choir",
+      "shape": "third_eye_brow",
+      "accentHex": "#d93848",
+      "pivotAnchor": {
+        "x": 0.44,
+        "y": 0.51
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular eyes trait overlay \"Third-Eye Brow\" (Choir organ caste, shape third_eye_brow, accent #d93848). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_umbra_maw",
+      "name": "Needle Teeth [PLACEHOLDER]",
+      "slot": "maw",
+      "classId": "umbra",
+      "casteName": "Choir",
+      "shape": "needle_teeth",
+      "accentHex": "#f8f3e6",
+      "pivotAnchor": {
+        "x": 0.45,
+        "y": 0.62
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular maw trait overlay \"Needle Teeth\" (Choir organ caste, shape needle_teeth, accent #f8f3e6). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_umbra_mantle",
+      "name": "Tattered Shroud [PLACEHOLDER]",
+      "slot": "mantle",
+      "classId": "umbra",
+      "casteName": "Choir",
+      "shape": "tattered_shroud",
+      "accentHex": "#9b72cf",
+      "pivotAnchor": {
+        "x": 0.56,
+        "y": 0.48
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular mantle trait overlay \"Tattered Shroud\" (Choir organ caste, shape tattered_shroud, accent #9b72cf). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_umbra_limbs",
+      "name": "Marrow Spikes [PLACEHOLDER]",
+      "slot": "limbs",
+      "classId": "umbra",
+      "casteName": "Choir",
+      "shape": "marrow_spikes",
+      "accentHex": "#d93848",
+      "pivotAnchor": {
+        "x": 0.42,
+        "y": 0.75
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular limbs trait overlay \"Marrow Spikes\" (Choir organ caste, shape marrow_spikes, accent #d93848). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    },
+    {
+      "id": "part_umbra_tail",
+      "name": "Suture Cord [PLACEHOLDER]",
+      "slot": "tail",
+      "classId": "umbra",
+      "casteName": "Choir",
+      "shape": "suture_cord",
+      "accentHex": "#9b72cf",
+      "pivotAnchor": {
+        "x": 0.77,
+        "y": 0.59
+      },
+      "normalMapBaking": true,
+      "targetSheetSize": {
+        "width": 512,
+        "height": 128
+      },
+      "prompt": "2.5D HD-2D NeoPixel modular tail trait overlay \"Suture Cord\" (Choir organ caste, shape suture_cord, accent #9b72cf). Aligned to shared chubby bean silhouette pivot anchor for crisp z-depth layering across 4 isometric poses (idle, ready, attack, cast). High-bit pixel art with dark outline contrast, top-left warm golden rim highlight, and solid #1C1E24 background, no text, no borders."
+    }
+  ]
+}

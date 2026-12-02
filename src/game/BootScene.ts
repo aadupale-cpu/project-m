@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { registerHD2DPipeline } from '../rendering/litSpritePipeline';
 
 const TILE_PROP_COUNT = 8;
 
@@ -15,6 +16,7 @@ export class BootScene extends Phaser.Scene {
   }
 
   create(): void {
+    registerHD2DPipeline(this.game);
     for (let i = 0; i < TILE_PROP_COUNT; i++) {
       const tex = this.textures.get(`tile_prop_${i}`);
       tex?.setFilter(Phaser.Textures.FilterMode.NEAREST);
