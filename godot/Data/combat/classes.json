@@ -1,0 +1,61 @@
+{
+  "advantageMult": 1.25,
+  "disadvantageMult": 0.8,
+  "sameClassMult": 1.1,
+  "classes": [
+    {
+      "id": "tide",
+      "name": "Ichor",
+      "beats": "ember",
+      "weakTo": "bloom",
+      "colorHex": "#4ca3d9",
+      "iconShape": "circle",
+      "placeholder": false
+    },
+    {
+      "id": "ember",
+      "name": "Pyre",
+      "beats": "bloom",
+      "weakTo": "tide",
+      "colorHex": "#f06d54",
+      "iconShape": "flame",
+      "placeholder": false
+    },
+    {
+      "id": "bloom",
+      "name": "Spore",
+      "beats": "tide",
+      "weakTo": "ember",
+      "colorHex": "#52b788",
+      "iconShape": "leaf",
+      "placeholder": false
+    },
+    {
+      "id": "gale",
+      "name": "Nerve",
+      "beats": "stone",
+      "weakTo": "umbra",
+      "colorHex": "#f2b84b",
+      "iconShape": "diamond",
+      "placeholder": false
+    },
+    {
+      "id": "stone",
+      "name": "Marrow",
+      "beats": "umbra",
+      "weakTo": "gale",
+      "colorHex": "#8d99ae",
+      "iconShape": "square",
+      "placeholder": false
+    },
+    {
+      "id": "umbra",
+      "name": "Choir",
+      "beats": "gale",
+      "weakTo": "stone",
+      "colorHex": "#9b72cf",
+      "iconShape": "crescent",
+      "placeholder": false
+    }
+  ]
+}

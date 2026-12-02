@@ -1,0 +1,9 @@
+{
+  "canonVersion": 4,
+  "placeholder": true,
+  "placeholderKeys": [
+    "app.title",
+    "app.subtitle",
+    "phase0.previewNotice"
+  ]
+}

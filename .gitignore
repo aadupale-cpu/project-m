@@ -5,3 +5,7 @@ test-results/
 playwright-report/
 .vite/
 *.tsbuildinfo
+godot/.godot/
+godot/**/bin/
+godot/**/obj/
+*.tmp

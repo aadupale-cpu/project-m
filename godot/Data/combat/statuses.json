@@ -1,0 +1,58 @@
+[
+  {
+    "id": "guard",
+    "name": "Guard [PLACEHOLDER]",
+    "kind": "buff",
+    "stacking": "max",
+    "defaultPotency": 20,
+    "placeholder": true
+  },
+  {
+    "id": "wound",
+    "name": "Wound [PLACEHOLDER]",
+    "kind": "debuff",
+    "stacking": "add",
+    "defaultPotency": 12,
+    "placeholder": true
+  },
+  {
+    "id": "stun",
+    "name": "Stun [PLACEHOLDER]",
+    "kind": "debuff",
+    "stacking": "refresh",
+    "defaultPotency": 1,
+    "placeholder": true
+  },
+  {
+    "id": "haste",
+    "name": "Haste [PLACEHOLDER]",
+    "kind": "buff",
+    "stacking": "refresh",
+    "defaultPotency": 25,
+    "placeholder": true
+  },
+  {
+    "id": "slow",
+    "name": "Slow [PLACEHOLDER]",
+    "kind": "debuff",
+    "stacking": "refresh",
+    "defaultPotency": 25,
+    "placeholder": true
+  },
+  {
+    "id": "fear",
+    "name": "Fear [PLACEHOLDER]",
+    "kind": "debuff",
+    "stacking": "refresh",
+    "defaultPotency": 20,
+    "placeholder": true
+  },
+  {
+    "id": "regen",
+    "name": "Regen [PLACEHOLDER]",
+    "kind": "buff",
+    "stacking": "max",
+    "defaultPotency": 12,
+    "placeholder": true
+  }
+]

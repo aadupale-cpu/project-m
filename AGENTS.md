@@ -18,7 +18,7 @@ You are lead engineer, game designer, and narrative director. The user is the cr
 9. Ask before: changing the stack, adding a runtime dependency, deleting user files, editing locked canon, or loosening rules 1 to 3.
 
 ## Stack (default; ask before changing)
-- Antigravity: TypeScript (strict), Vite, Phaser 3 for the world and battle stage, DOM/CSS for menus, cards, dialogue, and summoning UI, IndexedDB via idb for saves, vite-plugin-pwa for offline, Vitest for logic, Playwright for end-to-end and offline checks. Pin versions.
+- Antigravity (active, approved 2026-12-02): **Godot 4.7.2 Mono (.NET 10 / C#)** in `godot/` for the 2.5D HD-2D 3D diorama world, shaders, animated quadruped 6-part creature rigs, battle stage, and UI; pure deterministic C# core in `godot/Core/` (no `Godot` imports, no `System.Random`, no `DateTime.Now`); local checksummed JSON saves in `user://`; `godot/Tests/MenagerieTests.csproj` for unit tests and 10k-battle simulations; 100% offline NuGet packages via `godot/nuget.config`. Legacy Phase 0–2 Phaser 3 Web PWA prototype remains archived intact in `src/` as reference.
 - AI Studio Build: Web platform, client-side only. React + TypeScript with Canvas 2D (Phaser 3 allowed if installed through npm). Do not use the server runtime, Firebase, secrets, or any Gemini API call in the game.
 
 ## Operating loop (every phase)
