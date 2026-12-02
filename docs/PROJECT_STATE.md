@@ -15,20 +15,23 @@
 - **Quadruped 4-legged NeoPixel assets synced** (`godot/Assets/Creatures/` & `public/assets/processed/creatures/`):
   - **3 unique generated quadruped sheets**: `frame_bloom.png` (`Moss-Kin`), `frame_gale.png` (`Twitch-Pip`), `frame_stone.png` (`Marrow-Cub`).
   - **3 temporary quadruped LUT variants** via `tools/recolor-quadruped.mjs`: `frame_tide.png` (`Brine-Tot`), `frame_ember.png` (`Fever-Pup`), `frame_umbra.png` (`Hymn-Doll`) pending `image-generator` HTTP 429 quota reset.
+- **Prompt 1 2.5D/3D Modular Rigging Architecture (`godot/Core/`, `godot/Scripts/Resources/`, `godot/Shaders/`, `godot/Scenes/creatures/`)**:
+  - `ModularRigModel.cs`: pure C# `ClassCatalog` (`Class_01..Class_06` 5-stop color ramps & directional multiplier matrix) + `BodySocketCatalog` (`body_01..body_23` calibrated 3D `Marker3D` socket configs).
+  - `[GlobalClass]` Resource schemas: `CreatureClassData.cs`, `PartData.cs`, `SocketTransformData.cs`, `BodyData.cs`, `CreatureGenomeResource.cs`.
+  - `modular_part_spatial.gdshader`: perspective-safe palette swapper preserving `#1c1e26` 1px sel-out outlines & white speculars, configurable `billboard_mode` (`0=Disabled`, `1=FixedY`, `2=Enabled`), and view-space `depth_layer_bias`.
+  - `ModularCreature3D.tscn` + `ModularCreature3D.cs` + `PlaceholderPartTextures.cs` + `RigOrbitVerification.tscn`: `Node3D` + `BodyVisual` + 6 `Marker3D` sockets (`SocketBack`, `SocketTail`, `SocketEars`, `SocketHorn`, `SocketEyes`, `SocketMouth`) verified headless across all 23 bodies, 4 orbit/tilt camera angles, and 3 billboard modes.
 - **Verified checks in this session**:
-  - `dotnet build godot/ProjectMenagerie.csproj` (sandboxed, 100% offline): `0 Warning(s), 0 Error(s)` (`23.21s`).
-  - `dotnet run --project godot/Tests/MenagerieTests.csproj -c Release` (sandboxed): all unit tests passed + `10,000`-battle balance sim in `3.24s` (median `8` rounds; `tide 53.39%`, `ember 53.63%`, `bloom 49.08%`, `gale 48.83%`, `stone 47.74%`, `umbra 48.04%` — all within `45%–55%`).
-  - Godot 4.7.2 `--headless --import`: registered 19 C# classes and imported all 14 PNG assets with exit code `0`.
-  - Godot 4.7.2 `--headless --quit-after 3`: booted `Main.tscn`, compiled shaders, and exited `0` with zero errors.
-  - `npm run generate:manifest`: `6 creatures, 36 parts -> assets/prompts/creature_redesign_manifest.json`.
+  - `dotnet build godot/ProjectMenagerie.csproj` (sandboxed, 100% offline): `0 Warning(s), 0 Error(s)` (`22.99s`).
+  - `dotnet run --project godot/Tests/MenagerieTests.csproj -c Release` (sandboxed): all checks passed (`TestModularRigSpecs`, RNG, Genome, Battle Determinism, Save) + `10,000`-battle balance sim in `2.76s` (median `8` rounds, `47.74%–53.63%`).
+  - Godot 4.7.2 `--headless --path godot res://Scenes/creatures/RigOrbitVerification.tscn` (`BypassSandbox: true`): `[OK] RigOrbitVerification passed (23 bodies x 4 angles x 3 billboard modes)`.
 
 ## In progress
 - Live Godot 4.7.2 desktop window launched for user playtesting.
 
 ## Next (max 5)
-1. Collect playtest feedback on the 3D Biopunk Trench-Bastion diorama, camera presets, and `HD Sheet` vs `6-Part Rig` toggle.
-2. Answer Interview **Round 4 (Protagonist and companions)** and **Round 5 (Conflict, factions, and summoning lore)** to begin **Phase 3 (Summoning)** directly in Godot 4.7.2.
-3. Regenerate unique quadruped sheets for `frame_tide` (`Brine-Tot`), `frame_ember` (`Fever-Pup`), and `frame_umbra` (`Hymn-Doll`) once `image-generator` quota resets, and sync to `godot/Assets/Creatures/`.
+1. Review Prompt 1's `ModularCreature3D.tscn` 6-`Marker3D` spatial socket rig & Resource schemas, then run **Prompt 2** (generate all 23 unique bodies + 216 distinct part PNG assets & `.tres` resources).
+2. Run **Prompt 3** (36 pure archetypes + procedural randomizer) and **Prompt 4** (Punnett-square Mendelian breeding engine).
+3. Answer Interview **Round 4 (Protagonist and companions)** and **Round 5 (Conflict, factions, and summoning lore)** to integrate with Phase 3 (Summoning).
 
 ## Open questions for the user
 - How does the live 3D Biopunk Trench-Bastion arena feel, and do you prefer `6-Part Rig` or `HD Sheet` as the default creature display mode?

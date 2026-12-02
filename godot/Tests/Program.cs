@@ -142,6 +142,35 @@ internal static class Program
         }
     }
 
+    private static void TestModularRigSpecs()
+    {
+        Assert(ClassCatalog.All.Count == 6, $"Expected 6 classes, got {ClassCatalog.All.Count}");
+        foreach (ClassSpec cls in ClassCatalog.All)
+        {
+            Assert(cls.AdvantageMults.Count == 6, $"Expected 6 directional multipliers for {cls.ClassId}");
+            Assert(Math.Abs(cls.AdvantageMults[cls.ClassId] - 1.10f) < 1e-5f, $"Same-class mult mismatch for {cls.ClassId}");
+        }
+
+        Assert(BodySocketCatalog.All.Count == 23, $"Expected 23 body socket configs, got {BodySocketCatalog.All.Count}");
+        var ids = new HashSet<string>(StringComparer.Ordinal);
+        foreach (BodySocketSpec body in BodySocketCatalog.All)
+        {
+            Assert(ids.Add(body.BodyId), $"Duplicate body id {body.BodyId}");
+            Assert(body.Sockets.Count == 6, $"Expected 6 sockets on {body.BodyId}");
+            SocketPose3D back = body.Sockets[PartSlotKind.Back];
+            SocketPose3D tail = body.Sockets[PartSlotKind.Tail];
+            SocketPose3D eyes = body.Sockets[PartSlotKind.Eyes];
+            SocketPose3D mouth = body.Sockets[PartSlotKind.Mouth];
+            SocketPose3D horn = body.Sockets[PartSlotKind.Horn];
+            SocketPose3D ears = body.Sockets[PartSlotKind.Ears];
+
+            Assert(back.Pz < 0f && tail.Pz < 0f, $"Rear sockets must have negative Z depth on {body.BodyId}");
+            Assert(eyes.Pz > 0f && mouth.Pz > eyes.Pz, $"Face sockets must separate forward on {body.BodyId}");
+            Assert(horn.BasePriority > ears.BasePriority && eyes.BasePriority > horn.BasePriority, $"Invalid priority on {body.BodyId}");
+        }
+        Console.WriteLine("[OK] ClassCatalog (6 classes) & BodySocketCatalog (23 calibrated 3D socket configs)");
+    }
+
     public static int Main(string[] args)
     {
         string dataDir = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "Data"));
@@ -152,6 +181,7 @@ internal static class Program
         ContentRegistry reg = ContentRegistry.LoadFromDirectory(dataDir);
         TestRngDeterminism();
         TestDataAndGenomes(reg);
+        TestModularRigSpecs();
         TestBattleDeterminismAndSave(reg);
         TestBalanceSim(reg);
         return 0;
