@@ -1,5 +1,5 @@
 {
-  "canonVersion": 5,
+  "canonVersion": 6,
   "compiledAt": "2026-12-02",
   "sections": [
     "pitch",
@@ -8,6 +8,9 @@
     "inspirations",
     "world",
     "creatures",
-    "cast"
+    "cast",
+    "factions",
+    "antagonist",
+    "summoning"
   ]
 }

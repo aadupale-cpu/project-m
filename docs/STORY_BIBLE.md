@@ -1,6 +1,6 @@
 # Story Bible
 
-canonVersion: 5
+canonVersion: 6
 
 Tags: [LOCKED] user-approved. [AGENT-CHOICE] decided by the agent on request. [PARKED] revisit later. [PLACEHOLDER] temporary content.
 
@@ -41,6 +41,11 @@ One card each: name, biome, mood, landmark, level band, hub, secret, signature c
 ## Factions
 Name, want, method, face, relationship to the player.
 
+- **Graft-Surgeon Guild** — Controls all bio-part installation and pricing. Wants: monopoly on graft-tech and relic-flesh. Method: licensed surgeons, mandatory conscription contracts. Face: cold, clinical, profit-driven. Relationship: gatekeeper — every part install and shrine summon passes through their books; player exiled for circumventing them.
+- **Warden Order** — Polices the catacomb seal and hunts unlicensed vessels. Wants: containment of the taint below the megacity. Method: patrols, excise raids, seal enforcement. Face: armored, zealous, uncompromising. Relationship: antagonist — hunts the protagonist for descending into erased sectors.
+- **Echo-Scholars** — Study once-human origins, seek the Splinters. Wants: recover Messiah relics and understand the first conversions. Method: archive research, shrine expeditions, biotech experimentation. Face: curious, obsessive, willing to pay any cost. Relationship: morally grey — offers power but at village-scale cost (probe: expose them → enemies).
+- **Catacomb Scavengers** — Live below the seal, trade in relic-flesh. Wants: survival and freedom from surface control. Method: barter, smuggling, tainted-tissue harvesting. Face: weathered, pragmatic, tight-knit. Relationship: ally — first contact below the surface, source of black-market parts.
+
 ## Cast
 One voice card each: name, role, want, flaw, speech pattern, arc.
 
@@ -64,8 +69,15 @@ One voice card each: name, role, want, flaw, speech pattern, arc.
 - **Emotional Anchor (`R3-Q5` Probe — Cornered & Wounded)**: **Its Eyes (`Eyes` slot)** make you care first. Beneath the bright chibi shell and combat grafts, the `Eyes` slot betrays that the vessel was once human; art and story give eyes priority visual contrast and wounded expressiveness.
 - **Wild vs. Summoned Lore**: Wild vessels are feral or abandoned conscript homunculi grafting scavenged trench bone and flora to endure; Summoned vessels are reconstituted at living biotech reliquary shrines (Round 5) from preserved Echo-marrow rather than fresh human conscription.
 
+## Antagonist
+**The Taint** — Force of nature: biotech contagion spreading from the catacombs, mutating vessels into sterile, hyper-aggressive, violent forms. Not a person but a systemic pressure; exposure causes barrenness, aggression, and violence in infected homunculi. The Graft-Surgeon Guild profits from treating it; the Warden Order contains it; the Echo-Scholars weaponize it. Climax: confront the source in the deepest erased sector.
+
 ## Summoning lore
-Source. Cost. Shrines. Banner names.
+- **Source**: Four shrine types draw on different wellsprings — memory (personal recall), land energy (catacomb ley-lines), bargains (Echo-marrow traded for future favors), and starlight (celestial cycles).
+- **Cost**: Earned in-game currency only (Echo-scrip, Marrow-shards, Stardust). No real-money purchases, ads, or real-clock timers.
+- **Shrines**: Starter Shrine (memory), Standard Shrine (land energy), Featured Shrine (Echo-marrow bargains), Part Shrine (starlight cycles).
+- **Drop rates & pity**: Displayed in-game; pity counters track consecutive non-rare summons per banner, resetting on a rare or better pull.
+- **Banner names**: Starter, Standard, Featured, Part.
 
 ## Chapters
 Outline per chapter: goal, set piece, boss, reveal, rewards.
@@ -75,7 +87,7 @@ Outline per chapter: goal, set piece, boss, reveal, rewards.
 ## Glossary
 
 ## Open questions
-- Antagonist structure, megacity/catacomb factions, and summoning shrine costs (Round 5).
+- Regions, chapter structure, endgame, and title (Rounds 6-10).
 
 ## Change log
 - 2026-12-02 | canonVersion 1 | Locked Round 1 (Vibe & promise): dark fantasy + heavy body horror/gore (`2C`) in contrasting bright cutesy modular flat-vector art; mobile-first brisk pacing.
@@ -83,3 +95,4 @@ Outline per chapter: goal, set piece, boss, reveal, rewards.
 - 2026-12-02 | canonVersion 3 | Revised visual direction per user PDF: 2.5D HD-2D neo-pixel isometric arenas + 3/4 isometric chunky chibi modular creatures (see docs/ART_BIBLE.md).
 - 2026-12-02 | canonVersion 4 | Locked Round 3 (Creatures & classes) via [AGENT-CHOICE]: 6 organ-class castes (Ichor, Pyre, Spore, Nerve, Marrow, Choir), porcelain-plush chibi + human-vestige design, clinical-folk compound names, Splinters of the Returned legendaries, and Eyes emotional anchor.
 - 2026-12-02 | canonVersion 5 | Locked Round 4 (Protagonist & companions): fully custom exiled protagonist; companions Rival + Scholar-Healer + Trickster (all attractive females, romance threads); dialogue agency = flag-setting choices; probe = demand the truth about mentor.
+- 2026-12-02 | canonVersion 6 | Locked Round 5 (Conflict, factions, summoning lore): Antagonist = The Taint (force of nature, barrenness/aggression/violence mutation); Factions = Graft-Surgeon Guild + Warden Order + Echo-Scholars + Catacomb Scavengers; Summoning = four shrine sources (memory, land energy, Echo-marrow bargains, starlight), earned-currency-only cost, Starter/Standard/Featured/Part banners with drop rates + pity counters; Stakes = local-to-world AND personal-to-world; Probe = expose Echo-Scholars (confrontational, transparency-over-utility).

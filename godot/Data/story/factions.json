@@ -1,0 +1,65 @@
+{
+  "canonVersion": 6,
+  "tag": "LOCKED",
+  "round": 5,
+  "factions": [
+    {
+      "name": "Graft-Surgeon Guild",
+      "role": "Controls all bio-part installation and pricing",
+      "want": "Monopoly on graft-tech and relic-flesh",
+      "method": "Licensed surgeons, mandatory conscription contracts",
+      "face": "Cold, clinical, profit-driven",
+      "relationship": "Gatekeeper — every part install and shrine summon passes through their books; player exiled for circumventing them"
+    },
+    {
+      "name": "Warden Order",
+      "role": "Polices the catacomb seal and hunts unlicensed vessels",
+      "want": "Containment of the taint below the megacity",
+      "method": "Patrols, excise raids, seal enforcement",
+      "face": "Armored, zealous, uncompromising",
+      "relationship": "Antagonist — hunts the protagonist for descending into erased sectors"
+    },
+    {
+      "name": "Echo-Scholars",
+      "role": "Studies once-human origins, seeks the Splinters",
+      "want": "Recover Messiah relics and understand the first conversions",
+      "method": "Archive research, shrine expeditions, biotech experimentation",
+      "face": "Curious, obsessive, willing to pay any cost",
+      "relationship": "Morally grey — offers power but at village-scale cost"
+    },
+    {
+      "name": "Catacomb Scavengers",
+      "role": "Lives below the seal, trades in relic-flesh",
+      "want": "Survival and freedom from surface control",
+      "method": "Barter, smuggling, tainted-tissue harvesting",
+      "face": "Weathered, pragmatic, tight-knit",
+      "relationship": "Ally — first contact below the surface, source of black-market parts"
+    }
+  ],
+  "antagonist": {
+    "name": "The Taint",
+    "type": "Force of nature",
+    "description": "Biotech contagion spreading from the catacombs, mutating vessels into sterile, hyper-aggressive, violent forms. Not a person but a systemic pressure; exposure causes barrenness, aggression, and violence in infected homunculi.",
+    "climax": "Confront the source in the deepest erased sector"
+  },
+  "summoning": {
+    "sources": [
+      { "name": "Memory", "description": "Personal recall consumed per summon" },
+      { "name": "Land energy", "description": "Catacomb ley-lines, slowly depleted" },
+      { "name": "Echo-marrow bargains", "description": "Preserved marrow traded for future favors" },
+      { "name": "Starlight", "description": "Celestial cycles limit summon windows" }
+    ],
+    "cost": "Earned in-game currency only (Echo-scrip, Marrow-shards, Stardust). No real-money purchases, ads, or real-clock timers.",
+    "shrines": [
+      { "name": "Starter Shrine", "source": "Memory" },
+      { "name": "Standard Shrine", "source": "Land energy" },
+      { "name": "Featured Shrine", "source": "Echo-marrow bargains" },
+      { "name": "Part Shrine", "source": "Starlight cycles" }
+    ],
+    "banners": ["Starter", "Standard", "Featured", "Part"],
+    "dropRates": "Displayed in-game",
+    "pityCounter": "Tracks consecutive non-rare summons per banner; resets on a rare or better pull",
+    "stakesEscalation": "Local to regional to world AND personal to world",
+    "probeResolution": "Expose Echo-Scholars — warn the village, turn the Scholars into enemies. Confrontational, transparency-over-utility."
+  }
+}

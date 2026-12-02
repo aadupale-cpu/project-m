@@ -71,5 +71,20 @@
   "lore.cast.scholar-healer": "The Scholar-Healer studies once-human origins. Clinical precision, obsessive curiosity. Romance thread available.",
   "lore.cast.trickster": "The Trickster steals, scouts, talks. Cannot resist a con. Romance thread available.",
   "lore.protagonist.exile": "Cast from the megacity surface for a crime. Descends into erased catacomb sectors demanding truth.",
-  "lore.protagonist.temperament": "Blunt, truth-seeking, low tolerance for concealment."
+  "lore.protagonist.temperament": "Blunt, truth-seeking, low tolerance for concealment.",
+  "lore.faction.graft-surgeon-guild": "Controls all bio-part installation and pricing. Cold, clinical, profit-driven gatekeeper.",
+  "lore.faction.warden-order": "Polices the catacomb seal and hunts unlicensed vessels. Armored, zealous, uncompromising antagonist.",
+  "lore.faction.echo-scholars": "Studies once-human origins, seeks the Splinters. Curious, obsessive, morally grey — offers power at village-scale cost.",
+  "lore.faction.catacomb-scavengers": "Lives below the seal, trades in relic-flesh. Weathered, pragmatic ally and black-market source.",
+  "lore.antagonist.taint": "Biotech contagion from the catacombs — mutates vessels into sterile, hyper-aggressive, violent forms. Not a person, but a systemic pressure.",
+  "lore.summoning.source.memory": "Personal recall consumed per summon.",
+  "lore.summoning.source.land": "Catacomb ley-lines, slowly depleted by each shrine draw.",
+  "lore.summoning.source.bargain": "Echo-marrow traded for future favors.",
+  "lore.summoning.source.starlight": "Celestial cycles limit when you can summon.",
+  "lore.summoning.cost": "Earned in-game currency only. No real-money purchases, ads, or real-clock timers.",
+  "lore.summoning.pity": "Pity counters track consecutive non-rare summons per banner, resetting on a rare or better pull.",
+  "banner.starter": "Starter Shrine",
+  "banner.standard": "Standard Shrine",
+  "banner.featured": "Featured Shrine",
+  "banner.part": "Part Shrine"
 }

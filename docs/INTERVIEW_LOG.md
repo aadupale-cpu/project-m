@@ -32,6 +32,10 @@ One Canon Card per locked round, with the round number, date, and canonVersion.
 - **Dialogue agency (R4-Q4 = B)**: Choices that set flags (branch later).
 - **Probe (R4-Q5 = B)**: Demand the truth — protagonist is blunt and truth-seeking; mentor arc centers on forced disclosure and broken trust.
 
-## Round 5: Conflict, factions, and summoning lore (2026-12-02, canonVersion: 5) [UNLOCKED]
-- Pending user interview.
+## Round 5: Conflict, factions, and summoning lore (2026-12-02, canonVersion: 6) [LOCKED]
+- **Antagonist (R5-Q1 = C + custom)**: Force of nature — The Taint (biotech contagion causing barrenness, aggression, violence in exposed vessels). Softened from raw input to fit Mature 17+ tone.
+- **Factions (R5-Q2 = A,B,C,D)**: All four — Graft-Surgeon Guild, Warden Order, Echo-Scholars, Catacomb Scavengers.
+- **Summoning source/cost (R5-Q3 = A,B,C,D)**: All four sources — memory, land energy, Echo-marrow bargains, starlight; earned-currency-only cost.
+- **Stakes escalation (R5-Q4 = A,B)**: Both local-to-regional-to-world AND personal-to-world.
+- **Probe (R5-Q5 = D)**: Expose them — warn the village, turn the Echo-Scholars into enemies. Confrontational, transparency-over-utility.
 

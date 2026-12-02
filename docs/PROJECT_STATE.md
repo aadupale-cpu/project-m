@@ -1,7 +1,7 @@
 # Project State
 
-- Phase: 2 (complete — ported to **Godot 4.7.2 Mono (.NET 10 / C#)**; 9-class / 54-archetype / Rare-Shiny expansion verified; ready for Phase 3 Summoning on Godot 4)
-- canonVersion: 4
+- Phase: 2 (complete — ported to **Godot 4.7.2 Mono (.NET 10 / C#)**; 9-class / 54-archetype / Rare-Shiny expansion verified; canon Rounds 1–5 locked; ready for Phase 3 Summoning on Godot 4)
+- canonVersion: 6
 - Last session: 2026-12-02
 
 ## Done
@@ -40,6 +40,13 @@
   - Right panel: Parent A / Parent B Mendelian Breeding Lab with live Punnett-square probability preview, 1-click breeding onto the 3D rig, 8-locus `D | R1 | R2` inspector, and compiled 6-card battle deck readout.
 - **Manifest**: `docs/NanoBanana_9Class_Manifest.json` created (9 classes, 23 bodies, 216 parts, 54 archetypes, Rare Shiny specs).
 - **New tool**: `tools/generate-pixel-style-assets.mjs` — upscales 1× PNGs to 4× pixel_style with `.tres` path remapping and MD5 uniqueness verification.
+- **Canon Rounds 1–5 locked** (docs/STORY_BIBLE.md canonVersion: 6, docs/INTERVIEW_LOG.md):
+  - Round 1: dark fantasy + bright cutesy contrast, Mature 17+, mobile-first brisk pacing
+  - Round 2: year 3337 biotech megacity-catacombs, once-human war-homunculi, mandatory grafting, returned-Messiah relic war
+  - Round 3: 6 organ-class castes (Ichor/Pyre/Spore/Nerve/Marrow/Choir), porcelain-plush chibi with human vestiges, clinical-folk names, Splinters of the Returned legendaries
+  - Round 4: fully custom exiled protagonist; companions Rival + Scholar-Healer + Trickster (all attractive females, romance threads); dialogue agency = flag-setting choices; probe = demand truth about mentor
+  - Round 5: Antagonist = The Taint (force of nature); Factions = Graft-Surgeon Guild + Warden Order + Echo-Scholars + Catacomb Scavengers; Summoning = memory/land/bargain/starlight shrine sources, earned-currency-only, Starter/Standard/Featured/Part banners with drop rates + pity counters; stakes = local-to-world AND personal-to-world; probe = expose Echo-Scholars
+- **Story data compiled** (`godot/Data/story/`): `.compiled` canonVersion 6 with `cast`, `factions`, `antagonist`, `summoning` sections; `cast.json` and `factions.json` created; `strings/en.json` updated with all lore keys.
 ## Verified checks (this session)
 - `dotnet build godot/ProjectMenagerie.csproj -c Debug`: **0 Warning(s), 0 Error(s)** (~38s).
 - `dotnet build godot/Tests/MenagerieTests.csproj -c Release`: **0 Warning(s), 0 Error(s)** (~3s).
@@ -57,12 +64,11 @@
 - All 4 prompts of the **Godot 2.5D/3D Modular Creature & Mendelian Genetics Engine** are complete and verified.
 
 ## Next (max 5)
-1. Run `/phase-report` to document the 9-class / 54-archetype / Rare-Shiny phase completion.
-2. Answer Interview **Round 4 (Protagonist and companions)** and **Round 5 (Conflict, factions, and summoning lore)** to lock canon for Phase 3.
-3. Build Phase 3 Summoning & Breeding Lab UI in Godot 4.7.2 (banners, gacha on earned currency only, drop rates, pity counters).
+1. Build Phase 3 Summoning & Breeding Lab UI in Godot 4.7.2 (banners, gacha on earned currency only, drop rates, pity counters).
+2. Run `/phase-report` at end of Phase 3 to document completion.
+3. Answer Interview Round 6 (Regions) when canon for Phase 4 is needed.
 
 ## Open questions for the user
-- Ready to begin **Phase 3 (Summoning)** & **Round 4 (Protagonist and companions)** in Godot 4.7.2?
 - Rare classes (Cyber/Nox/Lux) reuse basic-class part graphics via `BasicClassIndexForParts()` — confirm this is the intended approach or if rare classes should eventually get unique part art.
 
 ## How to run
