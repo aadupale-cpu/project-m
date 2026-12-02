@@ -119,6 +119,8 @@ public partial class MainController : Node
 
         Button playBtn = UiHelper.MakeButton(_reg.GetString("title.battleArena"), new Color("2e6f56"), new Color("8de0a8"), 17);
         playBtn.Pressed += () => OpenTeamSelect();
+        Button labBtn = UiHelper.MakeButton("3D Creature Lab & Breeding", new Color("5a4424"), new Color("f5cf73"), 16);
+        labBtn.Pressed += () => GetTree().ChangeSceneToFile("res://Scenes/CreatureLab.tscn");
         Button modeBtn = UiHelper.MakeButton("Visual: 4-Pose HD Sheet", new Color("384359"), new Color("8ba7d9"));
         modeBtn.Pressed += () =>
         {
@@ -129,7 +131,7 @@ public partial class MainController : Node
         Button setBtn = UiHelper.MakeButton(_reg.GetString("title.settings"), new Color("2d313d"), new Color("7e879c"));
         setBtn.Pressed += () => _settingsPanel.Visible = true;
 
-        col.AddChild(title); col.AddChild(sub); col.AddChild(playBtn); col.AddChild(modeBtn); col.AddChild(setBtn);
+        col.AddChild(title); col.AddChild(sub); col.AddChild(playBtn); col.AddChild(labBtn); col.AddChild(modeBtn); col.AddChild(setBtn);
         box.AddChild(col);
         canvas.AddChild(box);
         _titlePanel = box;

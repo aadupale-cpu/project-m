@@ -32,8 +32,13 @@
 - **Prompt 4 Punnett Square & Mendelian Genetics Breeding Engine (`godot/Core/BreedingEngineCore.cs`, `godot/Game/BreedingEngine.cs`)**:
   - Implemented pure deterministic C# `BreedingEngineCore.BreedCreatures` across all 8 independent loci using exact parental transmission weights (`37.5% D / 9.375% R1 / 3.125% R2` per parent = `50% + 50% = 100%`), constructing the Punnett cross for `D` while retaining the unexpressed transmitted parent allele in `R1` and drawing `R2` from the remaining parental pool.
   - Implemented `CalculateBreedingProbabilities` (exact analytical percentage breakdown summing to `100.0%` per locus for all 8 loci before breeding) and `BreedingEngine.BreedAndMount` (hydrates offspring, mounts directly onto `ModularCreature3D.tscn` with cohesive color harmony, and compiles its 6-card battle deck immediately).
+- **Interactive 3D Creature Lab & Breeding Sandbox (`godot/Scenes/CreatureLab.tscn`, `godot/Game/CreatureLabController.cs`, wired into `MainController.cs` Title Screen)**:
+  - Free-orbit/zoom 3D turntable stage with 4 camera presets (`Side`, `Iso 45°`, `Rear`, `Top`), `Auto-Spin`, and live `Billboard` mode toggle (`Disabled`, `FixedY`, `Enabled`).
+  - Left panel: 36 Pure Archetypes browser, deterministic procedural randomizer (`PureClass`, `WeightedClass`, `FullHybrid`) + 3 color harmony modes (`ClassUnified`, `AccentPreserved`, `SplitComplement`), and manual Class / 23-Body / 6-Slot (36 varieties each) stepper.
+  - Right panel: Parent A / Parent B Mendelian Breeding Lab with live Punnett-square probability preview, 1-click breeding onto the 3D rig, 8-locus `D | R1 | R2` inspector, and compiled 6-card battle deck readout.
 - **Verified checks in this session**:
-  - `dotnet build godot/ProjectMenagerie.csproj -c Debug --no-restore` (sandboxed, 100% offline): `0 Warning(s), 0 Error(s)` (`22.59s`).
+  - `dotnet build godot/ProjectMenagerie.csproj -c Debug --no-restore` (sandboxed, 100% offline): `0 Warning(s), 0 Error(s)` (`22.47s`).
+  - Godot 4.7.2 `--headless --path godot --quit-after 3 res://Scenes/CreatureLab.tscn` (`BypassSandbox: true`): clean exit `0` with zero errors.
   - `dotnet run --project godot/Tests/MenagerieTests.csproj -c Release --no-restore` (sandboxed): all checks passed (`TestModularRigSpecs`, `TestModularAssetsUniqueness`, `TestPureArchetypesAndRandomizer`, `TestMendelianBreeding` — 1,000 crosses `pure_01` × `pure_07`: `class=49.9%`, `horn=54.0%`, exact `37.5/9.375/3.125` weights) + `10,000`-battle balance sim in `2.48s` (median `8` rounds, `47.74%–53.63%`).
   - Godot 4.7.2 `--headless --path godot res://Scenes/creatures/RigOrbitVerification.tscn` (`BypassSandbox: true`):
     - `[OK] RigOrbitVerification passed (23 .tres bodies + 216 .tres parts x 4 angles x 3 billboard modes)`
