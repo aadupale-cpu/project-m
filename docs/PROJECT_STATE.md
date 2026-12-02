@@ -1,7 +1,7 @@
 # Project State
 
 - Phase: 2 (complete — ported to **Godot 4.7.2 Mono (.NET 10 / C#)**; 9-class / 54-archetype / Rare-Shiny expansion verified; canon Rounds 1–7 locked; ready for Phase 3 Summoning on Godot 4)
-- canonVersion: 7
+- canonVersion: 8
 - Last session: 2026-12-02
 
 ## Done
@@ -72,9 +72,16 @@
 - All 4 prompts of the **Godot 2.5D/3D Modular Creature & Mendelian Genetics Engine** are complete and verified.
 
 ## Next (max 5)
-1. Build Phase 3 Summoning & Breeding Lab UI in Godot 4.7.2 (banners, gacha on earned currency only, drop rates, pity counters).
-2. Run `/phase-report` at end of Phase 3 to document completion.
-3. Answer Interview Round 6 (Regions) when canon for Phase 4 is needed.
+1. **Build Phase 3 Summoning & Breeding Lab UI**: Implement pure C# `SummonEngine.cs` (`godot/Core/`) with dedicated saved `RngStream`, Starter/Standard/Featured/Part banners, pity (`10` soft / `60` soft / `80` hard Legendary), 50/50 featured guarantee, Echo duplicate conversion, and `1,000,000`-pull `sim:gacha` verification in `godot/Tests/`.
+2. **Generate banner art assets**: 4 banner types (Starter/Standard/Featured/Part) with rare-shiny palettes for Class_07/08/09; wire `use_shiny_palette` + all `_shiny` uniforms per material.
+3. **Implement gacha UI**: Godot Canvas/popup with summon cost display, pity counter (consecutive non-rare tracks per banner, resets on rare or better), pool contents, last 200 pulls history, spend confirmation dialog, skippable summon animation onto `ModularCreature3D.tscn`.
+4. **Collection Codex**: Browse owned creatures, show duplicates-to-Echo conversion, filter by banner, rarity, and class.
+5. **Run `/phase-report`** at end of Phase 3 to document completion.
+
+## Open questions for the user
+- Ready to begin **Phase 3 (Summoning)** in Godot 4.7.2?
+- Round 7 interview (Chapters and Set Pieces) pending when Phase 5 begins.
+- Rare classes (Cyber/Nox/Lux) reuse basic-class part graphics via `BasicClassIndexForParts()` — confirmed as intended approach for now; unique rare part art can be added later.
 
 ## Open questions for the user
 - Rare classes (Cyber/Nox/Lux) reuse basic-class part graphics via `BasicClassIndexForParts()` — confirm this is the intended approach or if rare classes should eventually get unique part art.

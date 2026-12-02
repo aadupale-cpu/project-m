@@ -46,3 +46,11 @@ One Canon Card per locked round, with the round number, date, and canonVersion.
 - **Region gating (R6-Q3 = B + custom)**: No region gating at the beginning — all regions unlocked from the start if the player can find a way to go there. Abilities exist (swim, climb, glide) and open shortcuts / secret areas but do not block progression.
 - **Secrets (R6-Q4 = D)**: Both hidden region + per-region secrets — a post-game hidden region + per-region secret treasures/lore caches/optional bosses.
 - **Probe (R6-Q5 = B + custom)**: A ruin on a ridge — but ancient structures in year 3337 look like modern buildings. The ridge ruin appears as a half-buried modernist concrete/steel edifice, partially submerged in mist, functionally ancient but visually contemporary.
+
+
+## Round 7: Chapters and set pieces (2026-12-02, canonVersion: 8) [LOCKED]
+- **Chapter count (R7-Q1 = C)**: 12 chapters — expansive narrative with many set pieces and boss encounters.
+- **Boss style (R7-Q2 = C + D)**: Titan creatures AND Moral dilemmas — massive multi-phase boss battles combined with choices that affect story outcomes during battle.
+- **Twists (R7-Q3 = D)**: Multiple smaller reveals — several minor twists throughout the story rather than one big climax.
+- **Set pieces (R7-Q4 = A + D)**: Festival and Pilgrimage — in-game celebration with special vendors/decorations/events AND journey to a sacred site with narrative encounters.
+- **Probe (R7-Q5 = C)**: A hidden truth — recontextualizing earlier events through a secret revealed during the game.

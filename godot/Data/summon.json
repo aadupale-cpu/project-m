@@ -1,0 +1,70 @@
+{
+  "canonVersion": 7,
+  "banners": [
+    {
+      "id": "starter",
+      "name": "Starter Shrine",
+      "source": "memory",
+      "classFilter": "tide",
+      "rareProbability": 0.05,
+      "legendaryProbability": 0.01,
+      "pitySoftThreshold": 10,
+      "pityHardThreshold": 80,
+      "featuredProbabilityGivenRare": 0.33,
+      "echoConversion": 50,
+      "description": "Earned-currency shrine for new players. Draws on personal memory."
+    },
+    {
+      "id": "standard",
+      "name": "Standard Shrine",
+      "source": "land_energy",
+      "classFilter": "ember",
+      "rareProbability": 0.08,
+      "legendaryProbability": 0.02,
+      "pitySoftThreshold": 10,
+      "pityHardThreshold": 80,
+      "featuredProbabilityGivenRare": 0.33,
+      "echoConversion": 75,
+      "description": "Standard shrine drawing on catacomb ley-lines. Moderate rates."
+    },
+    {
+      "id": "featured",
+      "name": "Featured Shrine",
+      "source": "echo_marrow_bargains",
+      "classFilter": "bloom",
+      "rareProbability": 0.12,
+      "legendaryProbability": 0.03,
+      "pitySoftThreshold": 10,
+      "pityHardThreshold": 80,
+      "featuredProbabilityGivenRare": 0.50,
+      "echoConversion": 100,
+      "description": "Featured shrine drawing on Echo-marrow bargains. Upgraded rare rate and 50% featured chance."
+    },
+    {
+      "id": "part",
+      "name": "Part Shrine",
+      "source": "starlight_cycles",
+      "classFilter": "gale",
+      "rareProbability": 0.10,
+      "legendaryProbability": 0.025,
+      "pitySoftThreshold": 10,
+      "pityHardThreshold": 80,
+      "featuredProbabilityGivenRare": 0.25,
+      "echoConversion": 125,
+      "description": "Part shrine drawing on starlight cycles. Themed around specific part types."
+    }
+  ],
+  "rarityTiers": {
+    "common": { "color": "ui_common", "baseEcho": 25 },
+    "rare": { "color": "ui_rare", "baseEcho": 75 },
+    "legendary": { "color": "ui_legendary", "baseEcho": 200 }
+  },
+  "simGachaVerification": {
+    "targetPulls": 1000000,
+    "expectedCommonPct": 65.0,
+    "expectedRarePct": 20.0,
+    "expectedLegendaryPct": 15.0,
+    "expectedFeaturedPctOfLegendary": 33.33,
+    "tolerancePct": 0.15
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "canonVersion": 7,
+  "canonVersion": 8,
   "compiledAt": "2026-12-02",
   "sections": [
     "pitch",
@@ -12,6 +12,7 @@
     "factions",
     "antagonist",
     "summoning",
-    "regions"
+    "regions",
+    "chapters"
   ]
 }
