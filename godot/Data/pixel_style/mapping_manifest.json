@@ -1,0 +1,3132 @@
+{
+  "style": "high-res-pixel-style",
+  "texelScaleMultiplier": 4,
+  "worldTexelSize": 0.0045,
+  "filtering": "nearest",
+  "castes": [
+    {
+      "classId": "Class_01",
+      "caste": "Ichor",
+      "element": "tide",
+      "vessel": "Brine-Tot"
+    },
+    {
+      "classId": "Class_02",
+      "caste": "Pyre",
+      "element": "ember",
+      "vessel": "Fever-Pup"
+    },
+    {
+      "classId": "Class_03",
+      "caste": "Spore",
+      "element": "bloom",
+      "vessel": "Moss-Kin"
+    },
+    {
+      "classId": "Class_04",
+      "caste": "Nerve",
+      "element": "gale",
+      "vessel": "Twitch-Pip"
+    },
+    {
+      "classId": "Class_05",
+      "caste": "Marrow",
+      "element": "stone",
+      "vessel": "Marrow-Cub"
+    },
+    {
+      "classId": "Class_06",
+      "caste": "Choir",
+      "element": "umbra",
+      "vessel": "Hymn-Doll"
+    }
+  ],
+  "bodies": [
+    {
+      "id": "body_01",
+      "silhouetteBand": "bean",
+      "coatArchetype": "porcelain_smooth",
+      "legArchetype": "paw",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "2cc441813475bbea",
+      "silhouetteSha256": "bfb07fe3ddb1f190"
+    },
+    {
+      "id": "body_02",
+      "silhouetteBand": "bean",
+      "coatArchetype": "banded_girdle",
+      "legArchetype": "wide_pad",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "b3f497baa9c50938",
+      "silhouetteSha256": "3e1029330ee77a65"
+    },
+    {
+      "id": "body_03",
+      "silhouetteBand": "bean",
+      "coatArchetype": "plush_collar",
+      "legArchetype": "paw",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "e228c86a3e0fa74d",
+      "silhouetteSha256": "e23f7fce872088b0"
+    },
+    {
+      "id": "body_04",
+      "silhouetteBand": "bean",
+      "coatArchetype": "dorsal_nodules",
+      "legArchetype": "raptor_claw",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "855a938cc2c42901",
+      "silhouetteSha256": "619bd37c55779dad"
+    },
+    {
+      "id": "body_05",
+      "silhouetteBand": "bean",
+      "coatArchetype": "fleece_curls",
+      "legArchetype": "cloven_hoof",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "36b7133715f4d146",
+      "silhouetteSha256": "fd4440b6892fd7a0"
+    },
+    {
+      "id": "body_06",
+      "silhouetteBand": "bean",
+      "coatArchetype": "gill_pleats",
+      "legArchetype": "brine_web",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "72733f98ff9b4665",
+      "silhouetteSha256": "5ecfaad1bbd121f8"
+    },
+    {
+      "id": "body_07",
+      "silhouetteBand": "elongated",
+      "coatArchetype": "sleek_hound",
+      "legArchetype": "paw",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "0c8b821c06cf32d8",
+      "silhouetteSha256": "c1c15d6659f65ac9"
+    },
+    {
+      "id": "body_08",
+      "silhouetteBand": "elongated",
+      "coatArchetype": "rib_carapace",
+      "legArchetype": "wide_pad",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "da2f4914ded533fe",
+      "silhouetteSha256": "36bdd6a014e347e6"
+    },
+    {
+      "id": "body_09",
+      "silhouetteBand": "elongated",
+      "coatArchetype": "spined_ridge",
+      "legArchetype": "raptor_claw",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "0a861d0b9f9576d0",
+      "silhouetteSha256": "208826ec265b91a1"
+    },
+    {
+      "id": "body_10",
+      "silhouetteBand": "elongated",
+      "coatArchetype": "pelagic_flange",
+      "legArchetype": "brine_web",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "7d73276ffa61176e",
+      "silhouetteSha256": "bc857f897cbc2f9f"
+    },
+    {
+      "id": "body_11",
+      "silhouetteBand": "elongated",
+      "coatArchetype": "saddled_mantle",
+      "legArchetype": "cloven_hoof",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "1256422995758c93",
+      "silhouetteSha256": "c3ec61253295c901"
+    },
+    {
+      "id": "body_12",
+      "silhouetteBand": "elongated",
+      "coatArchetype": "segmented_larva",
+      "legArchetype": "pillar",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "0afb567c150b5989",
+      "silhouetteSha256": "de9dc3a4d359655f"
+    },
+    {
+      "id": "body_13",
+      "silhouetteBand": "plump",
+      "coatArchetype": "cherub_vessel",
+      "legArchetype": "paw",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "cc059420ccddaea4",
+      "silhouetteSha256": "13b04b8f284954c4"
+    },
+    {
+      "id": "body_14",
+      "silhouetteBand": "plump",
+      "coatArchetype": "puffed_jowl",
+      "legArchetype": "wide_pad",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "3695c0e4dbe823b4",
+      "silhouetteSha256": "fa12ed9b5e7a2b23"
+    },
+    {
+      "id": "body_15",
+      "silhouetteBand": "plump",
+      "coatArchetype": "shaggy_mane",
+      "legArchetype": "raptor_claw",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "b9cef585a41dc825",
+      "silhouetteSha256": "45b6e2217ecbe5d4"
+    },
+    {
+      "id": "body_16",
+      "silhouetteBand": "plump",
+      "coatArchetype": "ossified_dome",
+      "legArchetype": "pillar",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "deb827b0a4f23863",
+      "silhouetteSha256": "09ec3287b1dc79fc"
+    },
+    {
+      "id": "body_17",
+      "silhouetteBand": "plump",
+      "coatArchetype": "scallop_sac",
+      "legArchetype": "brine_web",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "2b08accabca83a4a",
+      "silhouetteSha256": "870b4000faa3a8ff"
+    },
+    {
+      "id": "body_18",
+      "silhouetteBand": "plump",
+      "coatArchetype": "quilted_suture",
+      "legArchetype": "cloven_hoof",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "bf7635b2fce2f08d",
+      "silhouetteSha256": "d4ade77fb53711da"
+    },
+    {
+      "id": "body_19",
+      "silhouetteBand": "bastion",
+      "coatArchetype": "hex_carapace",
+      "legArchetype": "pillar",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "8c339a172e07b0fe",
+      "silhouetteSha256": "e29627adb02a4123"
+    },
+    {
+      "id": "body_20",
+      "silhouetteBand": "bastion",
+      "coatArchetype": "pauldron_plate",
+      "legArchetype": "wide_pad",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "182df1c71305bb58",
+      "silhouetteSha256": "e5b47da633a410e2"
+    },
+    {
+      "id": "body_21",
+      "silhouetteBand": "bastion",
+      "coatArchetype": "cathedral_rib",
+      "legArchetype": "pillar",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "90514f23ad84269a",
+      "silhouetteSha256": "b9f192e2c3b4ec9f"
+    },
+    {
+      "id": "body_22",
+      "silhouetteBand": "bastion",
+      "coatArchetype": "drake_scutes",
+      "legArchetype": "raptor_claw",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "7e0a02814ef4532e",
+      "silhouetteSha256": "7e81880c6ed4146f"
+    },
+    {
+      "id": "body_23",
+      "silhouetteBand": "bastion",
+      "coatArchetype": "yak_bastion",
+      "legArchetype": "cloven_hoof",
+      "size": [
+        256,
+        192
+      ],
+      "sha256": "78c3eb478ba27dbd",
+      "silhouetteSha256": "2e0f8af9f88a81c4"
+    }
+  ],
+  "parts": [
+    {
+      "id": "eyes_c01_v01",
+      "slot": "eyes",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 1,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "8838fbae9f0735cd",
+      "silhouetteSha256": "4f2a9ccbd3d65dcf"
+    },
+    {
+      "id": "eyes_c01_v02",
+      "slot": "eyes",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 2,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "bc00d15f11fd90dc",
+      "silhouetteSha256": "914d757432ae7287"
+    },
+    {
+      "id": "eyes_c01_v03",
+      "slot": "eyes",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 3,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "03046e152c21d535",
+      "silhouetteSha256": "d2b60bdc799db16a"
+    },
+    {
+      "id": "eyes_c01_v04",
+      "slot": "eyes",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 4,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "801b698deb3c484c",
+      "silhouetteSha256": "32deaaa9c7a98721"
+    },
+    {
+      "id": "eyes_c01_v05",
+      "slot": "eyes",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 5,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "a06dd72ecd15dbe2",
+      "silhouetteSha256": "9d88d88cf4af8a09"
+    },
+    {
+      "id": "eyes_c01_v06",
+      "slot": "eyes",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 6,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "72cda90e637cd218",
+      "silhouetteSha256": "7ea4d8f68275fd5b"
+    },
+    {
+      "id": "eyes_c02_v01",
+      "slot": "eyes",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 1,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "8608796936e1ec71",
+      "silhouetteSha256": "e234d9b547b2fef0"
+    },
+    {
+      "id": "eyes_c02_v02",
+      "slot": "eyes",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 2,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "6352f08f8c9b3fe5",
+      "silhouetteSha256": "6add8be4772be063"
+    },
+    {
+      "id": "eyes_c02_v03",
+      "slot": "eyes",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 3,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "4407167e3893ee97",
+      "silhouetteSha256": "1ebdc23f669679dc"
+    },
+    {
+      "id": "eyes_c02_v04",
+      "slot": "eyes",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 4,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "8df6b60527a244a3",
+      "silhouetteSha256": "b57dc4f8244fb17f"
+    },
+    {
+      "id": "eyes_c02_v05",
+      "slot": "eyes",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 5,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "0d5e7beeeccea5d3",
+      "silhouetteSha256": "55b7336a70295756"
+    },
+    {
+      "id": "eyes_c02_v06",
+      "slot": "eyes",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 6,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "20bbd2ee478d008d",
+      "silhouetteSha256": "4f6483edf4b35886"
+    },
+    {
+      "id": "eyes_c03_v01",
+      "slot": "eyes",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 1,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "28ade63a1fc2735d",
+      "silhouetteSha256": "0020f60efdaf1f78"
+    },
+    {
+      "id": "eyes_c03_v02",
+      "slot": "eyes",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 2,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "13f67b253e658b99",
+      "silhouetteSha256": "c7605d89df3eafe3"
+    },
+    {
+      "id": "eyes_c03_v03",
+      "slot": "eyes",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 3,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "daf9aac37ed0949a",
+      "silhouetteSha256": "b939b8f8e3d95bf0"
+    },
+    {
+      "id": "eyes_c03_v04",
+      "slot": "eyes",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 4,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "b819943d768ff130",
+      "silhouetteSha256": "fc8367707de80056"
+    },
+    {
+      "id": "eyes_c03_v05",
+      "slot": "eyes",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 5,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "27a465324c6ade35",
+      "silhouetteSha256": "aabe410e963b588f"
+    },
+    {
+      "id": "eyes_c03_v06",
+      "slot": "eyes",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 6,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "e4275f1304689d39",
+      "silhouetteSha256": "df25972019092b48"
+    },
+    {
+      "id": "eyes_c04_v01",
+      "slot": "eyes",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 1,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "aa332ec383657ddb",
+      "silhouetteSha256": "c0074aa9299177de"
+    },
+    {
+      "id": "eyes_c04_v02",
+      "slot": "eyes",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 2,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "c1263c7e63c162f3",
+      "silhouetteSha256": "ff1067667cd3746f"
+    },
+    {
+      "id": "eyes_c04_v03",
+      "slot": "eyes",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 3,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "c1531bbe09070a39",
+      "silhouetteSha256": "fd2a17caaef43b59"
+    },
+    {
+      "id": "eyes_c04_v04",
+      "slot": "eyes",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 4,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "84750829d6ebf1e3",
+      "silhouetteSha256": "33fd1ae614b2c637"
+    },
+    {
+      "id": "eyes_c04_v05",
+      "slot": "eyes",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 5,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "288ad5709d2e9168",
+      "silhouetteSha256": "6020ffb4b0a09cf2"
+    },
+    {
+      "id": "eyes_c04_v06",
+      "slot": "eyes",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 6,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "230b3b81e5d26d8f",
+      "silhouetteSha256": "6aea5edc20d212b8"
+    },
+    {
+      "id": "eyes_c05_v01",
+      "slot": "eyes",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 1,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "18770cc6b3ef911b",
+      "silhouetteSha256": "0ef4f638a9977f74"
+    },
+    {
+      "id": "eyes_c05_v02",
+      "slot": "eyes",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 2,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "0f340bccfd5a52d3",
+      "silhouetteSha256": "ca87bd57b262ee0c"
+    },
+    {
+      "id": "eyes_c05_v03",
+      "slot": "eyes",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 3,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "255bed9b524b0d12",
+      "silhouetteSha256": "5b6747d171495786"
+    },
+    {
+      "id": "eyes_c05_v04",
+      "slot": "eyes",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 4,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "827ed4e2117f433c",
+      "silhouetteSha256": "b76fa334039622de"
+    },
+    {
+      "id": "eyes_c05_v05",
+      "slot": "eyes",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 5,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "a98b72a4dc802765",
+      "silhouetteSha256": "34ac7eaf36585689"
+    },
+    {
+      "id": "eyes_c05_v06",
+      "slot": "eyes",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 6,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "3694a78b1c400e4f",
+      "silhouetteSha256": "524f3c9fb33c4b33"
+    },
+    {
+      "id": "eyes_c06_v01",
+      "slot": "eyes",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 1,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "930f093a44d87409",
+      "silhouetteSha256": "57b171c00603744b"
+    },
+    {
+      "id": "eyes_c06_v02",
+      "slot": "eyes",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 2,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "53bf678cae97ca74",
+      "silhouetteSha256": "1993ef46f106b295"
+    },
+    {
+      "id": "eyes_c06_v03",
+      "slot": "eyes",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 3,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "2d6b5398cbd4b023",
+      "silhouetteSha256": "b824aa270f6548ba"
+    },
+    {
+      "id": "eyes_c06_v04",
+      "slot": "eyes",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 4,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "458744990a72bd1c",
+      "silhouetteSha256": "210454dd50f4546d"
+    },
+    {
+      "id": "eyes_c06_v05",
+      "slot": "eyes",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 5,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "73948b6a0de5b3e5",
+      "silhouetteSha256": "c9deadbcc21de529"
+    },
+    {
+      "id": "eyes_c06_v06",
+      "slot": "eyes",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 6,
+      "size": [
+        176,
+        96
+      ],
+      "sha256": "17518b72f0408435",
+      "silhouetteSha256": "84502dcc966c0d22"
+    },
+    {
+      "id": "ears_c01_v01",
+      "slot": "ears",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 1,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "4c1398c418bcdbb9",
+      "silhouetteSha256": "957d6c4af2450fe3"
+    },
+    {
+      "id": "ears_c01_v02",
+      "slot": "ears",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 2,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "c3eeefa7db3cce88",
+      "silhouetteSha256": "9451961b0c4eb144"
+    },
+    {
+      "id": "ears_c01_v03",
+      "slot": "ears",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 3,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "c3882d5d2c453a78",
+      "silhouetteSha256": "c49ea0dfbb670957"
+    },
+    {
+      "id": "ears_c01_v04",
+      "slot": "ears",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 4,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "2cf8c9ae0fd17dea",
+      "silhouetteSha256": "fee7be25ee32033a"
+    },
+    {
+      "id": "ears_c01_v05",
+      "slot": "ears",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 5,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "4271838a6fb2ae2f",
+      "silhouetteSha256": "2af8f5210743f9ca"
+    },
+    {
+      "id": "ears_c01_v06",
+      "slot": "ears",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 6,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "b8868c88da9cf901",
+      "silhouetteSha256": "5cb403937caf1fe4"
+    },
+    {
+      "id": "ears_c02_v01",
+      "slot": "ears",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 1,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "965d3ca7cdf1114c",
+      "silhouetteSha256": "a4f3bd4f7298451a"
+    },
+    {
+      "id": "ears_c02_v02",
+      "slot": "ears",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 2,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "45293ec345e78e1f",
+      "silhouetteSha256": "bdf499b3f0d5822c"
+    },
+    {
+      "id": "ears_c02_v03",
+      "slot": "ears",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 3,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "3d1c2c26e9cdb2e6",
+      "silhouetteSha256": "8e913ce4d44e37a8"
+    },
+    {
+      "id": "ears_c02_v04",
+      "slot": "ears",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 4,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "f74656ed4bd45112",
+      "silhouetteSha256": "617e98f0778b0b6b"
+    },
+    {
+      "id": "ears_c02_v05",
+      "slot": "ears",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 5,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "525f1a0a72768d2a",
+      "silhouetteSha256": "ff3ad5a1a95aa99b"
+    },
+    {
+      "id": "ears_c02_v06",
+      "slot": "ears",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 6,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "186de089bd93be3c",
+      "silhouetteSha256": "191944f020bee620"
+    },
+    {
+      "id": "ears_c03_v01",
+      "slot": "ears",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 1,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "ac899d437a5a6892",
+      "silhouetteSha256": "d02d4b4b77a754c7"
+    },
+    {
+      "id": "ears_c03_v02",
+      "slot": "ears",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 2,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "1e82df1f774d4268",
+      "silhouetteSha256": "0c4778d60e54e2f4"
+    },
+    {
+      "id": "ears_c03_v03",
+      "slot": "ears",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 3,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "63e929c9f31e9efa",
+      "silhouetteSha256": "21c17c148aa267f4"
+    },
+    {
+      "id": "ears_c03_v04",
+      "slot": "ears",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 4,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "117503ce1c3c417e",
+      "silhouetteSha256": "0681462c94ab48b0"
+    },
+    {
+      "id": "ears_c03_v05",
+      "slot": "ears",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 5,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "766acc94c84df58a",
+      "silhouetteSha256": "46d5014d8ed78d83"
+    },
+    {
+      "id": "ears_c03_v06",
+      "slot": "ears",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 6,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "51b21bafe02ebe66",
+      "silhouetteSha256": "fd4a9a64722a8ec4"
+    },
+    {
+      "id": "ears_c04_v01",
+      "slot": "ears",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 1,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "95b94b1d73a90888",
+      "silhouetteSha256": "8168ac9a7bef6f51"
+    },
+    {
+      "id": "ears_c04_v02",
+      "slot": "ears",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 2,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "403698c1273f509e",
+      "silhouetteSha256": "82c9d3fe3f9fc126"
+    },
+    {
+      "id": "ears_c04_v03",
+      "slot": "ears",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 3,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "6732ffa8263fb285",
+      "silhouetteSha256": "f23df6efa3d70658"
+    },
+    {
+      "id": "ears_c04_v04",
+      "slot": "ears",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 4,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "f24f4181ee59ad27",
+      "silhouetteSha256": "f60e4cafc4414c56"
+    },
+    {
+      "id": "ears_c04_v05",
+      "slot": "ears",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 5,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "20e00f8aa5ee01b3",
+      "silhouetteSha256": "b4f6066211402215"
+    },
+    {
+      "id": "ears_c04_v06",
+      "slot": "ears",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 6,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "c5aebcf964d3f1fa",
+      "silhouetteSha256": "0c196dd31a820e16"
+    },
+    {
+      "id": "ears_c05_v01",
+      "slot": "ears",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 1,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "81e01e02d5545d18",
+      "silhouetteSha256": "f9247907c719cfc4"
+    },
+    {
+      "id": "ears_c05_v02",
+      "slot": "ears",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 2,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "22a8d7d862a6b7b5",
+      "silhouetteSha256": "0431489bd6ae9dc1"
+    },
+    {
+      "id": "ears_c05_v03",
+      "slot": "ears",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 3,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "e301b6796ab902ae",
+      "silhouetteSha256": "eb7fed1067347f91"
+    },
+    {
+      "id": "ears_c05_v04",
+      "slot": "ears",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 4,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "a63866d79e212a39",
+      "silhouetteSha256": "da0f2799487eb4d7"
+    },
+    {
+      "id": "ears_c05_v05",
+      "slot": "ears",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 5,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "e51c4d50dafab84c",
+      "silhouetteSha256": "c981358fab0a2fd1"
+    },
+    {
+      "id": "ears_c05_v06",
+      "slot": "ears",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 6,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "6c0156e9e480c439",
+      "silhouetteSha256": "25a149d10ac7593c"
+    },
+    {
+      "id": "ears_c06_v01",
+      "slot": "ears",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 1,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "5b3bb469dc0e5046",
+      "silhouetteSha256": "c5c488fec0f3b1b0"
+    },
+    {
+      "id": "ears_c06_v02",
+      "slot": "ears",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 2,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "2d2e7c51a64389a3",
+      "silhouetteSha256": "b42ab30467e54ae1"
+    },
+    {
+      "id": "ears_c06_v03",
+      "slot": "ears",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 3,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "28b09b944bb533bb",
+      "silhouetteSha256": "21c0a11423203305"
+    },
+    {
+      "id": "ears_c06_v04",
+      "slot": "ears",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 4,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "183f250f55cf02ac",
+      "silhouetteSha256": "fcddff57fb1f4dc1"
+    },
+    {
+      "id": "ears_c06_v05",
+      "slot": "ears",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 5,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "5427b63d11023671",
+      "silhouetteSha256": "70a903224c598afb"
+    },
+    {
+      "id": "ears_c06_v06",
+      "slot": "ears",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 6,
+      "size": [
+        192,
+        128
+      ],
+      "sha256": "169f78be2da00909",
+      "silhouetteSha256": "2b7f458f7560bf6a"
+    },
+    {
+      "id": "mouth_c01_v01",
+      "slot": "mouth",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 1,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "49c368674e0fba66",
+      "silhouetteSha256": "04db27d2e308ac1e"
+    },
+    {
+      "id": "mouth_c01_v02",
+      "slot": "mouth",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 2,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "b97b441137f7b37c",
+      "silhouetteSha256": "e3c3df1a644cb570"
+    },
+    {
+      "id": "mouth_c01_v03",
+      "slot": "mouth",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 3,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "45f3dff6567f19d6",
+      "silhouetteSha256": "3749b7a44b514629"
+    },
+    {
+      "id": "mouth_c01_v04",
+      "slot": "mouth",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 4,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "f6691d07370ebe08",
+      "silhouetteSha256": "9f3a2b66716d7ea2"
+    },
+    {
+      "id": "mouth_c01_v05",
+      "slot": "mouth",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 5,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "aca2602490c9cff3",
+      "silhouetteSha256": "6e944a06d8f69391"
+    },
+    {
+      "id": "mouth_c01_v06",
+      "slot": "mouth",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 6,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "99219e6928f0dc48",
+      "silhouetteSha256": "f5054d7e57faa938"
+    },
+    {
+      "id": "mouth_c02_v01",
+      "slot": "mouth",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 1,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "87fe4ff0a5c36e67",
+      "silhouetteSha256": "690c4b13aa99ad17"
+    },
+    {
+      "id": "mouth_c02_v02",
+      "slot": "mouth",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 2,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "dace922625a536f0",
+      "silhouetteSha256": "81d6f3a0da964b5e"
+    },
+    {
+      "id": "mouth_c02_v03",
+      "slot": "mouth",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 3,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "f034468d48eb6e3e",
+      "silhouetteSha256": "7b20837b4642aa5a"
+    },
+    {
+      "id": "mouth_c02_v04",
+      "slot": "mouth",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 4,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "90fade6943ae182d",
+      "silhouetteSha256": "1c1ad485c7607a93"
+    },
+    {
+      "id": "mouth_c02_v05",
+      "slot": "mouth",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 5,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "fd70ce9f56314efd",
+      "silhouetteSha256": "77da5c375491b4e6"
+    },
+    {
+      "id": "mouth_c02_v06",
+      "slot": "mouth",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 6,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "3c68b31d94bb8ad9",
+      "silhouetteSha256": "e8625d164d56c6a8"
+    },
+    {
+      "id": "mouth_c03_v01",
+      "slot": "mouth",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 1,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "22837ad4f82f9a3e",
+      "silhouetteSha256": "c7147695c82c0855"
+    },
+    {
+      "id": "mouth_c03_v02",
+      "slot": "mouth",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 2,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "8527598db1fded7f",
+      "silhouetteSha256": "e554a300eb577c4c"
+    },
+    {
+      "id": "mouth_c03_v03",
+      "slot": "mouth",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 3,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "c4273b19abfcf3cf",
+      "silhouetteSha256": "af509cc85976c59f"
+    },
+    {
+      "id": "mouth_c03_v04",
+      "slot": "mouth",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 4,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "fea74cfe093a5fa1",
+      "silhouetteSha256": "3e7ef86374481ac1"
+    },
+    {
+      "id": "mouth_c03_v05",
+      "slot": "mouth",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 5,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "13e1a99645e9b571",
+      "silhouetteSha256": "cc2e282f7e1d9525"
+    },
+    {
+      "id": "mouth_c03_v06",
+      "slot": "mouth",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 6,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "dc203ccb56efbdc7",
+      "silhouetteSha256": "b0dc258240fa7d27"
+    },
+    {
+      "id": "mouth_c04_v01",
+      "slot": "mouth",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 1,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "4ab27b06b72da4b9",
+      "silhouetteSha256": "1ad724d8823476e7"
+    },
+    {
+      "id": "mouth_c04_v02",
+      "slot": "mouth",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 2,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "1b51f5d44fcdd17a",
+      "silhouetteSha256": "f1ba4542e3e2474f"
+    },
+    {
+      "id": "mouth_c04_v03",
+      "slot": "mouth",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 3,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "cd885f881779a0b5",
+      "silhouetteSha256": "c90f5d4e01984e09"
+    },
+    {
+      "id": "mouth_c04_v04",
+      "slot": "mouth",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 4,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "ca8ac19eb3fe25ac",
+      "silhouetteSha256": "fcbc2a92f3b4af02"
+    },
+    {
+      "id": "mouth_c04_v05",
+      "slot": "mouth",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 5,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "cab50848067e4d24",
+      "silhouetteSha256": "43c9b98c07e2e405"
+    },
+    {
+      "id": "mouth_c04_v06",
+      "slot": "mouth",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 6,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "5b713010a6bab186",
+      "silhouetteSha256": "03b27376d200eea2"
+    },
+    {
+      "id": "mouth_c05_v01",
+      "slot": "mouth",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 1,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "795a12df89b9b2c1",
+      "silhouetteSha256": "aede2fadbab4cf44"
+    },
+    {
+      "id": "mouth_c05_v02",
+      "slot": "mouth",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 2,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "798c67c788a8cbec",
+      "silhouetteSha256": "f98a17bc6a9560dc"
+    },
+    {
+      "id": "mouth_c05_v03",
+      "slot": "mouth",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 3,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "74be5c7d3705de2d",
+      "silhouetteSha256": "95e87f7b01e6810b"
+    },
+    {
+      "id": "mouth_c05_v04",
+      "slot": "mouth",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 4,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "aef786c04ddabe11",
+      "silhouetteSha256": "5e2353badc781cb5"
+    },
+    {
+      "id": "mouth_c05_v05",
+      "slot": "mouth",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 5,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "b5c57a4431816864",
+      "silhouetteSha256": "e4df45ad1cb89eaf"
+    },
+    {
+      "id": "mouth_c05_v06",
+      "slot": "mouth",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 6,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "cb726bcb62ae2826",
+      "silhouetteSha256": "e87e103349b610ea"
+    },
+    {
+      "id": "mouth_c06_v01",
+      "slot": "mouth",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 1,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "9f0ba4690e4613cc",
+      "silhouetteSha256": "c57f14047c5b7839"
+    },
+    {
+      "id": "mouth_c06_v02",
+      "slot": "mouth",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 2,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "716919a063566f66",
+      "silhouetteSha256": "25a3f8b86ab0adbc"
+    },
+    {
+      "id": "mouth_c06_v03",
+      "slot": "mouth",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 3,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "cec7124a92be40f4",
+      "silhouetteSha256": "f7de60c89d0b36e6"
+    },
+    {
+      "id": "mouth_c06_v04",
+      "slot": "mouth",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 4,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "22744df60ffeee9d",
+      "silhouetteSha256": "d4b44203764449ae"
+    },
+    {
+      "id": "mouth_c06_v05",
+      "slot": "mouth",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 5,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "2b3f1a8bc19d89ba",
+      "silhouetteSha256": "b6e3c50f60d6c850"
+    },
+    {
+      "id": "mouth_c06_v06",
+      "slot": "mouth",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 6,
+      "size": [
+        112,
+        72
+      ],
+      "sha256": "c30ba2012129009b",
+      "silhouetteSha256": "bfd24dade6bb08b7"
+    },
+    {
+      "id": "horn_c01_v01",
+      "slot": "horn",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 1,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "4e671605368dda33",
+      "silhouetteSha256": "defe99123ba2c6ab"
+    },
+    {
+      "id": "horn_c01_v02",
+      "slot": "horn",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 2,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "07ef686f4603d35c",
+      "silhouetteSha256": "8b45e1bc30aac8f4"
+    },
+    {
+      "id": "horn_c01_v03",
+      "slot": "horn",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 3,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "a514569303cb1015",
+      "silhouetteSha256": "09f322c1f2f9f265"
+    },
+    {
+      "id": "horn_c01_v04",
+      "slot": "horn",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 4,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "07a5908913950090",
+      "silhouetteSha256": "ab94f41c312dff47"
+    },
+    {
+      "id": "horn_c01_v05",
+      "slot": "horn",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 5,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "679e41eefefa31e2",
+      "silhouetteSha256": "4453bfd97145a707"
+    },
+    {
+      "id": "horn_c01_v06",
+      "slot": "horn",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 6,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "033e016f13794a20",
+      "silhouetteSha256": "03605dc5ecb72832"
+    },
+    {
+      "id": "horn_c02_v01",
+      "slot": "horn",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 1,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "27497c2842b499a7",
+      "silhouetteSha256": "4e7ac517406e3e7b"
+    },
+    {
+      "id": "horn_c02_v02",
+      "slot": "horn",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 2,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "ecb69466cddfb19f",
+      "silhouetteSha256": "bff3ce54b0bb0545"
+    },
+    {
+      "id": "horn_c02_v03",
+      "slot": "horn",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 3,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "8f36b8b433b9a267",
+      "silhouetteSha256": "ce14155a5b6ec95a"
+    },
+    {
+      "id": "horn_c02_v04",
+      "slot": "horn",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 4,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "f898ac0be64b91a4",
+      "silhouetteSha256": "daa3389c06910d06"
+    },
+    {
+      "id": "horn_c02_v05",
+      "slot": "horn",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 5,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "36eb02f6088b70db",
+      "silhouetteSha256": "e0d507e60e18769c"
+    },
+    {
+      "id": "horn_c02_v06",
+      "slot": "horn",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 6,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "de519c9a27d7a4b7",
+      "silhouetteSha256": "14590db9a3e28a37"
+    },
+    {
+      "id": "horn_c03_v01",
+      "slot": "horn",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 1,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "f3791a3e735d6d3f",
+      "silhouetteSha256": "1539a855ad56294f"
+    },
+    {
+      "id": "horn_c03_v02",
+      "slot": "horn",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 2,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "6aa9c321e516a0dd",
+      "silhouetteSha256": "c2d6b6992f44e628"
+    },
+    {
+      "id": "horn_c03_v03",
+      "slot": "horn",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 3,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "26a7b2cccff98c50",
+      "silhouetteSha256": "30b19cfa6936f45a"
+    },
+    {
+      "id": "horn_c03_v04",
+      "slot": "horn",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 4,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "dbb226ff00888b2e",
+      "silhouetteSha256": "e7ebc87292f4c6bd"
+    },
+    {
+      "id": "horn_c03_v05",
+      "slot": "horn",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 5,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "c0d6c4bc2fec00bc",
+      "silhouetteSha256": "16c4cd7e51af428d"
+    },
+    {
+      "id": "horn_c03_v06",
+      "slot": "horn",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 6,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "15740fd59d7ab772",
+      "silhouetteSha256": "e6a1e84a5f9ea20f"
+    },
+    {
+      "id": "horn_c04_v01",
+      "slot": "horn",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 1,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "18c7c41d4dd9c789",
+      "silhouetteSha256": "dc62bf69e83590f3"
+    },
+    {
+      "id": "horn_c04_v02",
+      "slot": "horn",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 2,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "3af532b7be008ba9",
+      "silhouetteSha256": "77b57a10a19b2fbd"
+    },
+    {
+      "id": "horn_c04_v03",
+      "slot": "horn",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 3,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "cad810118ae8c0d5",
+      "silhouetteSha256": "49fcb462c9d48b45"
+    },
+    {
+      "id": "horn_c04_v04",
+      "slot": "horn",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 4,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "0bc7b49c237e5eda",
+      "silhouetteSha256": "7c054e9e55b417f2"
+    },
+    {
+      "id": "horn_c04_v05",
+      "slot": "horn",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 5,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "9972b43da9a7ef86",
+      "silhouetteSha256": "71dddb4349c259b7"
+    },
+    {
+      "id": "horn_c04_v06",
+      "slot": "horn",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 6,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "fc9d3683f10d3f31",
+      "silhouetteSha256": "5e79e65d7394226c"
+    },
+    {
+      "id": "horn_c05_v01",
+      "slot": "horn",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 1,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "b0c0da0cec336193",
+      "silhouetteSha256": "11b560742cccc29c"
+    },
+    {
+      "id": "horn_c05_v02",
+      "slot": "horn",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 2,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "8d72d10a5c4ce226",
+      "silhouetteSha256": "83b7d2578b20d5bc"
+    },
+    {
+      "id": "horn_c05_v03",
+      "slot": "horn",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 3,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "f13cf21c3f40101a",
+      "silhouetteSha256": "22cea3d4cc4a211a"
+    },
+    {
+      "id": "horn_c05_v04",
+      "slot": "horn",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 4,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "64590913cbb4f85f",
+      "silhouetteSha256": "3cbc14ce50d299da"
+    },
+    {
+      "id": "horn_c05_v05",
+      "slot": "horn",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 5,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "c2f894f9e94e8b94",
+      "silhouetteSha256": "6816a639b6e4de04"
+    },
+    {
+      "id": "horn_c05_v06",
+      "slot": "horn",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 6,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "5d02eb4f03b28e53",
+      "silhouetteSha256": "49e23cff8f710d7e"
+    },
+    {
+      "id": "horn_c06_v01",
+      "slot": "horn",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 1,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "033a15811cee1eb2",
+      "silhouetteSha256": "2081c95b3145733a"
+    },
+    {
+      "id": "horn_c06_v02",
+      "slot": "horn",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 2,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "4b4d1254ed013b35",
+      "silhouetteSha256": "dedb6dd9b28a1fde"
+    },
+    {
+      "id": "horn_c06_v03",
+      "slot": "horn",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 3,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "f14162c57c1cc896",
+      "silhouetteSha256": "9f3599f7b012c7fa"
+    },
+    {
+      "id": "horn_c06_v04",
+      "slot": "horn",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 4,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "20dbd79e4fc7f2c0",
+      "silhouetteSha256": "f92ec9228a9a599a"
+    },
+    {
+      "id": "horn_c06_v05",
+      "slot": "horn",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 5,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "782aa00703f0ed51",
+      "silhouetteSha256": "edb3c7800c33f149"
+    },
+    {
+      "id": "horn_c06_v06",
+      "slot": "horn",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 6,
+      "size": [
+        160,
+        144
+      ],
+      "sha256": "f66a71716ad35526",
+      "silhouetteSha256": "9996de7e6f6a719c"
+    },
+    {
+      "id": "back_c01_v01",
+      "slot": "back",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 1,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "0049b73a3ac872e3",
+      "silhouetteSha256": "257b8ea2d40f1d7f"
+    },
+    {
+      "id": "back_c01_v02",
+      "slot": "back",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 2,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "8dcdfecded449f84",
+      "silhouetteSha256": "1ba9e5b169190839"
+    },
+    {
+      "id": "back_c01_v03",
+      "slot": "back",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 3,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "5007a88e72868e19",
+      "silhouetteSha256": "d41132220f5a453a"
+    },
+    {
+      "id": "back_c01_v04",
+      "slot": "back",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 4,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "d60f30010590f051",
+      "silhouetteSha256": "e3307e67dcb73fee"
+    },
+    {
+      "id": "back_c01_v05",
+      "slot": "back",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 5,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "3273bd493fbdf2a8",
+      "silhouetteSha256": "2b99236a5f29a444"
+    },
+    {
+      "id": "back_c01_v06",
+      "slot": "back",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 6,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "b6a89d76d745c508",
+      "silhouetteSha256": "735418586e296ed5"
+    },
+    {
+      "id": "back_c02_v01",
+      "slot": "back",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 1,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "61aa27e5b58feec5",
+      "silhouetteSha256": "db52cb3b9def62b2"
+    },
+    {
+      "id": "back_c02_v02",
+      "slot": "back",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 2,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "5c850090af28a003",
+      "silhouetteSha256": "1c69e099e45b5e30"
+    },
+    {
+      "id": "back_c02_v03",
+      "slot": "back",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 3,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "d30ed0db932de55c",
+      "silhouetteSha256": "24161d6cba1cb6f5"
+    },
+    {
+      "id": "back_c02_v04",
+      "slot": "back",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 4,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "3afbb5206aca1043",
+      "silhouetteSha256": "cfda263a4b470b59"
+    },
+    {
+      "id": "back_c02_v05",
+      "slot": "back",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 5,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "93e27b1a3cd8789f",
+      "silhouetteSha256": "843867649a00bf53"
+    },
+    {
+      "id": "back_c02_v06",
+      "slot": "back",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 6,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "5b49c9c02f68b2fd",
+      "silhouetteSha256": "71505aa7ff659e29"
+    },
+    {
+      "id": "back_c03_v01",
+      "slot": "back",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 1,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "e48920c2a5d25d9e",
+      "silhouetteSha256": "afcd2f7d8612b241"
+    },
+    {
+      "id": "back_c03_v02",
+      "slot": "back",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 2,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "a94c488bd25677ed",
+      "silhouetteSha256": "2089cbcc7b6fc390"
+    },
+    {
+      "id": "back_c03_v03",
+      "slot": "back",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 3,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "8a319a0c35ffa7f8",
+      "silhouetteSha256": "f87cefde1726b9ff"
+    },
+    {
+      "id": "back_c03_v04",
+      "slot": "back",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 4,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "707fd5b1b96c8021",
+      "silhouetteSha256": "7668797db469cc7a"
+    },
+    {
+      "id": "back_c03_v05",
+      "slot": "back",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 5,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "3536100d1cb2ffa0",
+      "silhouetteSha256": "9095f5a94056b29b"
+    },
+    {
+      "id": "back_c03_v06",
+      "slot": "back",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 6,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "2e8a43ddb45e0b51",
+      "silhouetteSha256": "b0b21c0af39588fc"
+    },
+    {
+      "id": "back_c04_v01",
+      "slot": "back",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 1,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "fe96c181aa1701ca",
+      "silhouetteSha256": "ce5d4a43267ea8ac"
+    },
+    {
+      "id": "back_c04_v02",
+      "slot": "back",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 2,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "bb48e2d053dd14f2",
+      "silhouetteSha256": "e9468df073a04ed1"
+    },
+    {
+      "id": "back_c04_v03",
+      "slot": "back",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 3,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "24a94ebec8139949",
+      "silhouetteSha256": "53a4b55ae398a941"
+    },
+    {
+      "id": "back_c04_v04",
+      "slot": "back",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 4,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "37e45542a1a57331",
+      "silhouetteSha256": "5dc213b8157e10f0"
+    },
+    {
+      "id": "back_c04_v05",
+      "slot": "back",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 5,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "40dddc0de9510d1a",
+      "silhouetteSha256": "de418391e9350f8e"
+    },
+    {
+      "id": "back_c04_v06",
+      "slot": "back",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 6,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "485eb77731d13b7b",
+      "silhouetteSha256": "2a008ed7dd9b0ead"
+    },
+    {
+      "id": "back_c05_v01",
+      "slot": "back",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 1,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "7b24e9539f463f66",
+      "silhouetteSha256": "1ce17f3db33890b6"
+    },
+    {
+      "id": "back_c05_v02",
+      "slot": "back",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 2,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "4f2fb95ebcab5fe2",
+      "silhouetteSha256": "c39036d68c139f5b"
+    },
+    {
+      "id": "back_c05_v03",
+      "slot": "back",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 3,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "f28c13875cdc2f89",
+      "silhouetteSha256": "832db9a9d78fcbd2"
+    },
+    {
+      "id": "back_c05_v04",
+      "slot": "back",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 4,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "b6fd90ace2f81494",
+      "silhouetteSha256": "fa7a901319a0316d"
+    },
+    {
+      "id": "back_c05_v05",
+      "slot": "back",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 5,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "26c1e7eedbdc6491",
+      "silhouetteSha256": "f204504ca75387d1"
+    },
+    {
+      "id": "back_c05_v06",
+      "slot": "back",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 6,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "27fb95e80a01d585",
+      "silhouetteSha256": "b5bb3d4ee5d6ee0f"
+    },
+    {
+      "id": "back_c06_v01",
+      "slot": "back",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 1,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "5789bc3f891cecda",
+      "silhouetteSha256": "deb0bea6205febac"
+    },
+    {
+      "id": "back_c06_v02",
+      "slot": "back",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 2,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "180104a09e0c5b71",
+      "silhouetteSha256": "a81c8aac75584e85"
+    },
+    {
+      "id": "back_c06_v03",
+      "slot": "back",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 3,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "fb799f62dc02184c",
+      "silhouetteSha256": "a07a0fb4c8a3c984"
+    },
+    {
+      "id": "back_c06_v04",
+      "slot": "back",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 4,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "979a1199fcbf3d56",
+      "silhouetteSha256": "676be0be8b88cbe3"
+    },
+    {
+      "id": "back_c06_v05",
+      "slot": "back",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 5,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "3c47fbf58cd697bd",
+      "silhouetteSha256": "8aa7456eb3469f31"
+    },
+    {
+      "id": "back_c06_v06",
+      "slot": "back",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 6,
+      "size": [
+        192,
+        152
+      ],
+      "sha256": "ff74c90f76949394",
+      "silhouetteSha256": "3acc8866864fe73e"
+    },
+    {
+      "id": "tail_c01_v01",
+      "slot": "tail",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 1,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "f714d1b9bf143b0b",
+      "silhouetteSha256": "5ea6773e047febee"
+    },
+    {
+      "id": "tail_c01_v02",
+      "slot": "tail",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 2,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "83305ed672b5f69c",
+      "silhouetteSha256": "3f1b60df6ba4fe90"
+    },
+    {
+      "id": "tail_c01_v03",
+      "slot": "tail",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 3,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "a2e330d568eaba42",
+      "silhouetteSha256": "eec62736139df316"
+    },
+    {
+      "id": "tail_c01_v04",
+      "slot": "tail",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 4,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "b5c30d053f41e2ac",
+      "silhouetteSha256": "8bfec7b00e4366c5"
+    },
+    {
+      "id": "tail_c01_v05",
+      "slot": "tail",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 5,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "ff839307f9d1dc62",
+      "silhouetteSha256": "2bae2bfc34c37059"
+    },
+    {
+      "id": "tail_c01_v06",
+      "slot": "tail",
+      "originClass": "Class_01",
+      "caste": "Ichor",
+      "variety": 6,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "bb8361fbc7ae3eb6",
+      "silhouetteSha256": "5b921c2c86bd7b1e"
+    },
+    {
+      "id": "tail_c02_v01",
+      "slot": "tail",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 1,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "f50a33f154220f1f",
+      "silhouetteSha256": "09e40305dcba50fd"
+    },
+    {
+      "id": "tail_c02_v02",
+      "slot": "tail",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 2,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "c273b5e90fa1fd14",
+      "silhouetteSha256": "3b10bcc61ea5929c"
+    },
+    {
+      "id": "tail_c02_v03",
+      "slot": "tail",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 3,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "9d37e4747c318660",
+      "silhouetteSha256": "bb79e951a0de38a7"
+    },
+    {
+      "id": "tail_c02_v04",
+      "slot": "tail",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 4,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "0c64466e8c6c0b47",
+      "silhouetteSha256": "abdef858d19b88a5"
+    },
+    {
+      "id": "tail_c02_v05",
+      "slot": "tail",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 5,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "167d4df2d9fbb666",
+      "silhouetteSha256": "dd7b6c786efda462"
+    },
+    {
+      "id": "tail_c02_v06",
+      "slot": "tail",
+      "originClass": "Class_02",
+      "caste": "Pyre",
+      "variety": 6,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "d2217d5b20a80c2a",
+      "silhouetteSha256": "9d127b7a68d8e761"
+    },
+    {
+      "id": "tail_c03_v01",
+      "slot": "tail",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 1,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "b3b1882e2becaa61",
+      "silhouetteSha256": "328f3a9efc473754"
+    },
+    {
+      "id": "tail_c03_v02",
+      "slot": "tail",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 2,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "a625f2a047bb4713",
+      "silhouetteSha256": "96b87fd1bde65386"
+    },
+    {
+      "id": "tail_c03_v03",
+      "slot": "tail",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 3,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "8efb81672567bea0",
+      "silhouetteSha256": "9547fef468951ed3"
+    },
+    {
+      "id": "tail_c03_v04",
+      "slot": "tail",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 4,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "9f29522b7f092fa9",
+      "silhouetteSha256": "e208ac2f479188d1"
+    },
+    {
+      "id": "tail_c03_v05",
+      "slot": "tail",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 5,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "3aba2622954cd622",
+      "silhouetteSha256": "f375b4852d7f1829"
+    },
+    {
+      "id": "tail_c03_v06",
+      "slot": "tail",
+      "originClass": "Class_03",
+      "caste": "Spore",
+      "variety": 6,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "3376a326364fa07d",
+      "silhouetteSha256": "18eacca9194f084c"
+    },
+    {
+      "id": "tail_c04_v01",
+      "slot": "tail",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 1,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "1f5c15c47064133e",
+      "silhouetteSha256": "608c65eedc7a64b8"
+    },
+    {
+      "id": "tail_c04_v02",
+      "slot": "tail",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 2,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "f5423a7d5472bff3",
+      "silhouetteSha256": "e22da3de39610397"
+    },
+    {
+      "id": "tail_c04_v03",
+      "slot": "tail",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 3,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "d2ec71e3b3089112",
+      "silhouetteSha256": "f7025a02b841263f"
+    },
+    {
+      "id": "tail_c04_v04",
+      "slot": "tail",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 4,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "e25cfca519aac9c3",
+      "silhouetteSha256": "a7e8257ca07d4926"
+    },
+    {
+      "id": "tail_c04_v05",
+      "slot": "tail",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 5,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "8b751256889d1096",
+      "silhouetteSha256": "1b13252b6388772c"
+    },
+    {
+      "id": "tail_c04_v06",
+      "slot": "tail",
+      "originClass": "Class_04",
+      "caste": "Nerve",
+      "variety": 6,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "c96196e4a5ccaf89",
+      "silhouetteSha256": "6f534c6f5886f416"
+    },
+    {
+      "id": "tail_c05_v01",
+      "slot": "tail",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 1,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "f1fe255e7b680e76",
+      "silhouetteSha256": "bc1b07f752102435"
+    },
+    {
+      "id": "tail_c05_v02",
+      "slot": "tail",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 2,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "4db558ffb72ea5f4",
+      "silhouetteSha256": "f72f6390463df161"
+    },
+    {
+      "id": "tail_c05_v03",
+      "slot": "tail",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 3,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "7ce25eb5a8cf3a7a",
+      "silhouetteSha256": "a85eb0543aab30d1"
+    },
+    {
+      "id": "tail_c05_v04",
+      "slot": "tail",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 4,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "3318e1ccdfdc9557",
+      "silhouetteSha256": "562a9788aa3b3578"
+    },
+    {
+      "id": "tail_c05_v05",
+      "slot": "tail",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 5,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "0c7fc038bef98855",
+      "silhouetteSha256": "da301ecb83817746"
+    },
+    {
+      "id": "tail_c05_v06",
+      "slot": "tail",
+      "originClass": "Class_05",
+      "caste": "Marrow",
+      "variety": 6,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "2248a8ea4528f2b9",
+      "silhouetteSha256": "3fe8d9b2eef3806e"
+    },
+    {
+      "id": "tail_c06_v01",
+      "slot": "tail",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 1,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "021a7d06a3fd0cff",
+      "silhouetteSha256": "3a4598a28454c565"
+    },
+    {
+      "id": "tail_c06_v02",
+      "slot": "tail",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 2,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "a572c2081d3a61c5",
+      "silhouetteSha256": "9fba47d27ab4f254"
+    },
+    {
+      "id": "tail_c06_v03",
+      "slot": "tail",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 3,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "fdf6d14f3c60d153",
+      "silhouetteSha256": "29a8e2ff1d3be76e"
+    },
+    {
+      "id": "tail_c06_v04",
+      "slot": "tail",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 4,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "d645b5caa6f42a79",
+      "silhouetteSha256": "4a41bdc157ba7e33"
+    },
+    {
+      "id": "tail_c06_v05",
+      "slot": "tail",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 5,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "6678461867ebace3",
+      "silhouetteSha256": "3d8bba2494b9abc4"
+    },
+    {
+      "id": "tail_c06_v06",
+      "slot": "tail",
+      "originClass": "Class_06",
+      "caste": "Choir",
+      "variety": 6,
+      "size": [
+        160,
+        160
+      ],
+      "sha256": "7a3e75b1020daf8e",
+      "silhouetteSha256": "9c91a66ef7acf5d3"
+    }
+  ]
+}
