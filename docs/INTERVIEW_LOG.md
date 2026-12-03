@@ -54,3 +54,11 @@ One Canon Card per locked round, with the round number, date, and canonVersion.
 - **Twists (R7-Q3 = D)**: Multiple smaller reveals — several minor twists throughout the story rather than one big climax.
 - **Set pieces (R7-Q4 = A + D)**: Festival and Pilgrimage — in-game celebration with special vendors/decorations/events AND journey to a sacred site with narrative encounters.
 - **Probe (R7-Q5 = C)**: A hidden truth — recontextualizing earlier events through a secret revealed during the game.
+
+
+## Round 8: Economy and progression (2026-12-02, canonVersion: 8) [LOCKED]
+- **Economy source (R8-Q1 = C)**: Both resource nodes AND battle rewards (earned-currency only). No real-money purchases, ads, or real-clock timers. Currency from battle rewards and surface resource nodes scattered across regions.
+- **Progression sinks (R8-Q2 = A, B)**: Creature summoning (each summon costs currency) + creature development (leveling grants stats, ascending grants new abilities). Equipment & items are handled through the breeding system and world progression, not separate item shops.
+- **Leveling & XP (R8-Q3 = C)**: Both battle AND exploration XP. Creatures gain XP from participating in battles and from discovering regions, finding secrets, and completing objectives. Different activities grant different amounts of XP.
+- **Economy pacing (R8-Q4 = D)**: Custom pacing via difficulty settings. Easy mode: first Epic within ~6h, Legendary within ~24h. Normal mode: first Epic within ~2h, Legendary within ~12h. Hard mode: first Epic within ~1h, Legendary within ~6h. All within the sim:gacha 1M-pull verification tolerance of ±0.15%.
+- **Economy moral probe (R8-Q5 = D)**: Refuse and leave the village — the village's fate is not the player's responsibility; move to another region. Confrontational transparency: player choices have consequences, but currency is always re-earnable through gameplay.
