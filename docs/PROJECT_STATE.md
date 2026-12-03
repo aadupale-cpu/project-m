@@ -1,6 +1,6 @@
 # Project State
 
-- Phase: 2 (complete — ported to **Godot 4.7.2 Mono (.NET 10 / C#)**; 9-class / 54-archetype / Rare-Shiny expansion verified; canon Rounds 1–7 locked; ready for Phase 3 Summoning on Godot 4)
+- Phase: 3 (complete — ported to **Godot 4.7.2 Mono (.NET 10 / C#)**; 9-class / 54-archetype / Rare-Shiny expansion verified; canon Rounds 1–8 locked; ready for Phase 4 Open World MVP on Godot 4)
 - canonVersion: 8
 - Last session: 2026-12-02
 - Portrait mode: Android phone first layout (portrait orientation, 1080×1920 safe area, touch targets ≥48dp)

@@ -62,3 +62,11 @@ One Canon Card per locked round, with the round number, date, and canonVersion.
 - **Leveling & XP (R8-Q3 = C)**: Both battle AND exploration XP. Creatures gain XP from participating in battles and from discovering regions, finding secrets, and completing objectives. Different activities grant different amounts of XP.
 - **Economy pacing (R8-Q4 = D)**: Custom pacing via difficulty settings. Easy mode: first Epic within ~6h, Legendary within ~24h. Normal mode: first Epic within ~2h, Legendary within ~12h. Hard mode: first Epic within ~1h, Legendary within ~6h. All within the sim:gacha 1M-pull verification tolerance of ±0.15%.
 - **Economy moral probe (R8-Q5 = D)**: Refuse and leave the village — the village's fate is not the player's responsibility; move to another region. Confrontational transparency: player choices have consequences, but currency is always re-earnable through gameplay.
+
+
+## Round 9: Chapters and set pieces (2026-12-02, canonVersion: 10) [LOCKED]
+- **Chapter count (R9-Q1 = C)**: 12 chapters — expansive narrative with many bosses and set pieces.
+- **Final boss style (R9-Q2 = D)**: Moral dilemma — choices during battle that determine the ending (friend/foe).
+- **Twists (R9-Q3 = C)**: Multiple smaller reveals — several minor twists throughout the final chapters recontextualizing the Taint, the Shrines, and the protagonist's origin.
+- **Set pieces (R9-Q4 = A + D)**: Festival and Pilgrimage — end-game celebration with special vendors/leaderboards AND final journey to a sacred site with narrative encounters and moral choices.
+- **Probe (R5-Q5 = D + messiah)**: A test from the Messiah — the Taint was always meant to filter the weak from the strong; the protagonist's survival proves worthiness; the trial originates from the Messiah entity.
