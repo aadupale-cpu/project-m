@@ -3,8 +3,7 @@
 - Phase: 3 (complete — ported to **Godot 4.7.2 Mono (.NET 10 / C#)**; 9-class / 54-archetype / Rare-Shiny expansion verified; canon Rounds 1–8 locked; ready for Phase 4 Open World MVP on Godot 4)
 - canonVersion: 8
 - Last session: 2026-12-02
-- Portrait mode: Android phone first layout (portrait orientation, 1080×1920 safe area, touch targets ≥48dp)
-- UI scaling: Viewport {2:1} isometric diorama scaled to portrait safe area; HUD elements repositioned for vertical play
+- Portrait mode: Android phone first layout (portrait orientation, 1080×1920 safe area, touch targets ≥48dp); Online mode optional for LAN/local features; UI scaling: Viewport {2:1} isometric diorama scaled to portrait safe area; HUD elements repositioned for vertical play
 
 ## Done
 - **Ported Project Menagerie to Godot 4.7.2 Mono (.NET 10 / C#)** in `godot/` (user-approved stack switch; legacy Phase 0–2 Phaser 3 Web PWA remains intact in `src/` as reference archive):
