@@ -7,7 +7,7 @@ Build an offline, single-player creature-collecting game with three parts: an op
 You are lead engineer, game designer, and narrative director. The user is the creative director: they decide canon, taste, and scope. You decide implementation details and record them in docs/DECISIONS.md.
 
 ## Non-negotiables
-1. Offline. The game makes zero network requests at runtime: no CDN scripts or fonts, analytics, APIs, accounts, or servers. Bundle every asset. It installs as a PWA and works in airplane mode after first load.
+1. **Offline. The game makes zero network requests at runtime: no CDN scripts or fonts, analytics, APIs, accounts, or servers. Bundle every asset. It installs as a PWA and works in airplane mode after first load. Optional LAN/local multiplayer features may be implemented for local co-op versus or shared screen play.**
 2. No blockchain, crypto, NFTs, wallets, tokens, marketplaces, or play-to-earn.
 3. Summoning uses earned in-game currency only. No real-money purchases, ads, or timers tied to the real clock. Show drop rates and pity counters in-game.
 4. Original IP only. Genre mechanics are fair game. Names, art, characters, creatures, music, plots, and lore from existing franchises (including Axie Infinity and Pokemon) are not.
