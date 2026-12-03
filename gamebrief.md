@@ -20,53 +20,8 @@ git clone https://github.com/aadupale-cpu/project-m.git
 cd project-m
 ```
 
-#### Build & Verify Godot 4.7.2 C# Project (100% Offline)
-> On a new machine, run `dotnet restore godot/ProjectMenagerie.csproj` once with `godot/nuget.config` pointing to your local Godot `GodotSharp/Tools/nupkgs` folder (update the path in `godot/nuget.config` if Godot is installed somewhere other than `C:\Godot\Godot_v4.7.2-stable_mono_win64\`).
-```powershell
-# Optional offline sandbox env vars (prevents writing outside repo):
-$env:DOTNET_CLI_HOME = "$PWD\godot\.godot\dotnet"
-$env:APPDATA = "$PWD\godot\.godot\appdata"
-$env:LOCALAPPDATA = "$PWD\godot\.godot\localappdata"
-$env:NUGET_PACKAGES = "$PWD\godot\.godot\nuget"
-$env:DOTNET_SKIP_FIRST_TIME_EXPERIENCE = "1"
-
-# 1. Build Godot C# assembly (expected: 0 Warnings, 0 Errors)
-dotnet build godot\ProjectMenagerie.csproj -c Debug
-
-# 2. Run pure C# unit tests + 10,000-battle balance sim + 1,000-cross Mendelian breeding test
-dotnet run --project godot\Tests\MenagerieTests.csproj -c Release
-
-# 3. Import Godot PNG assets (first time on a new device)
-Godot_v4.7.2-stable_mono_win64_console.exe --headless --path godot --import
-
-# 4. Run full headless verification (23 bodies + 216 parts + 36 pure presets + 1,000-cross breeding)
-Godot_v4.7.2-stable_mono_win64_console.exe --headless --path godot res://Scenes/creatures/RigOrbitVerification.tscn
-
-# 5. Launch the live game (Title Screen -> 3v3 Battle Arena OR 3D Creature Lab & Breeding)
-Godot_v4.7.2-stable_mono_win64.exe --path godot
-
-# 6. Or launch directly into the Interactive 3D Creature Lab & Breeding Sandbox
-Godot_v4.7.2-stable_mono_win64.exe --path godot res://Scenes/CreatureLab.tscn
-```
-
-#### Headless/Remote Screenshot Capture (Creature Lab)
-```powershell
-Godot_v4.7.2-stable_mono_win64_console.exe --path godot res://Scenes/CreatureLab.tscn -- --capture-dir=./preview_shots
-```
-Renders 3 live Vulkan Forward+ PNGs (`lab_01_pure01_iso.png`, `lab_02_pure07_side.png`, `lab_03_bred_offspring.png`) and exits automatically.
-
-#### Regenerate Modular Assets / Presets (if needed)
-```bash
-node tools/generate-godot-parts.mjs    # 23 unique bodies + 216 unique parts + 239 .tres (MD5 + silhouette checked)
-node tools/generate-godot-presets.mjs  # **54** homozygous pure_01..pure_54.tres covering all 23 bodies
-```
-
----
-
-## 2. Mission & Non-Negotiables (`AGENTS.md`)
-
-1. **100% Offline**: Zero network requests at runtime (no CDN scripts/fonts, analytics, APIs, accounts, or servers). Every asset and NuGet package is bundled locally.
-2. **Zero Blockchain / Crypto / Monetization**: No crypto, NFTs, wallets, tokens, marketplaces, play-to-earn, real-money purchases, ads, or real-clock timers.
+4. **Online connectivity (optional)**: The game can be played offline, but optional LAN/local multiplayer features may be implemented for local co-op versus or shared screen play. Online features, if any, would be opt-in and clearly marked.
+5. **Zero Blockchain / Crypto / Monetization**: No crypto, NFTs, wallets, tokens, marketplaces, play-to-earn, real-money purchases, ads, or real-clock timers.
 3. **Earned-Currency Summoning Only**: Drop rates, pity counters, pool contents, and last 200 pulls must be shown in-game. Confirm before spending; no auto-spend.
 4. **100% Original IP**: Genre mechanics are fair game; names, art, characters, creatures, music, plots, and lore from existing franchises are strictly prohibited (including in code, JSON manifests, and image-gen prompts).
 5. **Pure Deterministic Core**: All simulation logic lives in pure C# (`godot/Core/`) with seeded `RngStream` — zero `Godot` imports, zero `System.Random`, zero `DateTime.Now`.
