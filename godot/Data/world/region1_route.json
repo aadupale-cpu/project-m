@@ -1,0 +1,41 @@
+{
+  "id": "region1_route",
+  "name": "Mist Shrouds Ridge",
+  "regionName": "Mist Shrouds (Region 1)",
+  "width": 20,
+  "height": 14,
+  "rows": [
+    "####################",
+    "#........P.........#",
+    "#....rrrr,rrrr.....#",
+    "#....r##r,r##r.....#",
+    "#....rrrr,rrrr..N..#",
+    "#..ggg...,...ggg...#",
+    "#..ggg...,...ggg...#",
+    "#P,,,,,,,,,,,,,,,..#",
+    "#....ggg...,...ggg.#",
+    "#....ggg...,...ggg.#",
+    "#..N.......,.......#",
+    "#...~~~......~~~...#",
+    "#..................#",
+    "####################"
+  ],
+  "spawnX": 2,
+  "spawnY": 7,
+  "portals": [
+    { "x": 1, "y": 7, "targetMap": "region1_caravan", "targetX": 13, "targetY": 6, "label": "West to Caravan Sanctuary" },
+    { "x": 9, "y": 1, "targetMap": "region1_trial", "targetX": 6, "targetY": 9, "label": "North to Excised Sector Vault" }
+  ],
+  "npcs": [],
+  "shrines": [],
+  "resourceNodes": [
+    { "id": "ridge_ruin_cache", "x": 16, "y": 4, "currency": "coins", "amount": 50 },
+    { "id": "ridge_sigil_cache", "x": 3, "y": 10, "currency": "sigils", "amount": 3 }
+  ],
+  "wildSpawns": [
+    { "uid": "wild_bloom_1", "frameId": "frame_bloom", "level": 2, "rarity": "common", "temperament": "wander", "x": 4, "y": 5 },
+    { "uid": "wild_gale_1", "frameId": "frame_gale", "level": 3, "rarity": "common", "temperament": "flee", "x": 14, "y": 6 },
+    { "uid": "wild_stone_1", "frameId": "frame_stone", "level": 4, "rarity": "uncommon", "temperament": "ambush", "x": 6, "y": 8 },
+    { "uid": "wild_tide_1", "frameId": "frame_tide", "level": 3, "rarity": "common", "temperament": "wander", "x": 16, "y": 9 }
+  ]
+}

@@ -15,7 +15,7 @@ public partial class CreatureRegistry : Node
 {
     public static CreatureRegistry? Instance { get; private set; }
 
-    [Export] public bool PreferPixelStyle { get; set; } = true;
+    [Export] public bool PreferPixelStyle { get; set; } = false;
 
     private static readonly (PartData.PartSlot Slot, string Folder)[] SlotFolders =
     {

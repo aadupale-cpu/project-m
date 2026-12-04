@@ -70,3 +70,11 @@ One Canon Card per locked round, with the round number, date, and canonVersion.
 - **Twists (R9-Q3 = C)**: Multiple smaller reveals — several minor twists throughout the final chapters recontextualizing the Taint, the Shrines, and the protagonist's origin.
 - **Set pieces (R9-Q4 = A + D)**: Festival and Pilgrimage — end-game celebration with special vendors/leaderboards AND final journey to a sacred site with narrative encounters and moral choices.
 - **Probe (R5-Q5 = D + messiah)**: A test from the Messiah — the Taint was always meant to filter the weak from the strong; the protagonist's survival proves worthiness; the trial originates from the Messiah entity.
+
+
+## Round 10: Identity and polish (2026-12-04, canonVersion: 11) [LOCKED]
+- **Title (R10-Q1 = F)**: **Liela** (replaces codename `Project Menagerie`).
+- **Logo & UI motif (R10-Q2 = A)**: Sunlit porcelain & brass reliquary frames with subtle hairline cracks and gold suture accents.
+- **Audio direction (R10-Q3 = D)**: Sparse ambient soundscapes in regions (wind, drips, heartbeat); synthesized music reserved strictly for bosses and cutscenes.
+- **Languages & release (R10-Q4 = B + F)**: **English (`en`) + Filipino (`fil`)**; Windows desktop + Android portrait APK (Godot 4.7.2 Mono).
+- **Probe (R10-Q5 = D)**: Creature/vessel name (**Liela**) — centers the once-human war-homunculi and the human soul visible in their eyes as the emotional heart of the brand.

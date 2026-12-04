@@ -1,0 +1,84 @@
+{
+  "canonVersion": 10,
+  "levelCap": 40,
+  "xpCurve": {
+    "baseXp": 60,
+    "perLevel": 35,
+    "overLevelPenaltyPerDiff": 0.15,
+    "minXpMult": 0.25
+  },
+  "xpRewards": {
+    "wildBattle": 45,
+    "bossBattle": 140,
+    "harvestNode": 15
+  },
+  "fusion": {
+    "coinCost": 60,
+    "essenceCost": 25,
+    "maxFusionsPerParent": 5,
+    "parentAWeight": 0.45,
+    "parentBWeight": 0.45,
+    "mutationWeight": 0.10,
+    "hatchSteps": 20
+  },
+  "releaseEssenceByRarity": {
+    "common": 10,
+    "uncommon": 20,
+    "rare": 40,
+    "epic": 80,
+    "legendary": 150
+  },
+  "campRest": {
+    "sigilsPerDay": 1,
+    "minutesPerStep": 5,
+    "minutesPerDay": 1440,
+    "morningMinute": 480
+  },
+  "sigilFragmentsPerSigil": 5,
+  "wildBattleFragments": 1,
+  "shopItems": [
+    {
+      "id": "bait_basic",
+      "name": "Marrow Bait [PLACEHOLDER]",
+      "currency": "coins",
+      "cost": 10,
+      "rewardKind": "item",
+      "rewardId": "bait_basic",
+      "rewardAmount": 1
+    },
+    {
+      "id": "bait_prime",
+      "name": "Porcelain Bait [PLACEHOLDER]",
+      "currency": "coins",
+      "cost": 25,
+      "rewardKind": "item",
+      "rewardId": "bait_prime",
+      "rewardAmount": 1
+    },
+    {
+      "id": "essence_bundle",
+      "name": "Vital Essence Vial [PLACEHOLDER]",
+      "currency": "coins",
+      "cost": 40,
+      "rewardKind": "essence",
+      "rewardId": "essence",
+      "rewardAmount": 20
+    },
+    {
+      "id": "sigil_echo_exchange",
+      "name": "Echo-to-Sigil Exchange [PLACEHOLDER]",
+      "currency": "echo",
+      "cost": 100,
+      "rewardKind": "sigils",
+      "rewardId": "sigils",
+      "rewardAmount": 1
+    }
+  ],
+  "simTargets": {
+    "earlySigilsPerHourMin": 6.0,
+    "earlySigilsPerHourMax": 8.0,
+    "firstEpicMaxHours": 2.0,
+    "firstLegendaryMaxHours": 15.0,
+    "ch1BotMaxMinutes": 30.0
+  }
+}

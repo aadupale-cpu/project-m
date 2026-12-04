@@ -12,9 +12,11 @@ namespace ProjectMenagerie.Game;
 public partial class MainController : Node
 {
     private ContentRegistry _reg = null!;
+    private SummonCatalog _summonCatalog = null!;
     private SaveFile _save = null!;
     private BiopunkDioramaArena _arena = null!;
     private Node3D _unitsRoot = null!;
+    private SummonPanelController _summonPanel = null!;
 
     private readonly Dictionary<string, ModularCreatureRig3D> _rigs = new();
     private readonly List<string> _selectedFrames = new();
@@ -62,6 +64,7 @@ public partial class MainController : Node
     {
         string dataDir = ProjectSettings.GlobalizePath("res://Data");
         _reg = ContentRegistry.LoadFromDirectory(dataDir);
+        _summonCatalog = SummonEngine.LoadCatalog(System.IO.Path.Combine(dataDir, "summon.json"));
         LoadOrCreateSave();
 
         _arena = new BiopunkDioramaArena { ReducedMotion = _save.Settings.ReducedMotion };
@@ -75,21 +78,12 @@ public partial class MainController : Node
 
     private void LoadOrCreateSave()
     {
-        string path = "user://slot_0.json";
-        if (Godot.FileAccess.FileExists(path))
-        {
-            using var f = Godot.FileAccess.Open(path, Godot.FileAccess.ModeFlags.Read);
-            SaveFile? parsed = f != null ? SaveSystem.ParseEnvelope(f.GetAsText()) : null;
-            if (parsed != null) { _save = parsed; return; }
-        }
-        _save = SaveSystem.CreateEmptySave((long)Time.GetUnixTimeFromSystem());
-        PersistSave();
+        _save = SaveSlotManager.LoadOrCreate(SaveSlotManager.ActiveSlotId);
     }
 
     private void PersistSave()
     {
-        using var f = Godot.FileAccess.Open("user://slot_0.json", Godot.FileAccess.ModeFlags.Write);
-        f?.StoreString(SaveSystem.SerializeEnvelope(_save));
+        SaveSlotManager.SaveActiveAndAuto(_save);
     }
 
     private void BuildUi()
@@ -102,6 +96,9 @@ public partial class MainController : Node
         BuildBattleHudUi(canvas);
         BuildResultUi(canvas);
         BuildSettingsUi(canvas);
+        _summonPanel = new SummonPanelController { Name = "SummonPanel" };
+        _summonPanel.Initialize(_save, _summonCatalog, _reg, PersistSave);
+        canvas.AddChild(_summonPanel);
     }
 
     private void BuildTitleUi(CanvasLayer canvas)
@@ -119,8 +116,12 @@ public partial class MainController : Node
 
         Button playBtn = UiHelper.MakeButton(_reg.GetString("title.battleArena"), new Color("2e6f56"), new Color("8de0a8"), 17);
         playBtn.Pressed += () => OpenTeamSelect();
+        Button worldBtn = UiHelper.MakeButton("Open World (Region 1)", new Color("255a66"), new Color("7dd3fc"), 17);
+        worldBtn.Pressed += () => GetTree().ChangeSceneToFile("res://Scenes/World.tscn");
         Button labBtn = UiHelper.MakeButton("3D Creature Lab & Breeding", new Color("5a4424"), new Color("f5cf73"), 16);
         labBtn.Pressed += () => GetTree().ChangeSceneToFile("res://Scenes/CreatureLab.tscn");
+        Button summonBtn = UiHelper.MakeButton("Summoning Shrines & Codex", new Color("3c2f5c"), new Color("c084fc"), 16);
+        summonBtn.Pressed += () => _summonPanel.OpenPanel();
         Button modeBtn = UiHelper.MakeButton("Visual: 4-Pose HD Sheet", new Color("384359"), new Color("8ba7d9"));
         modeBtn.Pressed += () =>
         {
@@ -131,7 +132,7 @@ public partial class MainController : Node
         Button setBtn = UiHelper.MakeButton(_reg.GetString("title.settings"), new Color("2d313d"), new Color("7e879c"));
         setBtn.Pressed += () => _settingsPanel.Visible = true;
 
-        col.AddChild(title); col.AddChild(sub); col.AddChild(playBtn); col.AddChild(labBtn); col.AddChild(modeBtn); col.AddChild(setBtn);
+        col.AddChild(title); col.AddChild(sub); col.AddChild(playBtn); col.AddChild(worldBtn); col.AddChild(labBtn); col.AddChild(summonBtn); col.AddChild(modeBtn); col.AddChild(setBtn);
         box.AddChild(col);
         canvas.AddChild(box);
         _titlePanel = box;
@@ -519,9 +520,16 @@ public partial class MainController : Node
         {
             bool won = next.Winner == "player";
             _save.Counters[won ? "wins" : "losses"] = _save.Counters.GetValueOrDefault(won ? "wins" : "losses", 0) + 1;
+            if (won)
+            {
+                _save.Currencies.Coins += 25;
+                _save.Currencies.Sigils += 2;
+            }
             PersistSave();
             _resultTitleLbl.Text = _reg.GetString(won ? "result.victory" : "result.defeat");
-            _resultSummaryLbl.Text = $"Resolved in {next.Round} rounds ({_aiTier} AI).";
+            _resultSummaryLbl.Text = won
+                ? $"Resolved in {next.Round} rounds ({_aiTier} AI). Earned +25 Coins, +2 Sigils!"
+                : $"Resolved in {next.Round} rounds ({_aiTier} AI).";
             _resultPanel.Visible = true;
         }
     }

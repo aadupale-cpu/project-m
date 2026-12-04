@@ -1,7 +1,6 @@
-[gd_resource type="Resource" script_class="BodyData" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="BodyData" load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Resources/BodyData.cs" id="1_script"]
-[ext_resource type="Texture2D" path="res://Assets/bodies/body_06.png" id="2_tex"]
 [ext_resource type="Script" path="res://Scripts/Resources/SocketTransformData.cs" id="3_sock"]
 
 [sub_resource type="Resource" id="Socket_0"]
@@ -49,7 +48,6 @@ BaseRenderPriority = -1
 [resource]
 script = ExtResource("1_script")
 BodyId = "body_06"
-BodyTexture = ExtResource("2_tex")
 BodyScale = Vector3(1.16, 1.005, 1)
 SocketTransforms = {
 0: SubResource("Socket_0"),

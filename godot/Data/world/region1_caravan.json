@@ -1,0 +1,69 @@
+{
+  "id": "region1_caravan",
+  "name": "Caravan Sanctuary",
+  "regionName": "Mist Shrouds (Region 1)",
+  "width": 16,
+  "height": 12,
+  "rows": [
+    "################",
+    "#..S...........#",
+    "#..............#",
+    "#....,,,,,.....#",
+    "#...,.....,....#",
+    "#...,..N..,....#",
+    "#...,,,,,,,...P#",
+    "#.....,........#",
+    "#.....,........#",
+    "#..~~.....~~...#",
+    "#..............#",
+    "################"
+  ],
+  "spawnX": 4,
+  "spawnY": 6,
+  "portals": [
+    { "x": 14, "y": 6, "targetMap": "region1_route", "targetX": 2, "targetY": 7, "label": "East to Mist Shrouds Ridge" }
+  ],
+  "npcs": [
+    {
+      "id": "npc_scholar_healer",
+      "name": "The Scholar-Healer [PLACEHOLDER]",
+      "role": "scholar-healer",
+      "x": 5,
+      "y": 3,
+      "greeting": "These vessels were human once. Every suture tells where the Guild cut corners.",
+      "choices": [
+        { "text": "Demand the truth about the first conversions.", "flagKey": "truth_demanded_r1", "reply": "Then look past the porcelain shell—the eyes never forget." },
+        { "text": "Just patch my squad and keep moving.", "flagKey": "pragmatic_r1", "reply": "Understood. Keep your Sigils ready for the shrine." }
+      ]
+    },
+    {
+      "id": "npc_trickster",
+      "name": "The Trickster [PLACEHOLDER]",
+      "role": "trickster",
+      "x": 6,
+      "y": 7,
+      "greeting": "Warden patrols stay clear of the mist ridge. Good salvage out east—if you watch the ambushers.",
+      "choices": [
+        { "text": "Share the patrol routes.", "flagKey": "trickster_tip_r1", "reply": "Marked the 3337 concrete ruin on your ridge path. Watch your step." }
+      ]
+    },
+    {
+      "id": "npc_scavenger_trader",
+      "name": "Scavenger Trader [PLACEHOLDER]",
+      "role": "trader",
+      "x": 11,
+      "y": 8,
+      "greeting": "Guild keeps the surface clean. Down here, we trade Echo-marrow and survive.",
+      "choices": [
+        { "text": "Warn them about Echo-Scholars.", "flagKey": "exposed_scholars_r1", "reply": "If the Scholars are sniffing the ridge vault, we lock the wagons." }
+      ]
+    }
+  ],
+  "shrines": [
+    { "id": "shrine_caravan", "name": "Caravan Memory Shrine", "bannerId": "starter", "x": 3, "y": 1 }
+  ],
+  "resourceNodes": [
+    { "id": "caravan_cache", "x": 7, "y": 5, "currency": "sigils", "amount": 5 }
+  ],
+  "wildSpawns": []
+}

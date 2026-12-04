@@ -1,0 +1,139 @@
+{
+  "id": "region7_sunken",
+  "name": "Drowned 3337 Metro [PLACEHOLDER]",
+  "regionName": "Drowned 3337 Metro [PLACEHOLDER]",
+  "width": 16,
+  "height": 12,
+  "rows": [
+    "################",
+    "#..S........B..#",
+    "#..............#",
+    "#....,,,,,.....#",
+    "#...,.....,....#",
+    "#...,..N..,....#",
+    "#...,,,,,,,...P#",
+    "#.....,........#",
+    "#.....,........#",
+    "#..~~.....~~...#",
+    "#..............#",
+    "################"
+  ],
+  "spawnX": 4,
+  "spawnY": 6,
+  "portals": [
+    {
+      "x": 14,
+      "y": 6,
+      "targetMap": "region1_caravan",
+      "targetX": 4,
+      "targetY": 6,
+      "label": "Return to Caravan Sanctuary"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "npc_r7_diver",
+      "name": "Sunken City Contact 1 [PLACEHOLDER]",
+      "role": "contact",
+      "x": 5,
+      "y": 3,
+      "greeting": "Surviving Sunken City means watching every suture and shrine.",
+      "choices": [
+        {
+          "text": "Log regional intel.",
+          "flagKey": "flag_npc_r7_diver_talked",
+          "reply": "Marked the local Taint pocket and secret cache on your route."
+        }
+      ]
+    },
+    {
+      "id": "npc_r7_chronist",
+      "name": "Sunken City Contact 2 [PLACEHOLDER]",
+      "role": "contact",
+      "x": 6,
+      "y": 7,
+      "greeting": "Surviving Sunken City means watching every suture and shrine.",
+      "choices": [
+        {
+          "text": "Log regional intel.",
+          "flagKey": "flag_npc_r7_chronist_talked",
+          "reply": "Marked the local Taint pocket and secret cache on your route."
+        }
+      ]
+    },
+    {
+      "id": "npc_r7_smuggler",
+      "name": "Sunken City Contact 3 [PLACEHOLDER]",
+      "role": "contact",
+      "x": 11,
+      "y": 8,
+      "greeting": "Surviving Sunken City means watching every suture and shrine.",
+      "choices": [
+        {
+          "text": "Log regional intel.",
+          "flagKey": "flag_npc_r7_smuggler_talked",
+          "reply": "Marked the local Taint pocket and secret cache on your route."
+        }
+      ]
+    }
+  ],
+  "shrines": [
+    {
+      "id": "shrine_region7",
+      "name": "Sunken City Shrine",
+      "bannerId": "part",
+      "x": 3,
+      "y": 1
+    }
+  ],
+  "resourceNodes": [
+    {
+      "id": "secret_r7_turnstile",
+      "x": 7,
+      "y": 5,
+      "currency": "sigils",
+      "amount": 2
+    },
+    {
+      "id": "secret_r7_archive",
+      "x": 12,
+      "y": 9,
+      "currency": "coins",
+      "amount": 50
+    }
+  ],
+  "wildSpawns": [
+    {
+      "uid": "region7_w1",
+      "frameId": "frame_tide_2",
+      "level": 28,
+      "rarity": "common",
+      "temperament": "wander",
+      "x": 9,
+      "y": 4
+    },
+    {
+      "uid": "region7_w2",
+      "frameId": "frame_tide",
+      "level": 29,
+      "rarity": "uncommon",
+      "temperament": "ambush",
+      "x": 10,
+      "y": 7
+    }
+  ],
+  "trialBoss": {
+    "id": "boss_r7_abyssal_choir",
+    "name": "Sunken City Titan Squad [PLACEHOLDER]",
+    "x": 12,
+    "y": 1,
+    "frameIds": [
+      "frame_tide_2",
+      "frame_tide",
+      "frame_umbra"
+    ],
+    "rewardCoins": 225,
+    "rewardSigils": 3,
+    "clearFlag": "trial_7_cleared"
+  }
+}

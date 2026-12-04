@@ -1,7 +1,6 @@
-[gd_resource type="Resource" script_class="PartData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="PartData" load_steps=2 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Resources/PartData.cs" id="1_script"]
-[ext_resource type="Texture2D" path="res://Assets/parts/mouth/mouth_c02_v05.png" id="2_tex"]
 
 [resource]
 script = ExtResource("1_script")
@@ -9,7 +8,6 @@ PartId = "mouth_c02_v05"
 Slot = 2
 OriginClass = "Class_02"
 SetIndex = 5
-PartTexture = ExtResource("2_tex")
 PivotOffset = Vector3(0, 0.006, 0.002)
 RenderPriorityOffset = 0
 InheritClassPalette = true

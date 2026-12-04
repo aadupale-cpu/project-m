@@ -1,0 +1,139 @@
+{
+  "id": "region3_tundra",
+  "name": "Rime-Locked Viaduct [PLACEHOLDER]",
+  "regionName": "Rime-Locked Viaduct [PLACEHOLDER]",
+  "width": 16,
+  "height": 12,
+  "rows": [
+    "################",
+    "#..S........B..#",
+    "#..............#",
+    "#....,,,,,.....#",
+    "#...,.....,....#",
+    "#...,..N..,....#",
+    "#...,,,,,,,...P#",
+    "#.....,........#",
+    "#.....,........#",
+    "#..~~.....~~...#",
+    "#..............#",
+    "################"
+  ],
+  "spawnX": 4,
+  "spawnY": 6,
+  "portals": [
+    {
+      "x": 14,
+      "y": 6,
+      "targetMap": "region1_caravan",
+      "targetX": 4,
+      "targetY": 6,
+      "label": "Return to Caravan Sanctuary"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "npc_r3_warden",
+      "name": "Tundra Contact 1 [PLACEHOLDER]",
+      "role": "contact",
+      "x": 5,
+      "y": 3,
+      "greeting": "Surviving Tundra means watching every suture and shrine.",
+      "choices": [
+        {
+          "text": "Log regional intel.",
+          "flagKey": "flag_npc_r3_warden_talked",
+          "reply": "Marked the local Taint pocket and secret cache on your route."
+        }
+      ]
+    },
+    {
+      "id": "npc_r3_archivist",
+      "name": "Tundra Contact 2 [PLACEHOLDER]",
+      "role": "contact",
+      "x": 6,
+      "y": 7,
+      "greeting": "Surviving Tundra means watching every suture and shrine.",
+      "choices": [
+        {
+          "text": "Log regional intel.",
+          "flagKey": "flag_npc_r3_archivist_talked",
+          "reply": "Marked the local Taint pocket and secret cache on your route."
+        }
+      ]
+    },
+    {
+      "id": "npc_r3_trapper",
+      "name": "Tundra Contact 3 [PLACEHOLDER]",
+      "role": "contact",
+      "x": 11,
+      "y": 8,
+      "greeting": "Surviving Tundra means watching every suture and shrine.",
+      "choices": [
+        {
+          "text": "Log regional intel.",
+          "flagKey": "flag_npc_r3_trapper_talked",
+          "reply": "Marked the local Taint pocket and secret cache on your route."
+        }
+      ]
+    }
+  ],
+  "shrines": [
+    {
+      "id": "shrine_region3",
+      "name": "Tundra Shrine",
+      "bannerId": "featured",
+      "x": 3,
+      "y": 1
+    }
+  ],
+  "resourceNodes": [
+    {
+      "id": "secret_r3_boiler",
+      "x": 7,
+      "y": 5,
+      "currency": "sigils",
+      "amount": 2
+    },
+    {
+      "id": "secret_r3_lullaby",
+      "x": 12,
+      "y": 9,
+      "currency": "coins",
+      "amount": 50
+    }
+  ],
+  "wildSpawns": [
+    {
+      "uid": "region3_w1",
+      "frameId": "frame_gale_2",
+      "level": 12,
+      "rarity": "common",
+      "temperament": "wander",
+      "x": 9,
+      "y": 4
+    },
+    {
+      "uid": "region3_w2",
+      "frameId": "frame_stone_2",
+      "level": 13,
+      "rarity": "uncommon",
+      "temperament": "ambush",
+      "x": 10,
+      "y": 7
+    }
+  ],
+  "trialBoss": {
+    "id": "boss_r3_frost_colossus",
+    "name": "Tundra Titan Squad [PLACEHOLDER]",
+    "x": 12,
+    "y": 1,
+    "frameIds": [
+      "frame_gale_2",
+      "frame_stone_2",
+      "frame_tide"
+    ],
+    "rewardCoins": 165,
+    "rewardSigils": 3,
+    "clearFlag": "trial_3_cleared"
+  }
+}

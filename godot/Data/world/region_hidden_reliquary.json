@@ -1,0 +1,139 @@
+{
+  "id": "region_hidden_reliquary",
+  "name": "Erased First-Conversion Vault [PLACEHOLDER]",
+  "regionName": "Erased First-Conversion Vault [PLACEHOLDER]",
+  "width": 16,
+  "height": 12,
+  "rows": [
+    "################",
+    "#..S........B..#",
+    "#..............#",
+    "#....,,,,,.....#",
+    "#...,.....,....#",
+    "#...,..N..,....#",
+    "#...,,,,,,,...P#",
+    "#.....,........#",
+    "#.....,........#",
+    "#..~~.....~~...#",
+    "#..............#",
+    "################"
+  ],
+  "spawnX": 4,
+  "spawnY": 6,
+  "portals": [
+    {
+      "x": 14,
+      "y": 6,
+      "targetMap": "region1_caravan",
+      "targetX": 4,
+      "targetY": 6,
+      "label": "Return to Caravan Sanctuary"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "npc_rh_echo",
+      "name": "Hidden Vault Contact 1 [PLACEHOLDER]",
+      "role": "contact",
+      "x": 5,
+      "y": 3,
+      "greeting": "Surviving Hidden Vault means watching every suture and shrine.",
+      "choices": [
+        {
+          "text": "Log regional intel.",
+          "flagKey": "flag_npc_rh_echo_talked",
+          "reply": "Marked the local Taint pocket and secret cache on your route."
+        }
+      ]
+    },
+    {
+      "id": "npc_rh_witness",
+      "name": "Hidden Vault Contact 2 [PLACEHOLDER]",
+      "role": "contact",
+      "x": 6,
+      "y": 7,
+      "greeting": "Surviving Hidden Vault means watching every suture and shrine.",
+      "choices": [
+        {
+          "text": "Log regional intel.",
+          "flagKey": "flag_npc_rh_witness_talked",
+          "reply": "Marked the local Taint pocket and secret cache on your route."
+        }
+      ]
+    },
+    {
+      "id": "npc_rh_scribe",
+      "name": "Hidden Vault Contact 3 [PLACEHOLDER]",
+      "role": "contact",
+      "x": 11,
+      "y": 8,
+      "greeting": "Surviving Hidden Vault means watching every suture and shrine.",
+      "choices": [
+        {
+          "text": "Log regional intel.",
+          "flagKey": "flag_npc_rh_scribe_talked",
+          "reply": "Marked the local Taint pocket and secret cache on your route."
+        }
+      ]
+    }
+  ],
+  "shrines": [
+    {
+      "id": "shrine_region_hidden",
+      "name": "Hidden Vault Shrine",
+      "bannerId": "featured",
+      "x": 3,
+      "y": 1
+    }
+  ],
+  "resourceNodes": [
+    {
+      "id": "secret_rh_core",
+      "x": 7,
+      "y": 5,
+      "currency": "sigils",
+      "amount": 2
+    },
+    {
+      "id": "secret_rh_codex",
+      "x": 12,
+      "y": 9,
+      "currency": "coins",
+      "amount": 50
+    }
+  ],
+  "wildSpawns": [
+    {
+      "uid": "region_hidden_w1",
+      "frameId": "frame_tide",
+      "level": 38,
+      "rarity": "common",
+      "temperament": "wander",
+      "x": 9,
+      "y": 4
+    },
+    {
+      "uid": "region_hidden_w2",
+      "frameId": "frame_ember",
+      "level": 39,
+      "rarity": "uncommon",
+      "temperament": "ambush",
+      "x": 10,
+      "y": 7
+    }
+  ],
+  "trialBoss": {
+    "id": "boss_rh_first_splinter",
+    "name": "Hidden Vault Titan Squad [PLACEHOLDER]",
+    "x": 12,
+    "y": 1,
+    "frameIds": [
+      "frame_tide",
+      "frame_ember",
+      "frame_bloom"
+    ],
+    "rewardCoins": 270,
+    "rewardSigils": 3,
+    "clearFlag": "trial_hidden_cleared"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "canonVersion": 10,
+  "quests": [
+    {
+      "id": "ch1_erased_sector",
+      "chapter": 1,
+      "titleKey": "quest.ch1.title",
+      "summaryKey": "quest.ch1.summary",
+      "requiresFlags": [],
+      "completeFlag": "ch1_complete",
+      "rewardCoins": 80,
+      "rewardSigils": 3,
+      "steps": [
+        {
+          "id": "ch1_s1_briefing",
+          "objectiveKey": "quest.ch1.s1",
+          "requiredFlags": ["ch1_briefed"],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        },
+        {
+          "id": "ch1_s2_intel",
+          "objectiveKey": "quest.ch1.s2",
+          "requiredFlags": ["ch1_ridge_intel"],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        },
+        {
+          "id": "ch1_s3_salvage",
+          "objectiveKey": "quest.ch1.s3",
+          "requiredFlags": [],
+          "requiredCounters": { "ch1_ridge_actions": 1 },
+          "setFlagsOnComplete": [],
+          "rewardCoins": 0,
+          "rewardSigils": 1
+        },
+        {
+          "id": "ch1_s4_vault_boss",
+          "objectiveKey": "quest.ch1.s4",
+          "requiredFlags": ["trial_1_cleared", "ch1_dilemma_resolved"],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 0,
+          "rewardSigils": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "cutscenes": [
+    {
+      "id": "cs_ch1_opening",
+      "triggerFlag": "",
+      "seenFlag": "cs_ch1_opening_seen",
+      "beats": [
+        {
+          "speakerKey": "speaker.narrator",
+          "textKey": "cs.ch1.open.b1",
+          "musicCue": "ambient_catacomb_mist",
+          "cameraOffsetX": -1.5,
+          "cameraOffsetY": 1.2,
+          "cameraOffsetZ": -1.0,
+          "durationSec": 3.0
+        },
+        {
+          "speakerKey": "speaker.narrator",
+          "textKey": "cs.ch1.open.b2",
+          "musicCue": "ambient_catacomb_mist",
+          "cameraOffsetX": 0.0,
+          "cameraOffsetY": 0.5,
+          "cameraOffsetZ": 0.0,
+          "durationSec": 3.0
+        },
+        {
+          "speakerKey": "speaker.scholar",
+          "textKey": "cs.ch1.open.b3",
+          "musicCue": "theme_caravan_hearth",
+          "cameraOffsetX": 1.0,
+          "cameraOffsetY": 0.0,
+          "cameraOffsetZ": 0.5,
+          "durationSec": 3.0
+        }
+      ]
+    },
+    {
+      "id": "cs_ch1_climax",
+      "triggerFlag": "ch1_dilemma_resolved",
+      "seenFlag": "cs_ch1_climax_seen",
+      "beats": [
+        {
+          "speakerKey": "speaker.narrator",
+          "textKey": "cs.ch1.climax.b1",
+          "musicCue": "theme_splinter_omen",
+          "cameraOffsetX": 0.0,
+          "cameraOffsetY": 1.5,
+          "cameraOffsetZ": -1.5,
+          "durationSec": 3.5
+        },
+        {
+          "speakerKey": "speaker.rival",
+          "textKey": "cs.ch1.climax.b2",
+          "musicCue": "theme_splinter_omen",
+          "cameraOffsetX": 1.8,
+          "cameraOffsetY": 1.0,
+          "cameraOffsetZ": -0.5,
+          "durationSec": 3.5
+        },
+        {
+          "speakerKey": "speaker.narrator",
+          "textKey": "cs.ch1.climax.b3",
+          "musicCue": "theme_caravan_hearth",
+          "cameraOffsetX": 0.0,
+          "cameraOffsetY": 0.0,
+          "cameraOffsetZ": 0.0,
+          "durationSec": 3.0
+        }
+      ]
+    }
+  ]
+}

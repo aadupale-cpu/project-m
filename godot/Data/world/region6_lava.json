@@ -1,0 +1,139 @@
+{
+  "id": "region6_lava",
+  "name": "Fever-Slag Crucible [PLACEHOLDER]",
+  "regionName": "Fever-Slag Crucible [PLACEHOLDER]",
+  "width": 16,
+  "height": 12,
+  "rows": [
+    "################",
+    "#..S........B..#",
+    "#..............#",
+    "#....,,,,,.....#",
+    "#...,.....,....#",
+    "#...,..N..,....#",
+    "#...,,,,,,,...P#",
+    "#.....,........#",
+    "#.....,........#",
+    "#..~~.....~~...#",
+    "#..............#",
+    "################"
+  ],
+  "spawnX": 4,
+  "spawnY": 6,
+  "portals": [
+    {
+      "x": 14,
+      "y": 6,
+      "targetMap": "region1_caravan",
+      "targetX": 4,
+      "targetY": 6,
+      "label": "Return to Caravan Sanctuary"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "npc_r6_stoker",
+      "name": "Lava Flats Contact 1 [PLACEHOLDER]",
+      "role": "contact",
+      "x": 5,
+      "y": 3,
+      "greeting": "Surviving Lava Flats means watching every suture and shrine.",
+      "choices": [
+        {
+          "text": "Log regional intel.",
+          "flagKey": "flag_npc_r6_stoker_talked",
+          "reply": "Marked the local Taint pocket and secret cache on your route."
+        }
+      ]
+    },
+    {
+      "id": "npc_r6_deserter",
+      "name": "Lava Flats Contact 2 [PLACEHOLDER]",
+      "role": "contact",
+      "x": 6,
+      "y": 7,
+      "greeting": "Surviving Lava Flats means watching every suture and shrine.",
+      "choices": [
+        {
+          "text": "Log regional intel.",
+          "flagKey": "flag_npc_r6_deserter_talked",
+          "reply": "Marked the local Taint pocket and secret cache on your route."
+        }
+      ]
+    },
+    {
+      "id": "npc_r6_smith",
+      "name": "Lava Flats Contact 3 [PLACEHOLDER]",
+      "role": "contact",
+      "x": 11,
+      "y": 8,
+      "greeting": "Surviving Lava Flats means watching every suture and shrine.",
+      "choices": [
+        {
+          "text": "Log regional intel.",
+          "flagKey": "flag_npc_r6_smith_talked",
+          "reply": "Marked the local Taint pocket and secret cache on your route."
+        }
+      ]
+    }
+  ],
+  "shrines": [
+    {
+      "id": "shrine_region6",
+      "name": "Lava Flats Shrine",
+      "bannerId": "featured",
+      "x": 3,
+      "y": 1
+    }
+  ],
+  "resourceNodes": [
+    {
+      "id": "secret_r6_vat",
+      "x": 7,
+      "y": 5,
+      "currency": "sigils",
+      "amount": 2
+    },
+    {
+      "id": "secret_r6_edict",
+      "x": 12,
+      "y": 9,
+      "currency": "coins",
+      "amount": 50
+    }
+  ],
+  "wildSpawns": [
+    {
+      "uid": "region6_w1",
+      "frameId": "frame_ember_2",
+      "level": 24,
+      "rarity": "common",
+      "temperament": "wander",
+      "x": 9,
+      "y": 4
+    },
+    {
+      "uid": "region6_w2",
+      "frameId": "frame_ember",
+      "level": 25,
+      "rarity": "uncommon",
+      "temperament": "ambush",
+      "x": 10,
+      "y": 7
+    }
+  ],
+  "trialBoss": {
+    "id": "boss_r6_furnace_titan",
+    "name": "Lava Flats Titan Squad [PLACEHOLDER]",
+    "x": 12,
+    "y": 1,
+    "frameIds": [
+      "frame_ember_2",
+      "frame_ember",
+      "frame_stone"
+    ],
+    "rewardCoins": 210,
+    "rewardSigils": 3,
+    "clearFlag": "trial_6_cleared"
+  }
+}

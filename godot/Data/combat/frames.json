@@ -118,5 +118,125 @@
     "habitats": ["placeholder_front"],
     "loreKey": "lore.frame.frame_umbra",
     "placeholder": false
+  },
+  {
+    "id": "frame_tide_2",
+    "name": "Silt-Fawn [PLACEHOLDER]",
+    "class": "tide",
+    "rarityFloor": "uncommon",
+    "baseStats": { "hp": 145, "speed": 31, "power": 31, "guard": 29, "focus": 25 },
+    "growth": { "hp": 12, "speed": 2, "power": 2, "guard": 2, "focus": 2 },
+    "rig": "chibi_round_fin",
+    "partPools": {
+      "crest": ["part_tide_crest", "part_bloom_crest", "part_gale_crest"],
+      "eyes": ["part_tide_eyes", "part_bloom_eyes", "part_umbra_eyes"],
+      "maw": ["part_tide_maw", "part_bloom_maw", "part_stone_maw"],
+      "mantle": ["part_tide_mantle", "part_stone_mantle", "part_bloom_mantle"],
+      "limbs": ["part_tide_limbs", "part_gale_limbs", "part_ember_limbs"],
+      "tail": ["part_tide_tail", "part_bloom_tail", "part_gale_tail"]
+    },
+    "habitats": ["region2_oasis", "region7_sunken"],
+    "loreKey": "lore.frame.frame_tide_2",
+    "placeholder": true
+  },
+  {
+    "id": "frame_ember_2",
+    "name": "Cinder-Whelp [PLACEHOLDER]",
+    "class": "ember",
+    "rarityFloor": "uncommon",
+    "baseStats": { "hp": 140, "speed": 31, "power": 31, "guard": 26, "focus": 25 },
+    "growth": { "hp": 11, "speed": 2, "power": 3, "guard": 2, "focus": 2 },
+    "rig": "chibi_round_horn",
+    "partPools": {
+      "crest": ["part_ember_crest", "part_gale_crest", "part_umbra_crest"],
+      "eyes": ["part_ember_eyes", "part_umbra_eyes", "part_tide_eyes"],
+      "maw": ["part_ember_maw", "part_umbra_maw", "part_tide_maw"],
+      "mantle": ["part_ember_mantle", "part_tide_mantle", "part_gale_mantle"],
+      "limbs": ["part_ember_limbs", "part_stone_limbs", "part_umbra_limbs"],
+      "tail": ["part_ember_tail", "part_umbra_tail", "part_tide_tail"]
+    },
+    "habitats": ["region2_oasis", "region6_lava"],
+    "loreKey": "lore.frame.frame_ember_2",
+    "placeholder": true
+  },
+  {
+    "id": "frame_bloom_2",
+    "name": "Spore-Lamb [PLACEHOLDER]",
+    "class": "bloom",
+    "rarityFloor": "uncommon",
+    "baseStats": { "hp": 161, "speed": 31, "power": 33, "guard": 30, "focus": 24 },
+    "growth": { "hp": 13, "speed": 2, "power": 2, "guard": 2, "focus": 1 },
+    "rig": "chibi_plump_bud",
+    "partPools": {
+      "crest": ["part_bloom_crest", "part_tide_crest", "part_stone_crest"],
+      "eyes": ["part_bloom_eyes", "part_tide_eyes", "part_ember_eyes"],
+      "maw": ["part_bloom_maw", "part_tide_maw", "part_ember_maw"],
+      "mantle": ["part_bloom_mantle", "part_tide_mantle", "part_stone_mantle"],
+      "limbs": ["part_bloom_limbs", "part_tide_limbs", "part_stone_limbs"],
+      "tail": ["part_bloom_tail", "part_tide_tail", "part_ember_tail"]
+    },
+    "habitats": ["region4_swamp", "region5_fungal", "region8_jungle"],
+    "loreKey": "lore.frame.frame_bloom_2",
+    "placeholder": true
+  },
+  {
+    "id": "frame_gale_2",
+    "name": "Static-Kit [PLACEHOLDER]",
+    "class": "gale",
+    "rarityFloor": "uncommon",
+    "baseStats": { "hp": 136, "speed": 31, "power": 30, "guard": 25, "focus": 25 },
+    "growth": { "hp": 11, "speed": 3, "power": 2, "guard": 2, "focus": 2 },
+    "rig": "chibi_plump_wing",
+    "partPools": {
+      "crest": ["part_gale_crest", "part_ember_crest", "part_tide_crest"],
+      "eyes": ["part_gale_eyes", "part_ember_eyes", "part_bloom_eyes"],
+      "maw": ["part_gale_maw", "part_ember_maw", "part_umbra_maw"],
+      "mantle": ["part_gale_mantle", "part_ember_mantle", "part_umbra_mantle"],
+      "limbs": ["part_gale_limbs", "part_ember_limbs", "part_bloom_limbs"],
+      "tail": ["part_gale_tail", "part_ember_tail", "part_stone_tail"]
+    },
+    "habitats": ["region3_tundra", "region9_spire"],
+    "loreKey": "lore.frame.frame_gale_2",
+    "placeholder": true
+  },
+  {
+    "id": "frame_stone_2",
+    "name": "Chalk-Calf [PLACEHOLDER]",
+    "class": "stone",
+    "rarityFloor": "uncommon",
+    "baseStats": { "hp": 161, "speed": 30, "power": 36, "guard": 33, "focus": 24 },
+    "growth": { "hp": 13, "speed": 1, "power": 2, "guard": 3, "focus": 1 },
+    "rig": "chibi_cube_husk",
+    "partPools": {
+      "crest": ["part_stone_crest", "part_bloom_crest", "part_umbra_crest"],
+      "eyes": ["part_stone_eyes", "part_gale_eyes", "part_bloom_eyes"],
+      "maw": ["part_stone_maw", "part_bloom_maw", "part_umbra_maw"],
+      "mantle": ["part_stone_mantle", "part_bloom_mantle", "part_tide_mantle"],
+      "limbs": ["part_stone_limbs", "part_bloom_limbs", "part_ember_limbs"],
+      "tail": ["part_stone_tail", "part_bloom_tail", "part_umbra_tail"]
+    },
+    "habitats": ["region3_tundra", "region9_spire"],
+    "loreKey": "lore.frame.frame_stone_2",
+    "placeholder": true
+  },
+  {
+    "id": "frame_umbra_2",
+    "name": "Vesper-Wisp [PLACEHOLDER]",
+    "class": "umbra",
+    "rarityFloor": "uncommon",
+    "baseStats": { "hp": 141, "speed": 31, "power": 30, "guard": 26, "focus": 25 },
+    "growth": { "hp": 11, "speed": 2, "power": 3, "guard": 2, "focus": 2 },
+    "rig": "chibi_round_shroud",
+    "partPools": {
+      "crest": ["part_umbra_crest", "part_ember_crest", "part_stone_crest"],
+      "eyes": ["part_umbra_eyes", "part_tide_eyes", "part_stone_eyes"],
+      "maw": ["part_umbra_maw", "part_ember_maw", "part_gale_maw"],
+      "mantle": ["part_umbra_mantle", "part_ember_mantle", "part_gale_mantle"],
+      "limbs": ["part_umbra_limbs", "part_gale_limbs", "part_tide_limbs"],
+      "tail": ["part_umbra_tail", "part_stone_tail", "part_gale_tail"]
+    },
+    "habitats": ["region5_fungal", "region_hidden_reliquary"],
+    "loreKey": "lore.frame.frame_umbra_2",
+    "placeholder": true
   }
 ]

@@ -1,0 +1,44 @@
+{
+  "id": "region1_trial",
+  "name": "Excised Sector Vault (Trial 1)",
+  "regionName": "Mist Shrouds (Region 1)",
+  "width": 14,
+  "height": 12,
+  "rows": [
+    "##############",
+    "#............#",
+    "#.....BB.....#",
+    "#.....,,.....#",
+    "#..rr.,,..rr.#",
+    "#..rr.,,..rr.#",
+    "#.....,,.....#",
+    "#..N..,,..S..#",
+    "#.....,,.....#",
+    "#.....,,.....#",
+    "#.....P......#",
+    "##############"
+  ],
+  "spawnX": 6,
+  "spawnY": 9,
+  "portals": [
+    { "x": 6, "y": 10, "targetMap": "region1_route", "targetX": 9, "targetY": 2, "label": "South to Mist Shrouds Ridge" }
+  ],
+  "npcs": [],
+  "shrines": [
+    { "id": "shrine_trial_vault", "name": "Vault Ley-Line Shrine", "bannerId": "featured", "x": 10, "y": 7 }
+  ],
+  "resourceNodes": [
+    { "id": "trial_marrow_cache", "x": 3, "y": 7, "currency": "sigils", "amount": 4 }
+  ],
+  "wildSpawns": [],
+  "trialBoss": {
+    "id": "boss_taint_warden",
+    "name": "Taint-Mutated Vault Squad [PLACEHOLDER]",
+    "x": 6,
+    "y": 2,
+    "frameIds": ["frame_umbra", "frame_ember", "frame_stone"],
+    "rewardCoins": 100,
+    "rewardSigils": 5,
+    "clearFlag": "trial_1_cleared"
+  }
+}

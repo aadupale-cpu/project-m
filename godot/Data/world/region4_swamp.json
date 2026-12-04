@@ -1,0 +1,139 @@
+{
+  "id": "region4_swamp",
+  "name": "Lymph-Marsh Sump [PLACEHOLDER]",
+  "regionName": "Lymph-Marsh Sump [PLACEHOLDER]",
+  "width": 16,
+  "height": 12,
+  "rows": [
+    "################",
+    "#..S........B..#",
+    "#..............#",
+    "#....,,,,,.....#",
+    "#...,.....,....#",
+    "#...,..N..,....#",
+    "#...,,,,,,,...P#",
+    "#.....,........#",
+    "#.....,........#",
+    "#..~~.....~~...#",
+    "#..............#",
+    "################"
+  ],
+  "spawnX": 4,
+  "spawnY": 6,
+  "portals": [
+    {
+      "x": 14,
+      "y": 6,
+      "targetMap": "region1_caravan",
+      "targetX": 4,
+      "targetY": 6,
+      "label": "Return to Caravan Sanctuary"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "npc_r4_herbalist",
+      "name": "Swamp Contact 1 [PLACEHOLDER]",
+      "role": "contact",
+      "x": 5,
+      "y": 3,
+      "greeting": "Surviving Swamp means watching every suture and shrine.",
+      "choices": [
+        {
+          "text": "Log regional intel.",
+          "flagKey": "flag_npc_r4_herbalist_talked",
+          "reply": "Marked the local Taint pocket and secret cache on your route."
+        }
+      ]
+    },
+    {
+      "id": "npc_r4_ferryman",
+      "name": "Swamp Contact 2 [PLACEHOLDER]",
+      "role": "contact",
+      "x": 6,
+      "y": 7,
+      "greeting": "Surviving Swamp means watching every suture and shrine.",
+      "choices": [
+        {
+          "text": "Log regional intel.",
+          "flagKey": "flag_npc_r4_ferryman_talked",
+          "reply": "Marked the local Taint pocket and secret cache on your route."
+        }
+      ]
+    },
+    {
+      "id": "npc_r4_scavenger",
+      "name": "Swamp Contact 3 [PLACEHOLDER]",
+      "role": "contact",
+      "x": 11,
+      "y": 8,
+      "greeting": "Surviving Swamp means watching every suture and shrine.",
+      "choices": [
+        {
+          "text": "Log regional intel.",
+          "flagKey": "flag_npc_r4_scavenger_talked",
+          "reply": "Marked the local Taint pocket and secret cache on your route."
+        }
+      ]
+    }
+  ],
+  "shrines": [
+    {
+      "id": "shrine_region4",
+      "name": "Swamp Shrine",
+      "bannerId": "part",
+      "x": 3,
+      "y": 1
+    }
+  ],
+  "resourceNodes": [
+    {
+      "id": "secret_r4_sluice",
+      "x": 7,
+      "y": 5,
+      "currency": "sigils",
+      "amount": 2
+    },
+    {
+      "id": "secret_r4_reliquary",
+      "x": 12,
+      "y": 9,
+      "currency": "coins",
+      "amount": 50
+    }
+  ],
+  "wildSpawns": [
+    {
+      "uid": "region4_w1",
+      "frameId": "frame_bloom_2",
+      "level": 16,
+      "rarity": "common",
+      "temperament": "wander",
+      "x": 9,
+      "y": 4
+    },
+    {
+      "uid": "region4_w2",
+      "frameId": "frame_tide",
+      "level": 17,
+      "rarity": "uncommon",
+      "temperament": "ambush",
+      "x": 10,
+      "y": 7
+    }
+  ],
+  "trialBoss": {
+    "id": "boss_r4_mire_hydra",
+    "name": "Swamp Titan Squad [PLACEHOLDER]",
+    "x": 12,
+    "y": 1,
+    "frameIds": [
+      "frame_bloom_2",
+      "frame_tide",
+      "frame_umbra"
+    ],
+    "rewardCoins": 180,
+    "rewardSigils": 3,
+    "clearFlag": "trial_4_cleared"
+  }
+}

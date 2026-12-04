@@ -1,6 +1,6 @@
 {
-  "canonVersion": 8,
-  "compiledAt": "2026-12-02",
+  "canonVersion": 11,
+  "compiledAt": "2026-12-04",
   "sections": [
     "pitch",
     "tone",
@@ -14,6 +14,11 @@
     "summoning",
     "regions",
     "chapters",
-    "economy"
+    "economy",
+    "quests",
+    "dialogue",
+    "cutscenes",
+    "identity",
+    "localization"
   ]
 }

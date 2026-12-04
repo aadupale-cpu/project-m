@@ -1,70 +1,88 @@
 {
-  "canonVersion": 7,
+  "canonVersion": 10,
+  "costSingle": 1,
+  "costTen": 10,
+  "maxHistory": 200,
+  "pity": {
+    "epicGuaranteedAt": 10,
+    "legendarySoftStart": 60,
+    "legendarySoftStep": 0.05,
+    "legendaryHardAt": 80
+  },
+  "baseRates": {
+    "Common": 0.400,
+    "Uncommon": 0.300,
+    "Rare": 0.200,
+    "Epic": 0.085,
+    "Legendary": 0.015
+  },
+  "duplicateEcho": {
+    "Common": 10,
+    "Uncommon": 25,
+    "Rare": 50,
+    "Epic": 120,
+    "Legendary": 300
+  },
+  "starPromoteCosts": [0, 50, 150, 350, 700],
   "banners": [
     {
       "id": "starter",
       "name": "Starter Shrine",
       "source": "memory",
-      "classFilter": "tide",
-      "rareProbability": 0.05,
-      "legendaryProbability": 0.01,
-      "pitySoftThreshold": 10,
-      "pityHardThreshold": 80,
-      "featuredProbabilityGivenRare": 0.33,
-      "echoConversion": 50,
-      "description": "Earned-currency shrine for new players. Draws on personal memory."
+      "pityGroup": "starter",
+      "isOneTime": true,
+      "guaranteedMinRarity": "Rare",
+      "featuredRate": 0.50,
+      "featuredIds": ["frame_tide", "frame_ember", "frame_bloom", "frame_gale", "frame_stone", "frame_umbra"],
+      "poolType": "creature",
+      "poolIds": ["frame_tide", "frame_ember", "frame_bloom", "frame_gale", "frame_stone", "frame_umbra"],
+      "description": "One-time shrine drawing on personal memory. Guarantees Rare+ in your chosen organ-class."
     },
     {
       "id": "standard",
       "name": "Standard Shrine",
       "source": "land_energy",
-      "classFilter": "ember",
-      "rareProbability": 0.08,
-      "legendaryProbability": 0.02,
-      "pitySoftThreshold": 10,
-      "pityHardThreshold": 80,
-      "featuredProbabilityGivenRare": 0.33,
-      "echoConversion": 75,
-      "description": "Standard shrine drawing on catacomb ley-lines. Moderate rates."
+      "pityGroup": "standard",
+      "isOneTime": false,
+      "guaranteedMinRarity": "Common",
+      "featuredRate": 0.50,
+      "featuredIds": ["frame_tide", "frame_stone"],
+      "poolType": "creature",
+      "poolIds": ["frame_tide", "frame_ember", "frame_bloom", "frame_gale", "frame_stone", "frame_umbra"],
+      "description": "Permanent shrine tapping catacomb ley-lines. Epic+ within 10; Legendary soft @60, hard @80."
     },
     {
       "id": "featured",
       "name": "Featured Shrine",
       "source": "echo_marrow_bargains",
-      "classFilter": "bloom",
-      "rareProbability": 0.12,
-      "legendaryProbability": 0.03,
-      "pitySoftThreshold": 10,
-      "pityHardThreshold": 80,
-      "featuredProbabilityGivenRare": 0.50,
-      "echoConversion": 100,
-      "description": "Featured shrine drawing on Echo-marrow bargains. Upgraded rare rate and 50% featured chance."
+      "pityGroup": "featured",
+      "isOneTime": false,
+      "guaranteedMinRarity": "Common",
+      "featuredRate": 0.50,
+      "featuredIds": ["frame_umbra", "frame_bloom"],
+      "poolType": "creature",
+      "poolIds": ["frame_tide", "frame_ember", "frame_bloom", "frame_gale", "frame_stone", "frame_umbra"],
+      "description": "Echo-marrow bargain shrine. 50% chance for featured Legendary; next Legendary guaranteed if missed."
     },
     {
       "id": "part",
       "name": "Part Shrine",
       "source": "starlight_cycles",
-      "classFilter": "gale",
-      "rareProbability": 0.10,
-      "legendaryProbability": 0.025,
-      "pitySoftThreshold": 10,
-      "pityHardThreshold": 80,
-      "featuredProbabilityGivenRare": 0.25,
-      "echoConversion": 125,
-      "description": "Part shrine drawing on starlight cycles. Themed around specific part types."
+      "pityGroup": "part",
+      "isOneTime": false,
+      "guaranteedMinRarity": "Common",
+      "featuredRate": 0.50,
+      "featuredIds": ["part_umbra_eyes", "part_bloom_mantle", "part_tide_crest"],
+      "poolType": "part",
+      "poolIds": [
+        "part_tide_crest", "part_tide_eyes", "part_tide_maw", "part_tide_mantle", "part_tide_limbs", "part_tide_tail",
+        "part_ember_crest", "part_ember_eyes", "part_ember_maw", "part_ember_mantle", "part_ember_limbs", "part_ember_tail",
+        "part_bloom_crest", "part_bloom_eyes", "part_bloom_maw", "part_bloom_mantle", "part_bloom_limbs", "part_bloom_tail",
+        "part_gale_crest", "part_gale_eyes", "part_gale_maw", "part_gale_mantle", "part_gale_limbs", "part_gale_tail",
+        "part_stone_crest", "part_stone_eyes", "part_stone_maw", "part_stone_mantle", "part_stone_limbs", "part_stone_tail",
+        "part_umbra_crest", "part_umbra_eyes", "part_umbra_maw", "part_umbra_mantle", "part_umbra_limbs", "part_umbra_tail"
+      ],
+      "description": "Starlight-cycle shrine yielding modular bio-parts and Echo shards."
     }
-  ],
-  "rarityTiers": {
-    "common": { "color": "ui_common", "baseEcho": 25 },
-    "rare": { "color": "ui_rare", "baseEcho": 75 },
-    "legendary": { "color": "ui_legendary", "baseEcho": 200 }
-  },
-  "simGachaVerification": {
-    "targetPulls": 1000000,
-    "expectedCommonPct": 65.0,
-    "expectedRarePct": 20.0,
-    "expectedLegendaryPct": 15.0,
-    "expectedFeaturedPctOfLegendary": 33.33,
-    "tolerancePct": 0.15
-  }
+  ]
 }

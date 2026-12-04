@@ -1,9 +1,23 @@
 ---
 name: hd2d-asset-pack
-description: Generates, packs, recolors, and visually verifies 2.5D HD-2D NeoPixel 4-pose creature sprite sheets and empty diorama arenas for offline PWA use. Use when adding or redesigning creatures, tiles, or arenas.
+description: Generates, slices, quantizes, and visually verifies Godot 4.7.2 2x3 modular creature/part sprite sheets (Anchor A) and legacy 4-pose HD-2D sheets/arenas. Use when adding or redesigning creatures, modular parts, tiles, or arenas.
 ---
 
 # HD-2D Asset Packing Runbook
+
+## Godot 4.7.2 Modular 2×3 Sheets (Active)
+
+1. **Pilot & Concurrency**:
+   - For large runs (`DesignGenRef/Master-prompt.md`), start with a small pilot (e.g., 1 body sheet + 1 class) before running all 40 sheets.
+   - Launch at most **2 concurrent** `image-generator` subagents (`HTTP 503` spikes at 4+). Include Anchor A verbatim, 3-col × 2-row layout, generous `#1C1E24` padding, NO grid lines/borders/text/shadows, and 3/4 isometric right orientation.
+2. **Post-Process (`tools/process-design-gen.py`)**:
+   - Run `python3 tools/process-design-gen.py`. It auto-ingests newest `<sheet_stem>_*.jpg` files from the conversation artifact directory into `assets/generated/design-gen-ref/*.png`, removes `#1C1E24` via border flood-fill (preserving interior outlines), slices 2×3 cells, filters dust, quantizes to the 7-color Anchor A palette, and overwrites both `256×192` (`godot/Assets/pixel_style/`) and `64×48` (`godot/Assets/`).
+3. **Visual Verification**:
+   - Inspect generated `contact_*.png` sheets via `read_file` for slicing bleed, orientation, `#1C1E24` halos, and `#E128D2` FX masks.
+4. **Quota / Capacity Fallback (`HTTP 429` / `503`)**:
+   - Retry a transient `HTTP 503` at most once. On `HTTP 429` (`RESOURCE_EXHAUSTED`), stop launching `image-generator` calls immediately, run `python3 tools/process-design-gen.py` on completed sheets, and log remaining sheets in `docs/PROJECT_STATE.md` / handoff docs.
+
+## Legacy Phaser PWA (Archived)
 
 1. **Generate source art**:
    - Creatures: request a single `1x4` horizontal row (`idle`, `ready`, `attack`, `cast`) facing right in 3/4 isometric view on flat `#1C1E24` dark charcoal with NO floor shadows, ground planes, text, or borders, matching the locked quadruped bean-loaf silhouette.

@@ -1,6 +1,6 @@
 # Story Bible
 
-canonVersion: 6
+canonVersion: 11
 
 Tags: [LOCKED] user-approved. [AGENT-CHOICE] decided by the agent on request. [PARKED] revisit later. [PLACEHOLDER] temporary content.
 
@@ -86,8 +86,16 @@ Outline per chapter: goal, set piece, boss, reveal, rewards.
 
 ## Glossary
 
+## Identity and Polish
+[LOCKED]
+- **Title**: **Liela** (replaces codename `Project Menagerie`).
+- **Logo & UI Motif**: Sunlit porcelain & brass reliquary frames with subtle hairline cracks and gold suture accents.
+- **Audio Direction**: Sparse ambient soundscapes in regions (wind, drips, heartbeat); synthesized music reserved strictly for bosses and cutscenes.
+- **Languages & Release**: English (`en`) + Filipino (`fil`); Windows desktop + Android portrait APK (Godot 4.7.2 Mono).
+- **Emotional Heart (`R10-Q5` Probe)**: Named after a creature/vessel (**Liela**), centering the once-human war-homunculi and the human soul visible in their eyes.
+
 ## Open questions
-- Regions, chapter structure, endgame, and title (Rounds 6-10).
+- None (Rounds 1–10 locked). Remaining `[PLACEHOLDER]` proper names can be finalized anytime.
 
 ## Change log
 - 2026-12-02 | canonVersion 1 | Locked Round 1 (Vibe & promise): dark fantasy + heavy body horror/gore (`2C`) in contrasting bright cutesy modular flat-vector art; mobile-first brisk pacing.
@@ -100,3 +108,4 @@ Outline per chapter: goal, set piece, boss, reveal, rewards.
 - 2026-12-02 | canonVersion 8 | Locked Round 7 (Chapters and set pieces): Chapter count = 12; Boss style = Titan creatures + Moral dilemmas; Twists = Multiple smaller reveals; Set pieces = Festival and Pilgrimage; Probe = A hidden truth recontextualizing earlier events.
 - 2026-12-02 | canonVersion 8 | Locked Round 8 (Economy and progression): Economy source = both resource nodes AND battle rewards (earned-currency only); Progression sinks = creature summoning + creature development (leveling/ascending); Leveling = both battle AND exploration XP; Economy pacing = custom pacing via difficulty settings (no real-money, just difficulty tiers); Economy moral probe = Refuse and leave the village (confrontational transparency); Round 8 data: sim:gacha 1M-pull verification within ±0.15% tolerance; all economy values defined in validated JSON data files.
 - 2026-12-02 | canonVersion 10 | Locked Round 9 (Chapters and set pieces): Chapter count = 12; Boss style = Moral dilemma (choices during battle determine ending); Twists = Multiple smaller reveals throughout final chapters; Set pieces = Festival and Pilgrimage; Probe = A test from the Messiah — the Taint was always meant to filter the weak from the strong; the protagonist's survival proves worthiness.
+- 2026-12-04 | canonVersion 11 | Locked Round 10 (Identity and polish): Title = **Liela**; UI motif = sunlit porcelain & brass reliquary with hairline cracks & gold sutures; Audio = sparse regional ambience, music for bosses/cutscenes only; Languages = English (`en`) + Filipino (`fil`); Platforms = Windows + Android APK; Probe = vessel-named brand centering the once-human homunculi.

@@ -1,0 +1,355 @@
+{
+  "canonVersion": 10,
+  "regions": [
+    {
+      "id": "region1",
+      "nameKey": "region.region1.name",
+      "biome": "Mist Shrouds",
+      "mapId": "region1_route",
+      "shrineBannerId": "starter",
+      "levelBand": "1-5",
+      "ambientCue": "ambient_catacomb_mist",
+      "isHidden": false,
+      "wildRoster": [
+        "frame_tide",
+        "frame_ember",
+        "frame_bloom",
+        "frame_gale",
+        "frame_stone",
+        "frame_umbra",
+        "frame_gale_2",
+        "frame_bloom_2"
+      ],
+      "hubNpcs": [
+        "npc_scholar_healer",
+        "npc_trickster",
+        "npc_scavenger_trader"
+      ],
+      "sideQuestIds": [
+        "sq_region1_1",
+        "sq_region1_2",
+        "sq_region1_3"
+      ],
+      "trialBossId": "boss_taint_warden",
+      "secrets": [
+        "secret_r1_courier",
+        "secret_r1_suture"
+      ]
+    },
+    {
+      "id": "region2",
+      "nameKey": "region.region2.name",
+      "biome": "Desert",
+      "mapId": "region2_oasis",
+      "shrineBannerId": "standard",
+      "levelBand": "5-9",
+      "ambientCue": "ambient_desert_wind",
+      "isHidden": false,
+      "wildRoster": [
+        "frame_tide_2",
+        "frame_ember_2",
+        "frame_stone",
+        "frame_gale",
+        "frame_tide",
+        "frame_ember",
+        "frame_stone_2",
+        "frame_umbra"
+      ],
+      "hubNpcs": [
+        "npc_r2_surveyor",
+        "npc_r2_nomad",
+        "npc_r2_surgeon"
+      ],
+      "sideQuestIds": [
+        "sq_region2_1",
+        "sq_region2_2",
+        "sq_region2_3"
+      ],
+      "trialBossId": "boss_r2_sand_warden",
+      "secrets": [
+        "secret_r2_cistern",
+        "secret_r2_vault"
+      ]
+    },
+    {
+      "id": "region3",
+      "nameKey": "region.region3.name",
+      "biome": "Tundra",
+      "mapId": "region3_tundra",
+      "shrineBannerId": "featured",
+      "levelBand": "9-13",
+      "ambientCue": "ambient_tundra_frost",
+      "isHidden": false,
+      "wildRoster": [
+        "frame_gale_2",
+        "frame_stone_2",
+        "frame_tide",
+        "frame_umbra",
+        "frame_gale",
+        "frame_stone",
+        "frame_tide_2",
+        "frame_bloom"
+      ],
+      "hubNpcs": [
+        "npc_r3_warden",
+        "npc_r3_archivist",
+        "npc_r3_trapper"
+      ],
+      "sideQuestIds": [
+        "sq_region3_1",
+        "sq_region3_2",
+        "sq_region3_3"
+      ],
+      "trialBossId": "boss_r3_frost_colossus",
+      "secrets": [
+        "secret_r3_boiler",
+        "secret_r3_lullaby"
+      ]
+    },
+    {
+      "id": "region4",
+      "nameKey": "region.region4.name",
+      "biome": "Swamp",
+      "mapId": "region4_swamp",
+      "shrineBannerId": "part",
+      "levelBand": "13-17",
+      "ambientCue": "ambient_swamp_sludge",
+      "isHidden": false,
+      "wildRoster": [
+        "frame_bloom_2",
+        "frame_tide",
+        "frame_umbra",
+        "frame_bloom",
+        "frame_tide_2",
+        "frame_ember",
+        "frame_stone",
+        "frame_gale"
+      ],
+      "hubNpcs": [
+        "npc_r4_herbalist",
+        "npc_r4_ferryman",
+        "npc_r4_scavenger"
+      ],
+      "sideQuestIds": [
+        "sq_region4_1",
+        "sq_region4_2",
+        "sq_region4_3"
+      ],
+      "trialBossId": "boss_r4_mire_hydra",
+      "secrets": [
+        "secret_r4_sluice",
+        "secret_r4_reliquary"
+      ]
+    },
+    {
+      "id": "region5",
+      "nameKey": "region.region5.name",
+      "biome": "Fungal Caverns",
+      "mapId": "region5_fungal",
+      "shrineBannerId": "standard",
+      "levelBand": "17-21",
+      "ambientCue": "ambient_fungal_spores",
+      "isHidden": false,
+      "wildRoster": [
+        "frame_bloom_2",
+        "frame_umbra_2",
+        "frame_bloom",
+        "frame_umbra",
+        "frame_stone",
+        "frame_tide",
+        "frame_gale",
+        "frame_ember"
+      ],
+      "hubNpcs": [
+        "npc_r5_mycologist",
+        "npc_r5_cantor",
+        "npc_r5_exile"
+      ],
+      "sideQuestIds": [
+        "sq_region5_1",
+        "sq_region5_2",
+        "sq_region5_3"
+      ],
+      "trialBossId": "boss_r5_spore_matron",
+      "secrets": [
+        "secret_r5_organ",
+        "secret_r5_ledger"
+      ]
+    },
+    {
+      "id": "region6",
+      "nameKey": "region.region6.name",
+      "biome": "Lava Flats",
+      "mapId": "region6_lava",
+      "shrineBannerId": "featured",
+      "levelBand": "21-25",
+      "ambientCue": "ambient_lava_furnace",
+      "isHidden": false,
+      "wildRoster": [
+        "frame_ember_2",
+        "frame_ember",
+        "frame_stone",
+        "frame_stone_2",
+        "frame_umbra",
+        "frame_gale",
+        "frame_tide",
+        "frame_bloom"
+      ],
+      "hubNpcs": [
+        "npc_r6_stoker",
+        "npc_r6_deserter",
+        "npc_r6_smith"
+      ],
+      "sideQuestIds": [
+        "sq_region6_1",
+        "sq_region6_2",
+        "sq_region6_3"
+      ],
+      "trialBossId": "boss_r6_furnace_titan",
+      "secrets": [
+        "secret_r6_vat",
+        "secret_r6_edict"
+      ]
+    },
+    {
+      "id": "region7",
+      "nameKey": "region.region7.name",
+      "biome": "Sunken City",
+      "mapId": "region7_sunken",
+      "shrineBannerId": "part",
+      "levelBand": "25-29",
+      "ambientCue": "ambient_sunken_sonar",
+      "isHidden": false,
+      "wildRoster": [
+        "frame_tide_2",
+        "frame_tide",
+        "frame_umbra",
+        "frame_umbra_2",
+        "frame_gale",
+        "frame_bloom",
+        "frame_stone",
+        "frame_ember"
+      ],
+      "hubNpcs": [
+        "npc_r7_diver",
+        "npc_r7_chronist",
+        "npc_r7_smuggler"
+      ],
+      "sideQuestIds": [
+        "sq_region7_1",
+        "sq_region7_2",
+        "sq_region7_3"
+      ],
+      "trialBossId": "boss_r7_abyssal_choir",
+      "secrets": [
+        "secret_r7_turnstile",
+        "secret_r7_archive"
+      ]
+    },
+    {
+      "id": "region8",
+      "nameKey": "region.region8.name",
+      "biome": "Emerald Jungle",
+      "mapId": "region8_jungle",
+      "shrineBannerId": "standard",
+      "levelBand": "29-33",
+      "ambientCue": "ambient_jungle_canopy",
+      "isHidden": false,
+      "wildRoster": [
+        "frame_bloom_2",
+        "frame_gale_2",
+        "frame_bloom",
+        "frame_gale",
+        "frame_tide",
+        "frame_ember",
+        "frame_stone",
+        "frame_umbra"
+      ],
+      "hubNpcs": [
+        "npc_r8_botanist",
+        "npc_r8_scout",
+        "npc_r8_defector"
+      ],
+      "sideQuestIds": [
+        "sq_region8_1",
+        "sq_region8_2",
+        "sq_region8_3"
+      ],
+      "trialBossId": "boss_r8_canopy_stalker",
+      "secrets": [
+        "secret_r8_nursery",
+        "secret_r8_pod"
+      ]
+    },
+    {
+      "id": "region9",
+      "nameKey": "region.region9.name",
+      "biome": "Crystal Mesa",
+      "mapId": "region9_spire",
+      "shrineBannerId": "featured",
+      "levelBand": "33-38",
+      "ambientCue": "ambient_mesa_chime",
+      "isHidden": false,
+      "wildRoster": [
+        "frame_stone_2",
+        "frame_gale_2",
+        "frame_umbra_2",
+        "frame_ember_2",
+        "frame_tide_2",
+        "frame_bloom_2",
+        "frame_umbra",
+        "frame_stone"
+      ],
+      "hubNpcs": [
+        "npc_r9_inquisitor",
+        "npc_r9_rival_envoy",
+        "npc_r9_surgeon"
+      ],
+      "sideQuestIds": [
+        "sq_region9_1",
+        "sq_region9_2",
+        "sq_region9_3"
+      ],
+      "trialBossId": "boss_r9_spire_herald",
+      "secrets": [
+        "secret_r9_prism",
+        "secret_r9_seal"
+      ]
+    },
+    {
+      "id": "region_hidden",
+      "nameKey": "region.region_hidden.name",
+      "biome": "Hidden Vault",
+      "mapId": "region_hidden_reliquary",
+      "shrineBannerId": "featured",
+      "levelBand": "36-40",
+      "ambientCue": "ambient_splinter_hum",
+      "isHidden": true,
+      "wildRoster": [
+        "frame_tide",
+        "frame_ember",
+        "frame_bloom",
+        "frame_gale",
+        "frame_stone",
+        "frame_umbra",
+        "frame_tide_2",
+        "frame_ember_2"
+      ],
+      "hubNpcs": [
+        "npc_rh_echo",
+        "npc_rh_witness",
+        "npc_rh_scribe"
+      ],
+      "sideQuestIds": [
+        "sq_region_hidden_1",
+        "sq_region_hidden_2",
+        "sq_region_hidden_3"
+      ],
+      "trialBossId": "boss_rh_first_splinter",
+      "secrets": [
+        "secret_rh_core",
+        "secret_rh_codex"
+      ]
+    }
+  ]
+}

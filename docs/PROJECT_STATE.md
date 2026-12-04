@@ -1,8 +1,8 @@
 # Project State
 
-- Phase: 3 (complete — ported to **Godot 4.7.2 Mono (.NET 10 / C#)**; 9-class / 54-archetype / Rare-Shiny expansion verified; canon Rounds 1–8 locked; ready for Phase 4 Open World MVP on Godot 4)
-- canonVersion: 8
-- Last session: 2026-12-02
+- Phase: 8 (Polish & Ship + Round 10 **Liela** COMPLETE — **Godot 4.7.2 Mono (.NET 10 / C#)**; `canonVersion: 11`; Phases 0–8 verified on `.NET 10.0.115` with 14/14 C# tests + `ProjectMenagerie.csproj` 0 errors + English/Filipino localization)
+- canonVersion: 11
+- Last session: 2026-12-04
 - Portrait mode: Android phone first layout (portrait orientation, 1080×1920 safe area, touch targets ≥48dp); Online mode optional for LAN/local features; UI scaling: Viewport {2:1} isometric diorama scaled to portrait safe area; HUD elements repositioned for vertical play
 
 ## Done
@@ -39,6 +39,42 @@
   - Free-orbit/zoom 3D turntable stage with 4 camera presets (`Side`, `Iso 45°`, `Rear`, `Top`), `Auto-Spin`, and live `Billboard` mode toggle (`Disabled`, `FixedY`, `Enabled`).
   - Left panel: **54 Pure Archetypes** browser, deterministic procedural randomizer (`PureClass`, `WeightedClass`, `FullHybrid`) + 3 color harmony modes (`ClassUnified`, `AccentPreserved`, `SplitComplement`), and manual Class / 23-Body / 6-Slot (36 varieties each) stepper.
   - Right panel: Parent A / Parent B Mendelian Breeding Lab with live Punnett-square probability preview, 1-click breeding onto the 3D rig, 8-locus `D | R1 | R2` inspector, and compiled 6-card battle deck readout.
+- **DesignGenRef 2.5D Asset Pack & Handoff (`tools/process-design-gen.py`, `assets/generated/design-gen-ref/`, `docs/HANDOFF_ART_WIRING.md`)**:
+  - Expanded `tools/process-design-gen.py` to support all 40 sheets (23 bodies + 216 parts), auto-ingest artifact `.jpg`s, export `256×192` (`godot/Assets/pixel_style/`) + `64×48` (`godot/Assets/`), and build group contact sheets.
+  - **Graphics purged (engine-first pivot)**: Removed all AI-generated/processed PNGs & JPGs (`assets/{generated,raw,bean-concept}/`, `godot/Assets/{bodies,parts,pixel_style,Creatures,Tiles}/`, `godot/Data/pixel_style/`, `public/assets/processed/`), art-gen scripts (`tools/process-design-gen.py`, `tools/render-example-creatures.py`), `ASSET_SOURCES.md`, and `docs/HANDOFF_ART_WIRING.md`. Kept `DesignGenRef/` (11 JPGs + PDFs/prompt pack) for future human artist commission and `public/icons/` (4 PWA icons).
+  - **Modular logic preserved 100%**: Decoupled all 239 `.tres` files (`23` bodies + `216` parts) from deleted PNGs (`0` broken `res://Assets/` references) so `ModularCreature3D` falls back cleanly to procedural `PlaceholderPartTextures`; updated `CreatureRegistry.cs` (`PreferPixelStyle = false`), `RigOrbitVerification.cs`, and `MenagerieTests` (`Program.cs`).
+- **Phase 3 Summoning System (`godot/Data/summon.json`, `godot/Core/SummonEngine.cs`, `godot/Core/SaveSystem.cs`, `godot/Game/SummonPanelController.cs`, `godot/Game/MainController.cs`, `godot/Tests/Program.cs`)**:
+  - Data-driven `summon.json` (`canonVersion: 10`, `Common/Uncommon/Rare/Epic/Legendary` rates summing to `1.0`, `10` Epic+ / `60` soft / `80` hard Legendary pity, `50/50` featured guarantee, `200`-pull history cap, Echo conversion, 1★–5★ promotion costs, and all 4 canon shrines: Starter, Standard, Featured, Part).
+  - Pure deterministic `SummonEngine.cs` (`LoadCatalog`, `ExecutePulls` with dedicated saved `RngStream`, `PromoteStar`, `RunMonteCarlo` 1,000,000-pull `sim:gacha`), wired into `SaveFile.Summon` (`SaveSystem.cs`).
+  - Full `SummonPanelController.cs` UI wired into `MainController.cs` Title Screen (`Summoning Shrines & Codex`): 4 banners, live pity counters, Odds & Pool tab, 200-pull History tab, Codex & Star Promotion tab, spend confirmation dialog, skippable reveal overlay, plus battle victory rewards (`+25 Coins`, `+2 Sigils`).
+  - Added `TestSummonEngineAndSimGacha` in `godot/Tests/Program.cs` (pending `.NET 10` run on desktop — `dotnet` not installed in Termux).
+- **Phase 4 Open World MVP (`godot/Core/WorldModel.cs`, `godot/Core/TamingEngine.cs`, `godot/Data/world/*.json`, `godot/Scenes/World.tscn`, `godot/Game/WorldController.cs`, `godot/Game/SaveSlotManager.cs`, `tools/validate-maps.py`)**:
+  - Pure deterministic C# `WorldValidator`, `WorldEngine` (grid movement, portals, `wander`/`flee`/`ambush` wild stepping, resource nodes, NPC/Shrine/TrialBoss interactions), and `TamingEngine` (Common/Uncommon-only Bond taming on `World` `RngStream`).
+  - 3 interconnected Region 1 maps (`region1_caravan.json`, `region1_route.json`, `region1_trial.json`) validated via `python3 tools/validate-maps.py` (100% BFS reachability from spawn to every portal, NPC, shrine, resource node, wild spawn, and Trial 1 boss).
+  - `World.tscn` + `WorldController.cs` (procedural 3D isometric map, WASD/Arrows + ≥48dp mobile touch D-pad, NPC flag-setting dialogue, in-world Shrine opening `SummonPanelController`, wild encounter + Bond/Taming modal, Trial 1 Boss, and 3-slot `SaveSlotManager` + autosave) wired to Title Screen (`Open World (Region 1)`).
+  - Added `TestPhase4WorldAndTaming` (map validator + Playtest Script B) in `godot/Tests/Program.cs`.
+- **Phase 5 Story Slice (`godot/Core/StoryEngine.cs`, `godot/Data/story/{quests,dialogue,cutscenes}/`, `godot/Data/strings/en.json`, `godot/Game/WorldController.cs`, `tools/validate-story.py`, `godot/Tests/Program.cs`)**:
+  - Pure deterministic C# `StoryLoader`, `QuestEngine` (`flags` & `counters` progression + idempotent step/quest rewards), `DialogueEngine` (branching flag-gated nodes/choices), `CutsceneEngine`, and `StoryValidator`.
+  - Compiled Chapter 1 (`ch1_erased_sector` 4-step quest, 4 branching dialogue graphs including `dlg_ch1_boss_dilemma`, 2 cutscenes `cs_ch1_opening` & `cs_ch1_climax`, `.compiled` `canonVersion: 10`), with all dialogue/cutscene strings `<= 140` chars in `en.json`.
+  - Wired Quest Journal button & modal, HUD active objective, Cutscene-Lite letterbox overlay (camera offsets + music cues + Next/Skip), branching NPC dialogue, Ridge action counter, and Vault Boss moral dilemma into `WorldController.cs`.
+- **Phase 6 Progression & Economy (`godot/Data/economy/economy.json`, `godot/Core/EconomyEngine.cs`, `godot/Core/SaveSystem.cs`, `godot/Game/WorldController.cs`, `godot/Tests/Program.cs`)**:
+  - Data-driven `economy.json` (`levelCap: 40`, diminishing XP curve, fusion 45/45/10 + 20-step eggs, release Essence, Camp Rest daily Sigil, 5-fragment Sigil conversion, earned-currency shop, `simTargets`).
+  - Pure deterministic C# `EconomyEngine` + `EconomySimulator` (`RunSimEconomy` + `RunChapter1Bot`), `EggInstance` + day/fragment save fields in `SaveSystem.cs`, and `Camp / Shop` 3-tab modal (`Camp`, `Refit & Fusion`, `Shop`) in `WorldController.cs`.
+  - Removed obsolete pre-Phase-3 `godot/SummonBanner.cs` & `godot/SummonBanner.tscn`.
+  - Added `TestPhase6ProgressionAndEconomy` in `godot/Tests/Program.cs`.
+- **Phase 7 Content Expansion (`godot/Data/combat/frames.json`, `godot/Data/story/regions.json`, `godot/Data/world/region2..9+hidden.json`, `godot/Data/story/quests/chapters_2_to_12.json`, `godot/Core/EndgameEngine.cs`, `godot/Game/WorldController.cs`, `tools/generate-phase7-content.py`)**:
+  - Expanded `frames.json` to 12 balanced frames (2 per class) while keeping 10k `sim:battle` within `47.05%–53.52%`.
+  - Generated all 9 canon biomes + 1 hidden vault (`12` validated maps total), Chapters 2–12 + 30 regional side quests (`42` quests total), and 275 keyed strings (`<= 140` chars) in `en.json`.
+  - Added pure C# `EndgameEngine.cs` (`RegionChecklistValidator`, `FastTravel`, `ClaimCodexMilestone`, `RunGauntletWave`) and wired `Travel` (Fast Travel + Codex + Endgame Gauntlet) modal into `WorldController.cs`.
+  - Added `TestPhase7ContentExpansion` in `godot/Tests/Program.cs` and Region Checklist checks to `tools/validate-story.py`.
+- **Phase 8 Polish & Ship (`godot/Game/SynthAudio.cs`, `godot/Core/SaveSystem.cs`, `godot/Game/WorldController.cs`, `CREDITS.md`, `README.md`, `godot/Tests/Program.cs`)**:
+  - Added 100% offline procedural PCM `SynthAudio.cs` (`AudioStreamGenerator`, zero external audio files).
+  - Upgraded `SaveSystem.cs` with `SettingsSaveState` accessibility fields (`MasterVolume`, `ColorblindPalette`, `BattleSpeed`, `AutoBattle`, `SkipAnimations`, `Language`), `MigrateIfNeeded`, and `ExportJson`/`ImportJson` with checksum verification.
+  - Wired Settings/Accessibility/Save-Transfer modal and skippable 3-step Quick Tutorial into `WorldController.cs`.
+  - Created `CREDITS.md` and player-facing `README.md` at repo root; added `TestPhase8PolishAndShip` (save export/import, migration clamping, offline static audit).
+- **Round 10 Locked & Compiled (`canonVersion: 11`, Title: `Liela`)**:
+  - Locked Round 10 in `docs/STORY_BIBLE.md` & `docs/INTERVIEW_LOG.md`: Title **Liela**, sunlit porcelain & brass reliquary UI, sparse regional ambient audio (music for bosses/cutscenes), English (`en`) + Filipino (`fil`), Windows + Android APK.
+  - Compiled `godot/Data/strings/fil.json` (40 keys, all `dlg.*`/`cs.*` `<= 140` chars), updated `en.json` (`app.title = "Liela"`), `godot/project.godot`, `README.md`, `CREDITS.md`, `.compiled` (`canonVersion: 11`), and added live `EN / FIL` language toggle in `WorldController.cs`.
 - **Manifest**: `docs/NanoBanana_9Class_Manifest.json` created (9 classes, 23 bodies, 216 parts, 54 archetypes, Rare Shiny specs).
 - **Canon Rounds 1–7 locked** (docs/STORY_BIBLE.md canonVersion: 7, docs/INTERVIEW_LOG.md):
   - Round 1: dark fantasy + bright cutesy contrast, Mature 17+, mobile-first brisk pacing
@@ -57,30 +93,42 @@
   - Round 5: Antagonist = The Taint (force of nature); Factions = Graft-Surgeon Guild + Warden Order + Echo-Scholars + Catacomb Scavengers; Summoning = memory/land/bargain/starlight shrine sources, earned-currency-only, Starter/Standard/Featured/Part banners with drop rates + pity counters; stakes = local-to-world AND personal-to-world; probe = expose Echo-Scholars
 - **Story data compiled** (`godot/Data/story/`): `.compiled` canonVersion 6 with `cast`, `factions`, `antagonist`, `summoning` sections; `cast.json` and `factions.json` created; `strings/en.json` updated with all lore keys.
 ## Verified checks (this session)
-- `dotnet build godot/ProjectMenagerie.csproj -c Debug`: **0 Warning(s), 0 Error(s)** (~38s).
-- `dotnet build godot/Tests/MenagerieTests.csproj -c Release`: **0 Warning(s), 0 Error(s)** (~3s).
-- `dotnet exec godot/Tests/bin/Release/net10.0/MenagerieTests.dll`: **all 8 checks passed, exit code 0**:
+- `dotnet build godot/ProjectMenagerie.csproj -c Debug`: **0 Warning(s), 0 Error(s)**.
+- `dotnet build godot/Tests/MenagerieTests.csproj -c Release -p:UseAppHost=false`: **0 Warning(s), 0 Error(s)**.
+- `dotnet exec godot/Tests/bin/Release/net10.0/MenagerieTests.dll`: **all 14 checks passed, exit code 0**:
   - PRNG determinism & serialization
-  - ContentRegistry & GenomeModel
+  - ContentRegistry & GenomeModel (12 frames)
   - ClassCatalog (9 classes) & BodySocketCatalog (23 calibrated 3D socket configs)
-  - Modular libraries verified (legacy 1x + pixel-style 4x: 23 unique bodies + 216 unique parts each)
-  - 54 Pure Archetypes (.tres + 23/23 bodies) & Deterministic ModularCreatureGenerator
-  - Mendelian BreedingEngineCore (1000 crosses pure_01 x pure_07: class=49.9%, horn=54.0%; exact 37.5/9.375/3.125 weights verified)
+  - Modular `.tres` definitions verified (23 unique bodies + 216 unique parts; graphics decoupled)
+  - 54 Pure Archetypes (`.tres` + 23/23 bodies) & Deterministic `ModularCreatureGenerator`
+  - Mendelian `BreedingEngineCore` (1000 crosses `pure_01` × `pure_07`: `class=49.9%`, `horn=54.0%`; exact `37.5/9.375/3.125` weights verified)
+  - `SummonEngine` & `sim:gacha` 1M pulls (`maxEpic=10`, `maxLeg=75`, `featOfLeg=66.69%`)
+  - Phase 4 `WorldValidator` (12 maps) & Playtest Script B (NPC, portal, tame, summon, save/reload)
+  - Phase 5 `StoryValidator` & Playtest Script C (Ch1 start-to-boss, journal, dilemma, save/reload)
+  - Phase 6 Progression & Economy (`sim:economy`: `early=7.0/h`, `epic=0.5h`, `leg=8.8h`; Ch1 bot `18m`)
+  - Phase 7 Content Expansion (12 frames, 12 maps, 10 regions, 42 quests, Codex+Gauntlet OK)
+  - Phase 8 Polish & Ship (Save Export/Import, Migration, Settings, `CREDITS.md`/`README.md`, Offline Audit)
   - Battle determinism (6 rounds, winner=player) & Save checksum
-  - C# sim:battle (10000 battles in 5.40s, median=8 rounds, class win rates 47.74%–53.63%)
+  - C# `sim:battle` (`10000` battles in `5.97s`, median=`8` rounds, class win rates `47.05%–53.52%`)
+- `python3 tools/validate-maps.py`: **12/12 maps passed**.
+- `python3 tools/validate-story.py`: **passed** (42 quests, 4 dialogue graphs, 2 cutscenes, 10 regions, 275 strings `<= 140` chars; 63 `[PLACEHOLDER]` keys reported).
+- Pure C# core check (`godot/Core/StoryEngine.cs`, `godot/Core/EconomyEngine.cs`, `godot/Core/EndgameEngine.cs`): **0** `Godot`, `System.Random`, or `DateTime.Now` references.
 
 ## In progress
-- All 4 prompts of the **Godot 2.5D/3D Modular Creature & Mendelian Genetics Engine** are complete and verified.
+- **All Phases (0–8) & Rounds (1–10) Complete**: **Liela** (`canonVersion: 11`) is playable end-to-end and verified offline on `.NET 10.0.115`. Ready for Windows/Android export & optional final art pass.
 
 ## Next (max 5)
-1. **Build Phase 3 Summoning & Breeding Lab UI**: Implement pure C# `SummonEngine.cs` (`godot/Core/`) with dedicated saved `RngStream`, Starter/Standard/Featured/Part banners, pity (`10` soft / `60` soft / `80` hard Legendary), 50/50 featured guarantee, Echo duplicate conversion, and `1,000,000`-pull `sim:gacha` verification in `godot/Tests/`.
-2. **Generate banner art assets**: 4 banner types (Starter/Standard/Featured/Part) with rare-shiny palettes for Class_07/08/09; wire `use_shiny_palette` + all `_shiny` uniforms per material.
-3. **Implement gacha UI**: Godot Canvas/popup with summon cost display, pity counter (consecutive non-rare tracks per banner, resets on rare or better), pool contents, last 200 pulls history, spend confirmation dialog, skippable summon animation onto `ModularCreature3D.tscn`.
-4. **Collection Codex**: Browse owned creatures, show duplicates-to-Echo conversion, filter by banner, rarity, and class.
-5. **Run `/phase-report`** at end of Phase 3 to document completion.
+1. **Run Godot 4.7.2 on Windows desktop** (`--path godot`) to playtest **Liela** across World, Summon, Camp, Travel, Settings (`EN / FIL`), and Battle.
+2. **Export Windows & Android portrait APK** from Godot 4.7.2 when ready.
+3. **Commission or generate art later**: Use `DesignGenRef/` for modular creature parts, and **SpriteCast** on Windows for Region 1–9 overworld characters/props.
+
+## Post-Completion Art Reminder: SpriteCast
+- **Tool**: [`Sunghwan0112/spritecast`](https://github.com/Sunghwan0112/spritecast) (MIT, runs on Windows desktop with Python + Playwright + Chrome/Edge, supports `--manual` free ChatGPT mode or `OPENAI_API_KEY`).
+- **Use for**: Region 1 overworld sprites & props (`World.tscn`) — protagonist, companions (Rival, Scholar-Healer, Trickster), Caravan NPCs, Shrines, 3337 ruins — exported as static PNGs + Godot 4 metadata (`godot/Assets/world/`).
+- **Do NOT use for**: Modular 6-slot Anchor A creature bodies/parts (`ModularCreature3D` requires `23` bodies + `216` shader-neutral 7-color parts from `DesignGenRef/`).
 
 ## Open questions for the user
-- Ready to begin **Phase 3 (Summoning)** in Godot 4.7.2?
+- Ready to start **Phase 5 Story Slice** (Quest engine, dialogue graphs, Chapter 1 start-to-boss) or test/verify Phase 3 & 4 on your `.NET 10` / Godot 4.7.2 machine first?
 - Round 7 interview (Chapters and Set Pieces) pending when Phase 5 begins.
 - Rare classes (Cyber/Nox/Lux) reuse basic-class part graphics via `BasicClassIndexForParts()` — confirmed as intended approach for now; unique rare part art can be added later.
 

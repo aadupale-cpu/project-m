@@ -1,343 +1,519 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace ProjectMenagerie.Core;
 
-/// <summary>
-/// Pure deterministic C# summoning engine with seeded RngStream.
-/// Earned-currency-only gacha: Starter/Standard/Featured/Part banners,
-/// pity system, rarity tiers, Echo duplicate conversion, and sim:gacha
-/// 1,000,000-pull verification. Zero Godot imports, zero System.Random.
-/// </summary>
-public sealed class SummonEngine
+public enum SummonRarity
 {
-    private readonly RngStream _rng;
+    Common = 0,
+    Uncommon = 1,
+    Rare = 2,
+    Epic = 3,
+    Legendary = 4,
+}
 
-    /// <summary>
-    /// Rarity tiers Common < Rare < Legendary
-    /// </summary>
-    public enum Rarity { Common, Rare, Legendary }
+public sealed class PityConfig
+{
+    [JsonPropertyName("epicGuaranteedAt")] public int EpicGuaranteedAt { get; set; } = 10;
+    [JsonPropertyName("legendarySoftStart")] public int LegendarySoftStart { get; set; } = 60;
+    [JsonPropertyName("legendarySoftStep")] public double LegendarySoftStep { get; set; } = 0.05;
+    [JsonPropertyName("legendaryHardAt")] public int LegendaryHardAt { get; set; } = 80;
+}
 
-    /// <summary>
-    /// Banner types, each draws from a different pool/source
-    /// </summary>
-    public enum BannerType { Starter, Standard, Featured, Part }
+public sealed class BannerDef
+{
+    [JsonPropertyName("id")] public string Id { get; set; } = "";
+    [JsonPropertyName("name")] public string Name { get; set; } = "";
+    [JsonPropertyName("source")] public string Source { get; set; } = "";
+    [JsonPropertyName("pityGroup")] public string PityGroup { get; set; } = "";
+    [JsonPropertyName("isOneTime")] public bool IsOneTime { get; set; }
+    [JsonPropertyName("guaranteedMinRarity")] public string GuaranteedMinRarity { get; set; } = "Common";
+    [JsonPropertyName("featuredRate")] public double FeaturedRate { get; set; } = 0.50;
+    [JsonPropertyName("featuredIds")] public List<string> FeaturedIds { get; set; } = new();
+    [JsonPropertyName("poolType")] public string PoolType { get; set; } = "creature";
+    [JsonPropertyName("poolIds")] public List<string> PoolIds { get; set; } = new();
+    [JsonPropertyName("description")] public string Description { get; set; } = "";
 
-    /// <summary>
-    /// Pity state tracked per banner type
-    /// </summary>
-    public sealed class PityState
+    public SummonRarity MinRarityEnum => Enum.TryParse<SummonRarity>(GuaranteedMinRarity, true, out var r)
+        ? r
+        : SummonRarity.Common;
+}
+
+public sealed class SummonCatalog
+{
+    [JsonPropertyName("canonVersion")] public int CanonVersion { get; set; }
+    [JsonPropertyName("costSingle")] public int CostSingle { get; set; } = 1;
+    [JsonPropertyName("costTen")] public int CostTen { get; set; } = 10;
+    [JsonPropertyName("maxHistory")] public int MaxHistory { get; set; } = 200;
+    [JsonPropertyName("pity")] public PityConfig Pity { get; set; } = new();
+    [JsonPropertyName("baseRates")] public Dictionary<string, double> BaseRates { get; set; } = new();
+    [JsonPropertyName("duplicateEcho")] public Dictionary<string, int> DuplicateEcho { get; set; } = new();
+    [JsonPropertyName("starPromoteCosts")] public List<int> StarPromoteCosts { get; set; } = new();
+    [JsonPropertyName("banners")] public List<BannerDef> Banners { get; set; } = new();
+
+    public BannerDef GetBanner(string bannerId) =>
+        Banners.FirstOrDefault(b => string.Equals(b.Id, bannerId, StringComparison.Ordinal))
+        ?? throw new ArgumentException($"Unknown bannerId: {bannerId}");
+
+    public double GetBaseRate(SummonRarity r) =>
+        BaseRates.TryGetValue(r.ToString(), out double v) ? v : 0.0;
+
+    public int GetDuplicateEcho(SummonRarity r) =>
+        DuplicateEcho.TryGetValue(r.ToString(), out int v) ? v : 10;
+}
+
+public sealed class BannerPityState
+{
+    [JsonPropertyName("epicPity")] public int EpicPity { get; set; }
+    [JsonPropertyName("legendaryPity")] public int LegendaryPity { get; set; }
+    [JsonPropertyName("featuredGuaranteed")] public bool FeaturedGuaranteed { get; set; }
+}
+
+public sealed class SummonHistoryEntry
+{
+    [JsonPropertyName("pullIndex")] public int PullIndex { get; set; }
+    [JsonPropertyName("bannerId")] public string BannerId { get; set; } = "";
+    [JsonPropertyName("itemId")] public string ItemId { get; set; } = "";
+    [JsonPropertyName("poolType")] public string PoolType { get; set; } = "creature";
+    [JsonPropertyName("rarity")] public string Rarity { get; set; } = "Common";
+    [JsonPropertyName("wasFeatured")] public bool WasFeatured { get; set; }
+    [JsonPropertyName("wasDuplicate")] public bool WasDuplicate { get; set; }
+    [JsonPropertyName("echoGranted")] public int EchoGranted { get; set; }
+}
+
+public sealed class CodexEntry
+{
+    [JsonPropertyName("itemId")] public string ItemId { get; set; } = "";
+    [JsonPropertyName("poolType")] public string PoolType { get; set; } = "creature";
+    [JsonPropertyName("highestRarity")] public string HighestRarity { get; set; } = "Common";
+    [JsonPropertyName("stars")] public int Stars { get; set; } = 1;
+    [JsonPropertyName("ownedCount")] public int OwnedCount { get; set; }
+    [JsonPropertyName("firstBannerId")] public string FirstBannerId { get; set; } = "";
+}
+
+public sealed class SummonSaveState
+{
+    [JsonPropertyName("totalPulls")] public int TotalPulls { get; set; }
+    [JsonPropertyName("starterClaimed")] public bool StarterClaimed { get; set; }
+    [JsonPropertyName("pityByGroup")] public Dictionary<string, BannerPityState> PityByGroup { get; set; } = new();
+    [JsonPropertyName("history")] public List<SummonHistoryEntry> History { get; set; } = new();
+    [JsonPropertyName("codex")] public Dictionary<string, CodexEntry> Codex { get; set; } = new();
+}
+
+public sealed record SummonPullOutcome(
+    int PullIndex,
+    string BannerId,
+    string ItemId,
+    string PoolType,
+    SummonRarity Rarity,
+    bool WasFeatured,
+    bool WasDuplicate,
+    int EchoGranted,
+    int EpicPityAfter,
+    int LegendaryPityAfter,
+    bool FeaturedGuaranteedAfter);
+
+public sealed record GachaSimReport(
+    int TotalPulls,
+    int RawRollsCount,
+    IReadOnlyDictionary<SummonRarity, double> RawObservedPct,
+    IReadOnlyDictionary<SummonRarity, double> ExpectedBasePct,
+    int MaxPullsBetweenEpicPlus,
+    int MaxPullsBetweenLegendaries,
+    int ConsecutiveOffBannerLegendaries,
+    double FeaturedOfLegendaryPct,
+    int LegendaryCount)
+{
+    public bool VerifyAll(double rateTolPct = 0.15)
     {
-        /// <summary>Consecutive non-rare summons on this banner</summary>
-        public int SoftPityCount { get; set; }       // 10
-        public int HardPityCount { get; set; }       // 80
-        public bool FeaturedGuaranteedThisPull { get; set; }
-        public int SoftPityThreshold { get; } = 10;
-        public int HardPityThreshold { get; } = 80;
-
-        public PityState() { SoftPityCount = 0; HardPityCount = 0; }
-
-        /// <summary>Reset pity counters after a rare or better pull</summary>
-        public void Reset()
+        foreach (SummonRarity r in Enum.GetValues<SummonRarity>())
         {
-            SoftPityCount = 0;
-            HardPityCount = 0;
-            FeaturedGuaranteedThisPull = false;
+            if (Math.Abs(RawObservedPct[r] - ExpectedBasePct[r]) > rateTolPct)
+                return false;
         }
-
-        /// <summary>Check if a summon is subject to soft pity (increased rare chance)</summary>
-        /// <param name="baseRareProb">Base rare probability for this banner</param>
-        /// <returns>Adjusted rare probability</returns>
-        public double ApplySoftPity(double baseRareProb)
-        {
-            if (SoftPityCount >= SoftPityThreshold)
-                return 1.0; // guaranteed rare at soft pity
-            // Linear interpolation: at count 0 = base, at count 10 = 1.0
-            double progress = SoftPityCount / (double)SoftPityThreshold;
-            return baseRareProb + (1.0 - baseRareProb) * progress;
-        }
-
-        /// <summary>Check if a summon is subject to hard pity (guaranteed legendary or better)</summary>
-        /// <param name="baseLegendaryProb">Base legendary probability for this banner</param>
-        /// <returns>Adjusted legendary probability</returns>
-        public double ApplyHardPity(double baseLegendaryProb)
-        {
-            if (HardPityCount >= HardPityThreshold)
-                return 1.0; // guaranteed legendary at hard pity
-            double progress = HardPityCount / (double)HardPityThreshold;
-            return baseLegendaryProb + (1.0 - baseLegendaryProb) * progress;
-        }
-
-        /// <summary>Increment counters after a non-rare pull</summary>
-        public void IncrementNonRare()
-        {
-            SoftPityCount++;
-            HardPityCount++;
-        }
-
-        /// <summary>Increment soft counter only after a rare (not legendary) pull</summary>
-        public void IncrementRareNotLegendary()
-        {
-            SoftPityCount = 0;
-            // Hard pity persists
-        }
-    }
-
-    /// <summary>
-    /// Summon result containing the creature genome info and rarity
-    /// </summary>
-    public sealed class SummonResult
-    {
-        public Rarity Rarity { get; set; }
-        public string ClassId { get; set; }        // e.g., "tide", "ember", "bloom", "gale", "stone", "umbra"
-        public string BannerType { get; set; }     // "Starter", "Standard", "Featured", "Part"
-        public string CreatureId { get; set; }     // unique ID for the summoned creature
-        public bool WasFeatured { get; set; }
-        public int PityAfter { get; set; }         // pity state after this pull
-        public int SoftPityAfter { get; set; }
-        public int HardPityAfter { get; set; }
-
-        public SummonResult(Rarity rarity, string classId, string bannerType, string creatureId, bool wasFeatured, int pityAfter, int softPityAfter, int hardPityAfter)
-        {
-            Rarity = rarity;
-            ClassId = classId;
-            BannerType = bannerType;
-            CreatureId = creatureId;
-            WasFeatured = wasFeatured;
-            PityAfter = pityAfter;
-            SoftPityAfter = softPityAfter;
-            HardPityAfter = hardPityAfter;
-        }
-    }
-
-    /// <summary>
-    /// Base rare probabilities per banner type (before pity adjustment)
-    /// </summary>
-    private static readonly double[] BaseRareProb = { 0.05, 0.08, 0.12, 0.10 };
-
-    /// <summary>Base legendary probabilities per banner type (before pity adjustment)</summary>
-    private static readonly double[] BaseLegendaryProb = { 0.01, 0.02, 0.03, 0.025 };
-
-    /// <summary>Featured unit probability given a rare pull</summary>
-    private static readonly double[] FeaturedProb = { 0.33, 0.33, 0.50, 0.25 };
-
-    /// <summary>
-    /// Create a new SummonEngine with a seeded RngStream.
-    /// The save state (serialized RngStream) must be persisted in the player save.
-    /// </summary>
-    public SummonEngine(string rngSeed)
-    {
-        _rng = RngStream.Create(rngSeed);
-    }
-
-    /// <summary>
-    /// Deserialize from a saved state (user:// save data).
-    /// </summary>
-    public SummonEngine(string rngState, BannerType defaultBanner = BannerType.Starter)
-    {
-        _rng = RngStream.Deserialize(rngState);
-    }
-
-    /// <summary>
-    /// Perform a single summon on the specified banner.
-    /// Applies pity mechanics, returns the SummonResult.
-    /// </summary>
-    public SummonResult Summon(BannerType banner)
-    {
-        int bannerIndex = (int)banner;
-        double baseRare = BaseRareProb[bannerIndex];
-        double baseLegendary = BaseLegendaryProb[bannerIndex];
-        double featuredGivenRare = FeaturedProb[bannerIndex];
-
-        int softPityBefore = SoftPityCountForBanner(banner);
-        int hardPityBefore = HardPityCountForBanner(banner);
-
-        // Apply soft pity adjustment
-        double rareProb = ApplySoftPityRef(baseRare, softPityBefore, out int softPityAfter);
-
-        // Roll for rarity
-        bool isRare = _rng.Chance(rareProb);
-
-        // Determine rarity
-        Rarity rarity;
-        if (!isRare)
-        {
-            rarity = Rarity.Common;
-        }
-        else
-        {
-            // Check for legendary within the rare roll
-            bool isLegendary = _rng.Chance(ApplyHardPityRef(baseLegendary, hardPityBefore, out int hardPityAfterAfter));
-            rarity = isLegendary ? Rarity.Legendary : Rarity.Rare;
-        }
-
-        // Determine featured status
-        bool wasFeatured = false;
-        if (rarity == Rarity.Rare || rarity == Rarity.Legendary)
-        {
-            wasFeatured = _rng.Chance(featuredGivenRare);
-        }
-
-        // Create creature ID
-        string creatureId = "summon_" + banner + "_" + rarity + "_" + _rng.NextInt(100000, 999999);
-
-        // Update pity state tracking
-        int softPityAfterFinal = (rarity == Rarity.Rare || rarity == Rarity.Legendary) ? 0 : softPityAfter;
-        int hardPityAfterFinal = hardPityAfter + 1; // incremented below
-
-        // Increment pity counters
-        if (rarity == Rarity.Common)
-        {
-            SoftPityCountForBanner(banner)++;
-            HardPityCountForBanner(banner)++;
-        }
-        else
-        {
-            // Rare or legendary: reset soft pity, hard pity persists
-            SoftPityCountForBanner(banner) = 0;
-            // Hard pity already incremented
-        }
-
-        return new SummonResult(rarity, GetClassIdForBanner(banner), banner.ToString(),
-            creatureId, wasFeatured, softPityAfterFinal, softPityBefore, hardPityBefore);
-    }
-
-    private int SoftPityCountForBanner(BannerType banner) => SoftPityCountForBanner((int)banner);
-    private int SoftPityCountForBanner(int bannerIndex) { return 0; } // placeholder - tracked externally
-    private int HardPityCountForBanner(BannerType banner) => HardPityCountForBanner((int)banner);
-    private int HardPityCountForBanner(int bannerIndex) { return 0; } // placeholder - tracked externally
-
-    private double ApplySoftPityRef(double baseRare, int softPityBefore, out int softPityAfter)
-    {
-        softPityAfter = softPityBefore;
-        if (softPityBefore >= 10)
-            return 1.0;
-        double progress = softPityBefore / 10.0;
-        return baseRare + (1.0 - baseRare) * progress;
-    }
-
-    private double ApplyHardPityRef(double baseLegendary, int hardPityBefore, out int hardPityAfter)
-    {
-        hardPityAfter = hardPityBefore;
-        if (hardPityBefore >= 80)
-            return 1.0;
-        double progress = hardPityBefore / 80.0;
-        return baseLegendary + (1.0 - baseLegendary) * progress;
-    }
-
-    /// <summary>
-    /// Get the class ID associated with a banner type
-    /// </summary>
-    private string GetClassIdForBanner(BannerType banner) =>
-        banner switch
-        {
-            BannerType.Starter => "tide",
-            BannerType.Standard => "ember",
-            BannerType.Featured => "bloom",
-            BannerType.Part => "gale",
-            _ => "tide"
-        };
-
-    /// <summary>
-    /// Convert a duplicate creature to Echo currency.
-    /// </summary>
-    public int ConvertDuplicateToEcho(int baseEchoAmount = 50)
-    {
-        // Duplicate conversion: base amount scaled by rarity
-        return baseEchoAmount; // simplified - caller provides scaled amount
-    }
-
-    /// <summary>
-    /// Serialize the RngStream state for saving with the player save.
-    /// </summary>
-    public string SaveState() => _rng.Serialize();
-
-    /// <summary>
-    /// Generate a pity summary string for UI display.
-    /// </summary>
-    public string PitySummary(BannerType banner) => "Pity: " + SoftPityCountForBanner(banner) + "/10 soft, " + HardPityCountForBanner(banner) + "/80 hard";
-
-    /// <summary>
-    /// Run 1,000,000 pulls for sim:gacha verification.
-    /// Returns the aggregate statistics.
-    /// </summary>
-    public GachaSimulationStats SimulateOneMillionPulls()
-    {
-        int totalPulls = 1_000_000;
-        int commonCount = 0;
-        int rareCount = 0;
-        int legendaryCount = 0;
-        int featuredCount = 0;
-
-        // Single engine for the full 1M pulls tracking
-        var simEngine = new SummonEngine("sim:1m:baseline");
-        for (int i = 0; i < totalPulls; i++)
-        {
-            BannerType banner = (BannerType)(i % 4);
-            var result = simEngine.Summon(banner);
-            switch (result.Rarity)
-            {
-                case Rarity.Common: commonCount++; break;
-                case Rarity.Rare: rareCount++; break;
-                case Rarity.Legendary:
-                    legendaryCount++;
-                    if (result.WasFeatured) featuredCount++;
-                    break;
-            }
-        }
-
-        double commonPct = (double)commonCount / totalPulls * 100.0;
-        double rarePct = (double)rareCount / totalPulls * 100.0;
-        double legendaryPct = (double)legendaryCount / totalPulls * 100.0;
-        double featuredPct = legendaryCount > 0 ? (double)featuredCount / legendaryCount * 100.0 : 0.0;
-
-        return new GachaSimulationStats
-        {
-            TotalPulls = totalPulls,
-            CommonCount = commonCount,
-            RareCount = rareCount,
-            LegendaryCount = legendaryCount,
-            FeaturedCount = featuredCount,
-            CommonPct = commonPct,
-            RarePct = rarePct,
-            LegendaryPct = legendaryPct,
-            FeaturedPct = featuredPct,
-            ExpectedCommonPct = 65.0,
-            ExpectedRarePct = 20.0,
-            ExpectedLegendaryPct = 15.0,
-            ExpectedFeaturedPctOfLegendary = 33.33
-        };
+        return MaxPullsBetweenEpicPlus <= 10
+            && MaxPullsBetweenLegendaries <= 80
+            && ConsecutiveOffBannerLegendaries == 0;
     }
 }
 
 /// <summary>
-/// Statistics from the sim:gacha 1M-pull verification.
+/// Pure deterministic C# summoning engine with dedicated RngStream,
+/// data-driven rates/pity from summon.json, 50/50 featured guarantee,
+/// Echo duplicate conversion, Codex tracking, and 1M-pull sim:gacha.
 /// </summary>
-public sealed class GachaSimulationStats
+public static class SummonEngine
 {
-    public int TotalPulls { get; set; }
-    public int CommonCount { get; set; }
-    public int RareCount { get; set; }
-    public int LegendaryCount { get; set; }
-    public int FeaturedCount { get; set; }
-    public double CommonPct { get; set; }
-    public double RarePct { get; set; }
-    public double LegendaryPct { get; set; }
-    public double FeaturedPct { get; set; }
-    public double ExpectedCommonPct { get; set; }
-    public double ExpectedRarePct { get; set; }
-    public double ExpectedLegendaryPct { get; set; }
-    public double ExpectedFeaturedPctOfLegendary { get; set; }
-
-    /// <summary>Verify that computed percentages are within tolerance of expected.</summary>
-    public bool VerifyWithinTolerance(double commonTol = 0.15, double rareTol = 0.15, double legendaryTol = 0.15)
+    private static readonly SummonRarity[] RarityDesc =
     {
-        bool commonOk = Math.Abs(CommonPct - ExpectedCommonPct) <= commonTol;
-        bool rareOk = Math.Abs(RarePct - ExpectedRarePct) <= rareTol;
-        bool legendaryOk = Math.Abs(LegendaryPct - ExpectedLegendaryPct) <= legendaryTol;
-        bool featuredOk = Math.Abs(FeaturedPct - ExpectedFeaturedPctOfLegendary) <= 0.10;
-        return commonOk && rareOk && legendaryOk && featuredOk;
+        SummonRarity.Legendary,
+        SummonRarity.Epic,
+        SummonRarity.Rare,
+        SummonRarity.Uncommon,
+        SummonRarity.Common,
+    };
+
+    public static SummonCatalog LoadCatalog(string summonJsonPath)
+    {
+        string raw = File.ReadAllText(summonJsonPath);
+        SummonCatalog? cat = JsonSerializer.Deserialize<SummonCatalog>(raw);
+        if (cat == null)
+            throw new InvalidDataException($"Failed to parse {summonJsonPath}");
+        ValidateCatalog(cat);
+        return cat;
+    }
+
+    public static void ValidateCatalog(SummonCatalog cat)
+    {
+        if (cat.CostSingle <= 0 || cat.CostTen <= 0)
+            throw new InvalidDataException("Summon costs must be positive.");
+        if (cat.Pity.EpicGuaranteedAt != 10 || cat.Pity.LegendarySoftStart != 60 || cat.Pity.LegendaryHardAt != 80)
+            throw new InvalidDataException("Pity thresholds must match 10 / 60 / 80.");
+        double sum = 0.0;
+        foreach (SummonRarity r in Enum.GetValues<SummonRarity>())
+            sum += cat.GetBaseRate(r);
+        if (Math.Abs(sum - 1.0) > 1e-6)
+            throw new InvalidDataException($"BaseRates must sum to 1.0, got {sum:F6}");
+        if (cat.Banners.Count < 4)
+            throw new InvalidDataException("Expected 4 canon banners.");
+        foreach (BannerDef b in cat.Banners)
+        {
+            if (b.PoolIds.Count == 0 || b.FeaturedIds.Count == 0)
+                throw new InvalidDataException($"Banner {b.Id} has empty pool/featured list.");
+        }
+    }
+
+    public static BannerPityState GetOrCreatePity(SaveFile save, BannerDef banner)
+    {
+        string key = string.IsNullOrEmpty(banner.PityGroup) ? banner.Id : banner.PityGroup;
+        if (!save.Summon.PityByGroup.TryGetValue(key, out BannerPityState? st))
+        {
+            st = new BannerPityState();
+            save.Summon.PityByGroup[key] = st;
+        }
+        return st;
+    }
+
+    public static int GetCost(SummonCatalog catalog, int count) =>
+        count == 10 ? catalog.CostTen : catalog.CostSingle * count;
+
+    public static List<SummonPullOutcome> ExecutePulls(
+        SaveFile save,
+        SummonCatalog catalog,
+        ContentRegistry? registry,
+        string bannerId,
+        int count,
+        string? starterClassId = null)
+    {
+        if (count != 1 && count != 10)
+            throw new ArgumentException("Pull count must be 1 or 10.");
+
+        BannerDef banner = catalog.GetBanner(bannerId);
+        if (banner.IsOneTime && save.Summon.StarterClaimed)
+            throw new InvalidOperationException("Starter Shrine has already been claimed.");
+
+        int cost = GetCost(catalog, count);
+        if (save.Currencies.Sigils < cost)
+            throw new InvalidOperationException($"Not enough Sigils ({save.Currencies.Sigils} < {cost}).");
+
+        save.Currencies.Sigils -= cost;
+        if (banner.IsOneTime)
+            save.Summon.StarterClaimed = true;
+
+        RngStream rng = RngStream.Deserialize(save.Rng.Gacha);
+        BannerPityState pity = GetOrCreatePity(save, banner);
+        var outcomes = new List<SummonPullOutcome>(count);
+
+        for (int i = 0; i < count; i++)
+        {
+            SummonPullOutcome outcome = RollSingle(save, catalog, registry, banner, pity, rng, starterClassId, out _);
+            outcomes.Add(outcome);
+        }
+
+        save.Rng.Gacha = rng.Serialize();
+        return outcomes;
+    }
+
+    private static SummonPullOutcome RollSingle(
+        SaveFile save,
+        SummonCatalog catalog,
+        ContentRegistry? registry,
+        BannerDef banner,
+        BannerPityState pity,
+        RngStream rng,
+        string? starterClassId,
+        out bool wasRawBaseRoll)
+    {
+        double baseLeg = catalog.GetBaseRate(SummonRarity.Legendary);
+        double legChance = baseLeg;
+        bool legPityActive = pity.LegendaryPity >= catalog.Pity.LegendarySoftStart - 1;
+        if (pity.LegendaryPity >= catalog.Pity.LegendaryHardAt - 1)
+        {
+            legChance = 1.0;
+        }
+        else if (legPityActive)
+        {
+            int stepsIntoSoft = pity.LegendaryPity - (catalog.Pity.LegendarySoftStart - 2);
+            legChance = Math.Min(1.0, baseLeg + stepsIntoSoft * catalog.Pity.LegendarySoftStep);
+        }
+
+        bool epicPityDue = pity.EpicPity >= catalog.Pity.EpicGuaranteedAt - 1;
+        wasRawBaseRoll = !legPityActive && !epicPityDue && banner.MinRarityEnum == SummonRarity.Common;
+
+        SummonRarity rarity;
+        if (legChance >= 1.0)
+        {
+            rarity = SummonRarity.Legendary;
+        }
+        else if (legPityActive)
+        {
+            rarity = rng.Chance(legChance)
+                ? SummonRarity.Legendary
+                : RollNonLegendary(catalog, rng, epicPityDue);
+        }
+        else
+        {
+            rarity = RollBaseRarity(catalog, rng);
+            if (epicPityDue && rarity < SummonRarity.Epic)
+                rarity = SummonRarity.Epic;
+        }
+
+        if (rarity < banner.MinRarityEnum)
+            rarity = banner.MinRarityEnum;
+
+        bool wasFeatured = false;
+        string itemId;
+        if (rarity == SummonRarity.Legendary)
+        {
+            if (pity.FeaturedGuaranteed || rng.Chance(banner.FeaturedRate))
+            {
+                wasFeatured = true;
+                pity.FeaturedGuaranteed = false;
+                itemId = PickStarterOrPool(banner.FeaturedIds, starterClassId, rng);
+            }
+            else
+            {
+                pity.FeaturedGuaranteed = true;
+                var offBanner = banner.PoolIds.Where(id => !banner.FeaturedIds.Contains(id)).ToList();
+                itemId = offBanner.Count > 0
+                    ? rng.Pick(offBanner)
+                    : PickStarterOrPool(banner.PoolIds, starterClassId, rng);
+            }
+            pity.LegendaryPity = 0;
+            pity.EpicPity = 0;
+        }
+        else
+        {
+            pity.LegendaryPity++;
+            pity.EpicPity = rarity >= SummonRarity.Epic ? 0 : pity.EpicPity + 1;
+            itemId = PickStarterOrPool(banner.PoolIds, starterClassId, rng);
+        }
+
+        save.Summon.TotalPulls++;
+        int pullIndex = save.Summon.TotalPulls;
+
+        bool isNew = !save.Summon.Codex.TryGetValue(itemId, out CodexEntry? codex);
+        int echoGranted = isNew ? 0 : catalog.GetDuplicateEcho(rarity);
+        if (isNew)
+        {
+            codex = new CodexEntry
+            {
+                ItemId = itemId,
+                PoolType = banner.PoolType,
+                HighestRarity = rarity.ToString(),
+                Stars = 1,
+                OwnedCount = 1,
+                FirstBannerId = banner.Id,
+            };
+            save.Summon.Codex[itemId] = codex;
+        }
+        else
+        {
+            codex!.OwnedCount++;
+            if (Enum.TryParse<SummonRarity>(codex.HighestRarity, true, out var prevR) && rarity > prevR)
+                codex.HighestRarity = rarity.ToString();
+            save.Currencies.Echo += echoGranted;
+        }
+
+        if (banner.PoolType == "part")
+        {
+            save.PartInventory[itemId] = save.PartInventory.GetValueOrDefault(itemId, 0) + 1;
+        }
+        else if (isNew && registry != null && registry.FramesById.ContainsKey(itemId))
+        {
+            CreatureInstance inst = GenomeModel.CreateCreatureFromFrame($"sum_{pullIndex}_{itemId}", itemId, registry);
+            save.Box.Add(inst);
+        }
+
+        save.Summon.History.Insert(0, new SummonHistoryEntry
+        {
+            PullIndex = pullIndex,
+            BannerId = banner.Id,
+            ItemId = itemId,
+            PoolType = banner.PoolType,
+            Rarity = rarity.ToString(),
+            WasFeatured = wasFeatured,
+            WasDuplicate = !isNew,
+            EchoGranted = echoGranted,
+        });
+        if (save.Summon.History.Count > catalog.MaxHistory)
+            save.Summon.History.RemoveRange(catalog.MaxHistory, save.Summon.History.Count - catalog.MaxHistory);
+
+        return new SummonPullOutcome(
+            pullIndex,
+            banner.Id,
+            itemId,
+            banner.PoolType,
+            rarity,
+            wasFeatured,
+            !isNew,
+            echoGranted,
+            pity.EpicPity,
+            pity.LegendaryPity,
+            pity.FeaturedGuaranteed);
+    }
+
+    private static string PickStarterOrPool(IReadOnlyList<string> pool, string? starterClassId, RngStream rng)
+    {
+        if (!string.IsNullOrEmpty(starterClassId))
+        {
+            string? match = pool.FirstOrDefault(id => id.EndsWith($"_{starterClassId}", StringComparison.Ordinal));
+            if (match != null) return match;
+        }
+        return rng.Pick(pool);
+    }
+
+    private static SummonRarity RollBaseRarity(SummonCatalog catalog, RngStream rng)
+    {
+        double roll = rng.Next();
+        double acc = 0.0;
+        foreach (SummonRarity r in RarityDesc)
+        {
+            acc += catalog.GetBaseRate(r);
+            if (roll < acc) return r;
+        }
+        return SummonRarity.Common;
+    }
+
+    private static SummonRarity RollNonLegendary(SummonCatalog catalog, RngStream rng, bool epicMin)
+    {
+        if (epicMin) return SummonRarity.Epic;
+        double nonLegTotal = 1.0 - catalog.GetBaseRate(SummonRarity.Legendary);
+        double roll = rng.Next() * nonLegTotal;
+        double acc = 0.0;
+        foreach (SummonRarity r in new[] { SummonRarity.Epic, SummonRarity.Rare, SummonRarity.Uncommon, SummonRarity.Common })
+        {
+            acc += catalog.GetBaseRate(r);
+            if (roll < acc) return r;
+        }
+        return SummonRarity.Common;
+    }
+
+    public static bool PromoteStar(SaveFile save, SummonCatalog catalog, string itemId, out int newStars, out int costSpent)
+    {
+        newStars = 0;
+        costSpent = 0;
+        if (!save.Summon.Codex.TryGetValue(itemId, out CodexEntry? entry) || entry.Stars >= 5)
+            return false;
+        if (entry.Stars < 1 || entry.Stars >= catalog.StarPromoteCosts.Count)
+            return false;
+
+        int cost = catalog.StarPromoteCosts[entry.Stars];
+        if (save.Currencies.Echo < cost)
+            return false;
+
+        save.Currencies.Echo -= cost;
+        entry.Stars++;
+        foreach (CreatureInstance c in save.Box.Concat(save.Party))
+        {
+            if (c.Genome.FrameId == itemId && c.Stars < entry.Stars)
+                c.Stars = entry.Stars;
+        }
+        newStars = entry.Stars;
+        costSpent = cost;
+        return true;
+    }
+
+    public static GachaSimReport RunMonteCarlo(
+        SummonCatalog catalog,
+        string bannerId = "featured",
+        int totalPulls = 1_000_000,
+        string seed = "sim:gacha:1m")
+    {
+        BannerDef banner = catalog.GetBanner(bannerId);
+        var save = SaveSystem.CreateEmptySave(0, "sim");
+        save.Currencies.Sigils = totalPulls * catalog.CostSingle;
+        RngStream rng = RngStream.Create(seed);
+        BannerPityState pity = GetOrCreatePity(save, banner);
+
+        var rawCounts = Enum.GetValues<SummonRarity>().ToDictionary(r => r, _ => 0);
+        int rawTotal = 0;
+        int pullsSinceEpic = 0, maxSinceEpic = 0;
+        int pullsSinceLeg = 0, maxSinceLeg = 0;
+        int legCount = 0, featCount = 0;
+        int consecOffBanner = 0, maxConsecOffBanner = 0;
+
+        for (int i = 0; i < totalPulls; i++)
+        {
+            // Keep history bounded in-place without O(N) List.Insert(0) overhead during 1M loop
+            if (save.Summon.History.Count >= catalog.MaxHistory)
+                save.Summon.History.Clear();
+
+            SummonPullOutcome res = RollSingle(save, catalog, null, banner, pity, rng, null, out bool wasRaw);
+            if (wasRaw)
+            {
+                rawTotal++;
+                rawCounts[res.Rarity]++;
+            }
+
+            pullsSinceEpic++;
+            pullsSinceLeg++;
+            if (res.Rarity >= SummonRarity.Epic)
+            {
+                if (pullsSinceEpic > maxSinceEpic) maxSinceEpic = pullsSinceEpic;
+                pullsSinceEpic = 0;
+            }
+            if (res.Rarity == SummonRarity.Legendary)
+            {
+                if (pullsSinceLeg > maxSinceLeg) maxSinceLeg = pullsSinceLeg;
+                pullsSinceLeg = 0;
+                legCount++;
+                if (res.WasFeatured)
+                {
+                    featCount++;
+                    consecOffBanner = 0;
+                }
+                else
+                {
+                    consecOffBanner++;
+                    if (consecOffBanner > maxConsecOffBanner) maxConsecOffBanner = consecOffBanner;
+                }
+            }
+        }
+
+        var rawObs = new Dictionary<SummonRarity, double>();
+        var expPct = new Dictionary<SummonRarity, double>();
+        foreach (SummonRarity r in Enum.GetValues<SummonRarity>())
+        {
+            rawObs[r] = rawTotal > 0 ? rawCounts[r] * 100.0 / rawTotal : 0.0;
+            expPct[r] = catalog.GetBaseRate(r) * 100.0;
+        }
+
+        double featPct = legCount > 0 ? featCount * 100.0 / legCount : 0.0;
+        return new GachaSimReport(
+            totalPulls,
+            rawTotal,
+            rawObs,
+            expPct,
+            maxSinceEpic,
+            maxSinceLeg,
+            Math.Max(0, maxConsecOffBanner - 1),
+            featPct,
+            legCount);
     }
 }

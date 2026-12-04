@@ -1,0 +1,204 @@
+{
+  "graphs": [
+    {
+      "id": "dlg_scholar_ch1",
+      "npcId": "npc_scholar_healer",
+      "entryNodeId": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speakerKey": "speaker.scholar",
+          "textKey": "dlg.scholar.n1",
+          "setFlags": [],
+          "incCounters": {},
+          "choices": [
+            {
+              "textKey": "dlg.scholar.c1_truth",
+              "nextNodeId": "n2_truth",
+              "setFlags": ["truth_demanded_r1", "ch1_briefed"],
+              "incCounters": {}
+            },
+            {
+              "textKey": "dlg.scholar.c1_prep",
+              "nextNodeId": "n2_prep",
+              "setFlags": ["pragmatic_r1", "ch1_briefed"],
+              "incCounters": {}
+            }
+          ]
+        },
+        {
+          "id": "n2_truth",
+          "speakerKey": "speaker.scholar",
+          "textKey": "dlg.scholar.n2_truth",
+          "setFlags": [],
+          "incCounters": {},
+          "choices": [
+            {
+              "textKey": "dlg.common.continue",
+              "nextNodeId": null,
+              "setFlags": [],
+              "incCounters": {}
+            }
+          ]
+        },
+        {
+          "id": "n2_prep",
+          "speakerKey": "speaker.scholar",
+          "textKey": "dlg.scholar.n2_prep",
+          "setFlags": [],
+          "incCounters": {},
+          "choices": [
+            {
+              "textKey": "dlg.common.continue",
+              "nextNodeId": null,
+              "setFlags": [],
+              "incCounters": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_trickster_ch1",
+      "npcId": "npc_trickster",
+      "entryNodeId": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speakerKey": "speaker.trickster",
+          "textKey": "dlg.trickster.n1",
+          "setFlags": [],
+          "incCounters": {},
+          "choices": [
+            {
+              "textKey": "dlg.trickster.c1_patrols",
+              "nextNodeId": "n2",
+              "setFlags": ["trickster_tip_r1", "ch1_ridge_intel"],
+              "incCounters": {}
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "speakerKey": "speaker.trickster",
+          "textKey": "dlg.trickster.n2",
+          "setFlags": [],
+          "incCounters": {},
+          "choices": [
+            {
+              "textKey": "dlg.common.leave",
+              "nextNodeId": null,
+              "setFlags": [],
+              "incCounters": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_scavenger_ch1",
+      "npcId": "npc_scavenger_trader",
+      "entryNodeId": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speakerKey": "speaker.scavenger",
+          "textKey": "dlg.scavenger.n1",
+          "setFlags": [],
+          "incCounters": {},
+          "choices": [
+            {
+              "textKey": "dlg.scavenger.c1_warn",
+              "nextNodeId": "n2",
+              "setFlags": ["exposed_scholars_r1"],
+              "incCounters": {}
+            },
+            {
+              "textKey": "dlg.common.leave",
+              "nextNodeId": null,
+              "setFlags": [],
+              "incCounters": {}
+            }
+          ]
+        },
+        {
+          "id": "n2",
+          "speakerKey": "speaker.scavenger",
+          "textKey": "dlg.scavenger.n2",
+          "setFlags": [],
+          "incCounters": {},
+          "choices": [
+            {
+              "textKey": "dlg.common.leave",
+              "nextNodeId": null,
+              "setFlags": [],
+              "incCounters": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_ch1_boss_dilemma",
+      "npcId": "boss_taint_warden",
+      "entryNodeId": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "speakerKey": "speaker.narrator",
+          "textKey": "dlg.dilemma.n1",
+          "setFlags": [],
+          "incCounters": {},
+          "choices": [
+            {
+              "textKey": "dlg.dilemma.c1_expose",
+              "nextNodeId": "n2_expose",
+              "setFlags": ["ch1_dilemma_exposed", "ch1_dilemma_resolved"],
+              "incCounters": {}
+            },
+            {
+              "textKey": "dlg.dilemma.c1_seal",
+              "nextNodeId": "n2_seal",
+              "setFlags": ["ch1_dilemma_sealed", "ch1_dilemma_resolved"],
+              "incCounters": {}
+            }
+          ]
+        },
+        {
+          "id": "n2_expose",
+          "speakerKey": "speaker.scholar",
+          "textKey": "dlg.dilemma.n2_expose",
+          "setFlags": [],
+          "incCounters": {},
+          "triggerCutsceneId": "cs_ch1_climax",
+          "choices": [
+            {
+              "textKey": "dlg.common.continue",
+              "nextNodeId": null,
+              "setFlags": [],
+              "incCounters": {},
+              "triggerCutsceneId": "cs_ch1_climax"
+            }
+          ]
+        },
+        {
+          "id": "n2_seal",
+          "speakerKey": "speaker.trickster",
+          "textKey": "dlg.dilemma.n2_seal",
+          "setFlags": [],
+          "incCounters": {},
+          "triggerCutsceneId": "cs_ch1_climax",
+          "choices": [
+            {
+              "textKey": "dlg.common.continue",
+              "nextNodeId": null,
+              "setFlags": [],
+              "incCounters": {},
+              "triggerCutsceneId": "cs_ch1_climax"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

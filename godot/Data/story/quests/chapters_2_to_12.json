@@ -1,0 +1,970 @@
+{
+  "canonVersion": 10,
+  "quests": [
+    {
+      "id": "sq_region1_1",
+      "chapter": 1,
+      "titleKey": "quest.sq_region1_1.title",
+      "summaryKey": "quest.sq_region1_1.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region1_1_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region1_1_step1",
+          "objectiveKey": "quest.sq_region1_1.s1",
+          "requiredFlags": [
+            "ch1_briefed"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region1_2",
+      "chapter": 1,
+      "titleKey": "quest.sq_region1_2.title",
+      "summaryKey": "quest.sq_region1_2.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region1_2_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region1_2_step1",
+          "objectiveKey": "quest.sq_region1_2.s1",
+          "requiredFlags": [
+            "ch1_ridge_intel"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region1_3",
+      "chapter": 1,
+      "titleKey": "quest.sq_region1_3.title",
+      "summaryKey": "quest.sq_region1_3.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region1_3_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region1_3_step1",
+          "objectiveKey": "quest.sq_region1_3.s1",
+          "requiredFlags": [
+            "trial_1_cleared"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region2_1",
+      "chapter": 2,
+      "titleKey": "quest.sq_region2_1.title",
+      "summaryKey": "quest.sq_region2_1.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region2_1_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region2_1_step1",
+          "objectiveKey": "quest.sq_region2_1.s1",
+          "requiredFlags": [
+            "flag_npc_r2_surveyor_talked"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region2_2",
+      "chapter": 2,
+      "titleKey": "quest.sq_region2_2.title",
+      "summaryKey": "quest.sq_region2_2.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region2_2_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region2_2_step1",
+          "objectiveKey": "quest.sq_region2_2.s1",
+          "requiredFlags": [
+            "flag_npc_r2_nomad_talked"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region2_3",
+      "chapter": 2,
+      "titleKey": "quest.sq_region2_3.title",
+      "summaryKey": "quest.sq_region2_3.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region2_3_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region2_3_step1",
+          "objectiveKey": "quest.sq_region2_3.s1",
+          "requiredFlags": [
+            "trial_2_cleared"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region3_1",
+      "chapter": 3,
+      "titleKey": "quest.sq_region3_1.title",
+      "summaryKey": "quest.sq_region3_1.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region3_1_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region3_1_step1",
+          "objectiveKey": "quest.sq_region3_1.s1",
+          "requiredFlags": [
+            "flag_npc_r3_warden_talked"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region3_2",
+      "chapter": 3,
+      "titleKey": "quest.sq_region3_2.title",
+      "summaryKey": "quest.sq_region3_2.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region3_2_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region3_2_step1",
+          "objectiveKey": "quest.sq_region3_2.s1",
+          "requiredFlags": [
+            "flag_npc_r3_archivist_talked"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region3_3",
+      "chapter": 3,
+      "titleKey": "quest.sq_region3_3.title",
+      "summaryKey": "quest.sq_region3_3.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region3_3_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region3_3_step1",
+          "objectiveKey": "quest.sq_region3_3.s1",
+          "requiredFlags": [
+            "trial_3_cleared"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region4_1",
+      "chapter": 4,
+      "titleKey": "quest.sq_region4_1.title",
+      "summaryKey": "quest.sq_region4_1.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region4_1_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region4_1_step1",
+          "objectiveKey": "quest.sq_region4_1.s1",
+          "requiredFlags": [
+            "flag_npc_r4_herbalist_talked"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region4_2",
+      "chapter": 4,
+      "titleKey": "quest.sq_region4_2.title",
+      "summaryKey": "quest.sq_region4_2.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region4_2_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region4_2_step1",
+          "objectiveKey": "quest.sq_region4_2.s1",
+          "requiredFlags": [
+            "flag_npc_r4_ferryman_talked"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region4_3",
+      "chapter": 4,
+      "titleKey": "quest.sq_region4_3.title",
+      "summaryKey": "quest.sq_region4_3.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region4_3_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region4_3_step1",
+          "objectiveKey": "quest.sq_region4_3.s1",
+          "requiredFlags": [
+            "trial_4_cleared"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region5_1",
+      "chapter": 5,
+      "titleKey": "quest.sq_region5_1.title",
+      "summaryKey": "quest.sq_region5_1.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region5_1_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region5_1_step1",
+          "objectiveKey": "quest.sq_region5_1.s1",
+          "requiredFlags": [
+            "flag_npc_r5_mycologist_talked"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region5_2",
+      "chapter": 5,
+      "titleKey": "quest.sq_region5_2.title",
+      "summaryKey": "quest.sq_region5_2.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region5_2_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region5_2_step1",
+          "objectiveKey": "quest.sq_region5_2.s1",
+          "requiredFlags": [
+            "flag_npc_r5_cantor_talked"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region5_3",
+      "chapter": 5,
+      "titleKey": "quest.sq_region5_3.title",
+      "summaryKey": "quest.sq_region5_3.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region5_3_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region5_3_step1",
+          "objectiveKey": "quest.sq_region5_3.s1",
+          "requiredFlags": [
+            "trial_5_cleared"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region6_1",
+      "chapter": 6,
+      "titleKey": "quest.sq_region6_1.title",
+      "summaryKey": "quest.sq_region6_1.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region6_1_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region6_1_step1",
+          "objectiveKey": "quest.sq_region6_1.s1",
+          "requiredFlags": [
+            "flag_npc_r6_stoker_talked"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region6_2",
+      "chapter": 6,
+      "titleKey": "quest.sq_region6_2.title",
+      "summaryKey": "quest.sq_region6_2.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region6_2_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region6_2_step1",
+          "objectiveKey": "quest.sq_region6_2.s1",
+          "requiredFlags": [
+            "flag_npc_r6_deserter_talked"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region6_3",
+      "chapter": 6,
+      "titleKey": "quest.sq_region6_3.title",
+      "summaryKey": "quest.sq_region6_3.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region6_3_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region6_3_step1",
+          "objectiveKey": "quest.sq_region6_3.s1",
+          "requiredFlags": [
+            "trial_6_cleared"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region7_1",
+      "chapter": 7,
+      "titleKey": "quest.sq_region7_1.title",
+      "summaryKey": "quest.sq_region7_1.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region7_1_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region7_1_step1",
+          "objectiveKey": "quest.sq_region7_1.s1",
+          "requiredFlags": [
+            "flag_npc_r7_diver_talked"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region7_2",
+      "chapter": 7,
+      "titleKey": "quest.sq_region7_2.title",
+      "summaryKey": "quest.sq_region7_2.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region7_2_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region7_2_step1",
+          "objectiveKey": "quest.sq_region7_2.s1",
+          "requiredFlags": [
+            "flag_npc_r7_chronist_talked"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region7_3",
+      "chapter": 7,
+      "titleKey": "quest.sq_region7_3.title",
+      "summaryKey": "quest.sq_region7_3.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region7_3_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region7_3_step1",
+          "objectiveKey": "quest.sq_region7_3.s1",
+          "requiredFlags": [
+            "trial_7_cleared"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region8_1",
+      "chapter": 8,
+      "titleKey": "quest.sq_region8_1.title",
+      "summaryKey": "quest.sq_region8_1.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region8_1_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region8_1_step1",
+          "objectiveKey": "quest.sq_region8_1.s1",
+          "requiredFlags": [
+            "flag_npc_r8_botanist_talked"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region8_2",
+      "chapter": 8,
+      "titleKey": "quest.sq_region8_2.title",
+      "summaryKey": "quest.sq_region8_2.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region8_2_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region8_2_step1",
+          "objectiveKey": "quest.sq_region8_2.s1",
+          "requiredFlags": [
+            "flag_npc_r8_scout_talked"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region8_3",
+      "chapter": 8,
+      "titleKey": "quest.sq_region8_3.title",
+      "summaryKey": "quest.sq_region8_3.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region8_3_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region8_3_step1",
+          "objectiveKey": "quest.sq_region8_3.s1",
+          "requiredFlags": [
+            "trial_8_cleared"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region9_1",
+      "chapter": 9,
+      "titleKey": "quest.sq_region9_1.title",
+      "summaryKey": "quest.sq_region9_1.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region9_1_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region9_1_step1",
+          "objectiveKey": "quest.sq_region9_1.s1",
+          "requiredFlags": [
+            "flag_npc_r9_inquisitor_talked"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region9_2",
+      "chapter": 9,
+      "titleKey": "quest.sq_region9_2.title",
+      "summaryKey": "quest.sq_region9_2.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region9_2_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region9_2_step1",
+          "objectiveKey": "quest.sq_region9_2.s1",
+          "requiredFlags": [
+            "flag_npc_r9_rival_envoy_talked"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region9_3",
+      "chapter": 9,
+      "titleKey": "quest.sq_region9_3.title",
+      "summaryKey": "quest.sq_region9_3.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region9_3_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region9_3_step1",
+          "objectiveKey": "quest.sq_region9_3.s1",
+          "requiredFlags": [
+            "trial_9_cleared"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region_hidden_1",
+      "chapter": 10,
+      "titleKey": "quest.sq_region_hidden_1.title",
+      "summaryKey": "quest.sq_region_hidden_1.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region_hidden_1_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region_hidden_1_step1",
+          "objectiveKey": "quest.sq_region_hidden_1.s1",
+          "requiredFlags": [
+            "flag_npc_rh_echo_talked"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region_hidden_2",
+      "chapter": 10,
+      "titleKey": "quest.sq_region_hidden_2.title",
+      "summaryKey": "quest.sq_region_hidden_2.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region_hidden_2_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region_hidden_2_step1",
+          "objectiveKey": "quest.sq_region_hidden_2.s1",
+          "requiredFlags": [
+            "flag_npc_rh_witness_talked"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "sq_region_hidden_3",
+      "chapter": 10,
+      "titleKey": "quest.sq_region_hidden_3.title",
+      "summaryKey": "quest.sq_region_hidden_3.summary",
+      "requiresFlags": [],
+      "completeFlag": "sq_region_hidden_3_done",
+      "rewardCoins": 40,
+      "rewardSigils": 1,
+      "steps": [
+        {
+          "id": "sq_region_hidden_3_step1",
+          "objectiveKey": "quest.sq_region_hidden_3.s1",
+          "requiredFlags": [
+            "trial_hidden_cleared"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 20,
+          "rewardSigils": 0
+        }
+      ]
+    },
+    {
+      "id": "ch2_bone_wastes",
+      "chapter": 2,
+      "titleKey": "quest.ch2_bone_wastes.title",
+      "summaryKey": "quest.ch2_bone_wastes.summary",
+      "requiresFlags": [
+        "ch1_complete"
+      ],
+      "completeFlag": "ch2_complete",
+      "rewardCoins": 120,
+      "rewardSigils": 3,
+      "steps": [
+        {
+          "id": "ch2_bone_wastes_s1",
+          "objectiveKey": "quest.ch2_bone_wastes.s1",
+          "requiredFlags": [
+            "trial_2_cleared"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 50,
+          "rewardSigils": 1
+        }
+      ]
+    },
+    {
+      "id": "ch3_rime_viaduct",
+      "chapter": 3,
+      "titleKey": "quest.ch3_rime_viaduct.title",
+      "summaryKey": "quest.ch3_rime_viaduct.summary",
+      "requiresFlags": [
+        "ch2_complete"
+      ],
+      "completeFlag": "ch3_complete",
+      "rewardCoins": 130,
+      "rewardSigils": 3,
+      "steps": [
+        {
+          "id": "ch3_rime_viaduct_s1",
+          "objectiveKey": "quest.ch3_rime_viaduct.s1",
+          "requiredFlags": [
+            "trial_3_cleared"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 50,
+          "rewardSigils": 1
+        }
+      ]
+    },
+    {
+      "id": "ch4_lymph_sump",
+      "chapter": 4,
+      "titleKey": "quest.ch4_lymph_sump.title",
+      "summaryKey": "quest.ch4_lymph_sump.summary",
+      "requiresFlags": [
+        "ch3_complete"
+      ],
+      "completeFlag": "ch4_complete",
+      "rewardCoins": 140,
+      "rewardSigils": 3,
+      "steps": [
+        {
+          "id": "ch4_lymph_sump_s1",
+          "objectiveKey": "quest.ch4_lymph_sump.s1",
+          "requiredFlags": [
+            "trial_4_cleared"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 50,
+          "rewardSigils": 1
+        }
+      ]
+    },
+    {
+      "id": "ch5_spore_choir",
+      "chapter": 5,
+      "titleKey": "quest.ch5_spore_choir.title",
+      "summaryKey": "quest.ch5_spore_choir.summary",
+      "requiresFlags": [
+        "ch4_complete"
+      ],
+      "completeFlag": "ch5_complete",
+      "rewardCoins": 150,
+      "rewardSigils": 3,
+      "steps": [
+        {
+          "id": "ch5_spore_choir_s1",
+          "objectiveKey": "quest.ch5_spore_choir.s1",
+          "requiredFlags": [
+            "trial_5_cleared"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 50,
+          "rewardSigils": 1
+        }
+      ]
+    },
+    {
+      "id": "ch6_festival_ember",
+      "chapter": 6,
+      "titleKey": "quest.ch6_festival_ember.title",
+      "summaryKey": "quest.ch6_festival_ember.summary",
+      "requiresFlags": [
+        "ch5_complete"
+      ],
+      "completeFlag": "ch6_complete",
+      "rewardCoins": 160,
+      "rewardSigils": 3,
+      "steps": [
+        {
+          "id": "ch6_festival_ember_s1",
+          "objectiveKey": "quest.ch6_festival_ember.s1",
+          "requiredFlags": [
+            "trial_6_cleared"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 50,
+          "rewardSigils": 1
+        }
+      ]
+    },
+    {
+      "id": "ch7_drowned_metro",
+      "chapter": 7,
+      "titleKey": "quest.ch7_drowned_metro.title",
+      "summaryKey": "quest.ch7_drowned_metro.summary",
+      "requiresFlags": [
+        "ch6_complete"
+      ],
+      "completeFlag": "ch7_complete",
+      "rewardCoins": 170,
+      "rewardSigils": 3,
+      "steps": [
+        {
+          "id": "ch7_drowned_metro_s1",
+          "objectiveKey": "quest.ch7_drowned_metro.s1",
+          "requiredFlags": [
+            "trial_7_cleared"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 50,
+          "rewardSigils": 1
+        }
+      ]
+    },
+    {
+      "id": "ch8_graft_canopy",
+      "chapter": 8,
+      "titleKey": "quest.ch8_graft_canopy.title",
+      "summaryKey": "quest.ch8_graft_canopy.summary",
+      "requiresFlags": [
+        "ch7_complete"
+      ],
+      "completeFlag": "ch8_complete",
+      "rewardCoins": 180,
+      "rewardSigils": 3,
+      "steps": [
+        {
+          "id": "ch8_graft_canopy_s1",
+          "objectiveKey": "quest.ch8_graft_canopy.s1",
+          "requiredFlags": [
+            "trial_8_cleared"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 50,
+          "rewardSigils": 1
+        }
+      ]
+    },
+    {
+      "id": "ch9_pilgrimage",
+      "chapter": 9,
+      "titleKey": "quest.ch9_pilgrimage.title",
+      "summaryKey": "quest.ch9_pilgrimage.summary",
+      "requiresFlags": [
+        "ch8_complete"
+      ],
+      "completeFlag": "ch9_complete",
+      "rewardCoins": 190,
+      "rewardSigils": 3,
+      "steps": [
+        {
+          "id": "ch9_pilgrimage_s1",
+          "objectiveKey": "quest.ch9_pilgrimage.s1",
+          "requiredFlags": [
+            "trial_9_cleared"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 50,
+          "rewardSigils": 1
+        }
+      ]
+    },
+    {
+      "id": "ch10_taint_filter",
+      "chapter": 10,
+      "titleKey": "quest.ch10_taint_filter.title",
+      "summaryKey": "quest.ch10_taint_filter.summary",
+      "requiresFlags": [
+        "ch9_complete"
+      ],
+      "completeFlag": "ch10_complete",
+      "rewardCoins": 200,
+      "rewardSigils": 3,
+      "steps": [
+        {
+          "id": "ch10_taint_filter_s1",
+          "objectiveKey": "quest.ch10_taint_filter.s1",
+          "requiredFlags": [
+            "trial_9_cleared"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 50,
+          "rewardSigils": 1
+        }
+      ]
+    },
+    {
+      "id": "ch11_erased_vault",
+      "chapter": 11,
+      "titleKey": "quest.ch11_erased_vault.title",
+      "summaryKey": "quest.ch11_erased_vault.summary",
+      "requiresFlags": [
+        "ch10_complete"
+      ],
+      "completeFlag": "ch11_complete",
+      "rewardCoins": 210,
+      "rewardSigils": 3,
+      "steps": [
+        {
+          "id": "ch11_erased_vault_s1",
+          "objectiveKey": "quest.ch11_erased_vault.s1",
+          "requiredFlags": [
+            "trial_hidden_cleared"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 50,
+          "rewardSigils": 1
+        }
+      ]
+    },
+    {
+      "id": "ch12_final_dilemma",
+      "chapter": 12,
+      "titleKey": "quest.ch12_final_dilemma.title",
+      "summaryKey": "quest.ch12_final_dilemma.summary",
+      "requiresFlags": [
+        "ch11_complete"
+      ],
+      "completeFlag": "ch12_complete",
+      "rewardCoins": 220,
+      "rewardSigils": 3,
+      "steps": [
+        {
+          "id": "ch12_final_dilemma_s1",
+          "objectiveKey": "quest.ch12_final_dilemma.s1",
+          "requiredFlags": [
+            "trial_hidden_cleared"
+          ],
+          "requiredCounters": {},
+          "setFlagsOnComplete": [],
+          "rewardCoins": 50,
+          "rewardSigils": 1
+        }
+      ]
+    }
+  ]
+}
