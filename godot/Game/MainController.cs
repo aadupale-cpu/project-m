@@ -103,16 +103,16 @@ public partial class MainController : Node
 
     private void BuildTitleUi(CanvasLayer canvas)
     {
-        var box = new PanelContainer { Position = new Vector2(28, 28), CustomMinimumSize = new Vector2(360, 0) };
-        box.AddThemeStyleboxOverride("panel", UiHelper.MakePanelStyle(new Color("151921e8"), new Color("c9a255")));
+        var box = new PanelContainer { Position = new Vector2(20, 20), CustomMinimumSize = new Vector2(340, 0) };
+        box.AddThemeStyleboxOverride("panel", UiHelper.MakeReliquaryPanel());
         var col = new VBoxContainer { Theme = null };
         col.AddThemeConstantOverride("separation", 10);
 
         var title = new Label { Text = _reg.GetString("app.title") };
         title.AddThemeFontSizeOverride("font_size", 28);
-        title.AddThemeColorOverride("font_color", new Color("f9e6b3"));
-        var sub = new Label { Text = "Year 3337 · 2.5D HD-2D Biopunk Battler (Godot 4.7)" };
-        sub.AddThemeColorOverride("font_color", new Color("b6c4c0"));
+        title.AddThemeColorOverride("font_color", UiHelper.BrassGold);
+        var sub = new Label { Text = "Year 3337 · Porcelain Shells, Human Eyes Beneath", AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        sub.AddThemeColorOverride("font_color", UiHelper.PorcelainText);
 
         Button playBtn = UiHelper.MakeButton(_reg.GetString("title.battleArena"), new Color("2e6f56"), new Color("8de0a8"), 17);
         playBtn.Pressed += () => OpenTeamSelect();
@@ -141,15 +141,16 @@ public partial class MainController : Node
     private void BuildTeamSelectUi(CanvasLayer canvas)
     {
         var center = new CenterContainer { AnchorRight = 1, AnchorBottom = 1, Visible = false };
-        var card = new PanelContainer { CustomMinimumSize = new Vector2(780, 480) };
-        card.AddThemeStyleboxOverride("panel", UiHelper.MakePanelStyle(new Color("161a23f4"), new Color("c9a255")));
+        var card = new PanelContainer { CustomMinimumSize = new Vector2(680, 460) };
+        card.AddThemeStyleboxOverride("panel", UiHelper.MakeReliquaryPanel());
         var rootCol = new VBoxContainer();
         rootCol.AddThemeConstantOverride("separation", 10);
 
-        var head = new Label { Text = $"{_reg.GetString("team.heading")} — {_reg.GetString("team.subtitle")}" };
+        var head = new Label { Text = $"{_reg.GetString("team.heading")} — {_reg.GetString("team.subtitle")}", AutowrapMode = TextServer.AutowrapMode.WordSmart };
         head.AddThemeFontSizeOverride("font_size", 18);
         rootCol.AddChild(head);
 
+        var scroll = new ScrollContainer { CustomMinimumSize = new Vector2(640, 290) };
         var grid = new GridContainer { Columns = 2 };
         grid.AddThemeConstantOverride("h_separation", 10);
         grid.AddThemeConstantOverride("v_separation", 8);
@@ -162,8 +163,8 @@ public partial class MainController : Node
             string lore = frame.LoreKey != null ? _reg.GetString(frame.LoreKey) : "";
 
             Button btn = UiHelper.MakeButton($"{frame.Name} ({cls.Name}) | HP {(int)st.Hp} SPD {(int)st.Speed}\n{lore}",
-                new Color("232936"), Color.FromHtml(cls.ColorHex), 13);
-            btn.CustomMinimumSize = new Vector2(360, 68);
+                new Color("232936"), Color.FromHtml(cls.ColorHex), 12);
+            btn.CustomMinimumSize = new Vector2(305, 64);
             AtlasTexture? port = UiHelper.LoadIdlePortrait(frame.Id);
             if (port != null) { btn.Icon = port; btn.ExpandIcon = true; }
             string fid = frame.Id;
@@ -171,7 +172,8 @@ public partial class MainController : Node
             _frameButtons[fid] = btn;
             grid.AddChild(btn);
         }
-        rootCol.AddChild(grid);
+        scroll.AddChild(grid);
+        rootCol.AddChild(scroll);
 
         var diffRow = new HBoxContainer();
         diffRow.AddThemeConstantOverride("separation", 8);

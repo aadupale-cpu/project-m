@@ -72,8 +72,8 @@ public partial class SummonPanelController : Control
         var center = new CenterContainer { AnchorRight = 1, AnchorBottom = 1 };
         AddChild(center);
 
-        var card = new PanelContainer { CustomMinimumSize = new Vector2(920, 560) };
-        card.AddThemeStyleboxOverride("panel", UiHelper.MakePanelStyle(new Color("151923f8"), new Color("c9a255")));
+        var card = new PanelContainer { CustomMinimumSize = new Vector2(680, 480) };
+        card.AddThemeStyleboxOverride("panel", UiHelper.MakeReliquaryPanel());
         center.AddChild(card);
 
         var root = new VBoxContainer();

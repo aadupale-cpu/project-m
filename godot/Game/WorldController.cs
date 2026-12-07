@@ -36,6 +36,8 @@ public partial class WorldController : Node
     private Label _hudLbl = null!;
     private Label _questObjLbl = null!;
     private Label _toastLbl = null!;
+    private PanelContainer _emoteBubble = null!;
+    private double _emoteTimer;
     private Control _dialoguePanel = null!;
     private Label _dlgSpeakerLbl = null!;
     private Label _dlgBodyLbl = null!;
@@ -113,6 +115,11 @@ public partial class WorldController : Node
         {
             _autosaveTimer = 0.0;
             SaveSlotManager.SaveActiveAndAuto(_save);
+        }
+        if (_emoteTimer > 0.0)
+        {
+            _emoteTimer -= delta;
+            if (_emoteTimer <= 0.0) _emoteBubble.Visible = false;
         }
     }
 
@@ -209,8 +216,12 @@ public partial class WorldController : Node
         canvas.AddChild(_questObjLbl);
 
         _toastLbl = new Label { Position = new Vector2(20, 98), Text = "WASD/Arrows: Move  ·  E/Space: Interact" };
-        _toastLbl.AddThemeColorOverride("font_color", new Color("9de8c7"));
+        _toastLbl.AddThemeColorOverride("font_color", UiHelper.VitalSage);
         canvas.AddChild(_toastLbl);
+
+        _emoteBubble = UiHelper.MakeEmoteBubble("[?] Ready", UiHelper.BrassGold);
+        _emoteBubble.Position = new Vector2(20, 124);
+        canvas.AddChild(_emoteBubble);
 
         // Mobile >=48dp touch controls
         var dpad = new GridContainer { Columns = 3, Position = new Vector2(20, 520) };
@@ -395,21 +406,22 @@ public partial class WorldController : Node
         WorldInteraction? hit = WorldEngine.FindInteraction(_currentMap, _save);
         if (hit == null) { _toastLbl.Text = "Nothing nearby to interact with."; return; }
 
-        if (hit.Kind == "npc" && hit.Npc != null) { _audio.PlayTap((float)_save.Settings.MasterVolume); OpenNpcDialogue(hit.Npc); }
-        else if (hit.Kind == "shrine") { _audio.PlaySummon((float)_save.Settings.MasterVolume); _summonPanel.OpenPanel(); }
+        if (hit.Kind == "npc" && hit.Npc != null) { _audio.PlayTap((float)_save.Settings.MasterVolume); ShowEmote($"{UiHelper.Icon("quest")} {hit.Npc.Name}", UiHelper.BrassGold); OpenNpcDialogue(hit.Npc); }
+        else if (hit.Kind == "shrine") { _audio.PlaySummon((float)_save.Settings.MasterVolume); ShowEmote($"{UiHelper.Icon("shrine")} Shrine", UiHelper.SutureTeal); _summonPanel.OpenPanel(); }
         else if (hit.Kind == "node" && hit.Node != null)
         {
             if (WorldEngine.HarvestResourceNode(_save, hit.Node))
             {
                 if (_currentMap.Id == "region1_route")
                     _save.Counters["ch1_ridge_actions"] = QuestEngine.GetCounter(_save, "ch1_ridge_actions") + 1;
+                ShowEmote($"{UiHelper.Icon("coins")} +{hit.Node.Amount}", UiHelper.VitalSage);
                 _toastLbl.Text = $"Harvested +{hit.Node.Amount} {hit.Node.Currency}!";
                 SyncAndCheckCutscenes();
                 SaveSlotManager.SaveActiveAndAuto(_save);
                 RefreshHud();
             }
         }
-        else if (hit.Kind == "boss" && hit.Boss != null) ResolveBossBattle(hit.Boss);
+        else if (hit.Kind == "boss" && hit.Boss != null) { ShowEmote($"{UiHelper.Icon("boss")} {hit.Boss.Name}", UiHelper.TaintCrimson); ResolveBossBattle(hit.Boss); }
     }
 
     private void OpenNpcDialogue(WorldNpcDef npc)
@@ -1069,6 +1081,18 @@ public partial class WorldController : Node
         _tutorialPanel.Visible = false;
     }
 
+    private void ShowEmote(string text, Color accent)
+    {
+        if (_emoteBubble.GetNodeOrNull<Label>("EmoteText") is Label lbl)
+        {
+            lbl.Text = text;
+            lbl.AddThemeColorOverride("font_color", accent);
+        }
+        _emoteBubble.AddThemeStyleboxOverride("panel", UiHelper.MakePanelStyle(UiHelper.SlateDark, accent, 8));
+        _emoteBubble.Visible = true;
+        _emoteTimer = 2.5;
+    }
+
     private string Str(string key, string fallback)
     {
         if (_save != null && _save.Settings.Language == "fil" && _filStrings.TryGetValue(key, out string? fv))
@@ -1079,7 +1103,7 @@ public partial class WorldController : Node
     private void RefreshHud()
     {
         _hudLbl.AddThemeFontSizeOverride("font_size", _save.Settings.LargeText ? 18 : 14);
-        _hudLbl.Text = $"{_currentMap.Name} Day {_save.Clock.Day}  |  C:{_save.Currencies.Coins} S:{_save.Currencies.Sigils} E:{_save.Currencies.Echo} Ess:{_save.Currencies.Essence}";
+        _hudLbl.Text = $"{_currentMap.Name} · Day {_save.Clock.Day}  |  {UiHelper.Icon("coins")}{_save.Currencies.Coins} {UiHelper.Icon("sigils")}{_save.Currencies.Sigils} {UiHelper.Icon("echo")}{_save.Currencies.Echo} {UiHelper.Icon("essence")}{_save.Currencies.Essence}";
         List<QuestJournalEntry> qEntries = QuestEngine.SyncQuests(_save, _story);
         QuestJournalEntry? activeQ = qEntries.FirstOrDefault(q => q.Status == "active");
         _questObjLbl.Text = activeQ != null
