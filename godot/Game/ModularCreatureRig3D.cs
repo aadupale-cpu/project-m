@@ -1,5 +1,7 @@
 #nullable enable
 using Godot;
+using Liela.Creatures;
+using Liela.Visuals;
 using ProjectMenagerie.Core;
 using System;
 using System.Collections.Generic;
@@ -34,6 +36,7 @@ public partial class ModularCreatureRig3D : Node3D
     private MeshInstance3D _shieldFillMesh = null!;
     private MeshInstance3D _auraRing = null!;
     private Texture2D? _hdSheetTex;
+    private ModularBeanRig2D? _v6Rig;
 
     private string _classId = "tide";
     private string _animState = "idle";
@@ -114,6 +117,17 @@ public partial class ModularCreatureRig3D : Node3D
         if (_eyeExprs.TryGetValue(expr, out ImageTexture? et)) _eyesSpr.Texture = et;
         if (_mawExprs.TryGetValue(expr, out ImageTexture? mt)) _mawSpr.Texture = mt;
         _bodyPivot.RotationDegrees = pose == "cast" ? (Side == "player" ? -28f : 28f) : (pose == "attack" ? (Side == "player" ? 12f : -12f) : 0f);
+
+        if (_v6Rig?.BattleAnimator != null)
+        {
+            if (pose == "ko") _v6Rig.BattleAnimator.SetFaintedGhost(true);
+            else
+            {
+                _v6Rig.BattleAnimator.SetFaintedGhost(false);
+                if (pose == "attack") _v6Rig.BattleAnimator.PlayAttack(BeanAttackVariant.HeavyTackle, Side == "player" ? 1f : -1f);
+                else if (pose == "cast") _v6Rig.BattleAnimator.PlayAttack(BeanAttackVariant.ArcaneBurst, Side == "player" ? 1f : -1f);
+            }
+        }
     }
 
     public void Impulse(float vx, float vy) { _velX += vx; _velY += vy; }
@@ -219,7 +233,7 @@ public partial class ModularCreatureRig3D : Node3D
         _billboardMesh.Scale = new Vector3(sx, sy, 1f);
         _billboardMesh.Position = new Vector3(0, 0.72f + _hopY, 0);
 
-        if (!_reducedMotion && alive)
+        if (!_reducedMotion && alive && _v6Rig == null)
         {
             _tailSpr.RotationDegrees = Mathf.Sin(t * 5.2f) * 14f;
             _crestSpr.RotationDegrees = Mathf.Sin(t * 3.6f) * 5f;
@@ -244,14 +258,49 @@ public partial class ModularCreatureRig3D : Node3D
 
     private void BuildPuppetViewport(CreatureInstance creature, FrameDef frame, ContentRegistry reg)
     {
+        bool hasV6 = ResourceLoader.Exists("res://assets/creatures/bean_v6/bodies/body_normal.png");
         _puppetViewport = new SubViewport
         {
-            Size = new Vector2I(160, 160),
+            Size = hasV6 ? new Vector2I(256, 256) : new Vector2I(160, 160),
             TransparentBg = true,
             RenderTargetUpdateMode = SubViewport.UpdateMode.Always,
             CanvasItemDefaultTextureFilter = Viewport.DefaultCanvasItemTextureFilter.Nearest,
         };
         AddChild(_puppetViewport);
+
+        if (hasV6)
+        {
+            string arch = MapClassToV6(_classId);
+            string[] bodyTypes = { "normal", "curly", "spiky", "sumo", "fuzzy", "bigyak" };
+            int seed = Math.Abs((creature.Uid ?? "bean").GetHashCode());
+            string bodyType = bodyTypes[seed % bodyTypes.Length];
+            int PartIdx(string slot) => (Math.Abs((creature.Genome.Parts.TryGetValue(slot, out string? p) ? p : slot).GetHashCode()) % 6) + 1;
+            string PartCls(string slot) => reg.PartsById.TryGetValue(creature.Genome.Parts.GetValueOrDefault(slot, ""), out PartDef? pd) ? MapClassToV6(pd.ClassId) : arch;
+
+            _v6Rig = new ModularBeanRig2D
+            {
+                AssetRootPath = "res://assets/creatures/bean_v6",
+                Position = new Vector2(128, 136),
+                Scale = new Vector2(Side == "enemy" ? -0.95f : 0.95f, 0.95f),
+            };
+            _puppetViewport.AddChild(_v6Rig);
+            _v6Rig.LoadPartSet(new ModularBeanRig2D.BeanPartLoadout(
+                bodyType, arch, seed % 5,
+                PartCls("eyes"), PartIdx("eyes"),
+                PartCls("maw"), PartIdx("maw"),
+                PartCls("crest"), PartIdx("crest"),
+                PartCls("limbs"), PartIdx("limbs"),
+                PartCls("mantle"), PartIdx("mantle"),
+                PartCls("tail"), PartIdx("tail")));
+
+            _puppetRoot = new Node2D { Visible = false };
+            _bodyPivot = new Node2D();
+            _tailSpr = new Sprite2D(); _mantleSpr = new Sprite2D(); _bodySpr = new Sprite2D();
+            _crestSpr = new Sprite2D(); _eyesSpr = new Sprite2D(); _mawSpr = new Sprite2D();
+            for (int i = 0; i < 4; i++) _legs[i] = new Sprite2D();
+            _puppetViewport.AddChild(_puppetRoot);
+            return;
+        }
 
         float dirScale = Side == "enemy" ? -2.1f : 2.1f;
         _puppetRoot = new Node2D { Position = new Vector2(80, 92), Scale = new Vector2(dirScale, 2.1f) };
@@ -296,6 +345,17 @@ public partial class ModularCreatureRig3D : Node3D
         _bodyPivot.AddChild(_eyesSpr);
         _bodyPivot.AddChild(_mawSpr);
     }
+
+    private static string MapClassToV6(string classId) => classId switch
+    {
+        "tide" => "marine",
+        "ember" => "dragon",
+        "bloom" => "flora",
+        "gale" => "aerial",
+        "stone" => "fauna",
+        "umbra" => "nox",
+        _ => "aerial",
+    };
 
     private static Sprite2D MakePartSprite(Texture2D tex, Vector2 pos) => new()
     {

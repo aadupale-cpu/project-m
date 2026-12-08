@@ -75,6 +75,10 @@
 - **Round 10 Locked & Compiled (`canonVersion: 11`, Title: `Liela`)**:
   - Locked Round 10 in `docs/STORY_BIBLE.md` & `docs/INTERVIEW_LOG.md`: Title **Liela**, sunlit porcelain & brass reliquary UI, sparse regional ambient audio (music for bosses/cutscenes), English (`en`) + Filipino (`fil`), Windows + Android APK.
   - Compiled `godot/Data/strings/fil.json` (40 keys, all `dlg.*`/`cs.*` `<= 140` chars), updated `en.json` (`app.title = "Liela"`), `godot/project.godot`, `README.md`, `CREDITS.md`, `.compiled` (`canonVersion: 11`), and added live `EN / FIL` language toggle in `WorldController.cs`.
+- **Creature Engine v6.2 Integrated (`godot/scripts/creatures/`, `godot/shaders/creatures/`, `godot/assets/creatures/bean_v6/`, `godot/Game/ModularCreatureRig3D.cs`)**:
+  - Installed `bean-living-rig` and `bean-sprite-v5` globally in `~/.agents/skills/`.
+  - Dropped in all 9 v6.2 C# scripts, 9 `.gdshader` files, 9 aligned `256×256` bodies + 400 pre-split parts + `anim/` expressions, and Python v6.2 tools (`extract_class_v6.py`, `recolor_shader.py`).
+  - Wired `ModularBeanRig2D` (`AssetRootPath = "res://assets/creatures/bean_v6"`) + `BeanBattleAnimator2D` into `ModularCreatureRig3D.cs`.
 - **Manifest**: `docs/NanoBanana_9Class_Manifest.json` created (9 classes, 23 bodies, 216 parts, 54 archetypes, Rare Shiny specs).
 - **Canon Rounds 1–7 locked** (docs/STORY_BIBLE.md canonVersion: 7, docs/INTERVIEW_LOG.md):
   - Round 1: dark fantasy + bright cutesy contrast, Mature 17+, mobile-first brisk pacing
