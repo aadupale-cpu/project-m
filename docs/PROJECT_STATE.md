@@ -120,6 +120,12 @@
 
 ## In progress
 - **All Phases (0–8) & Rounds (1–10) Complete**: **Liela** (`canonVersion: 11`) is playable end-to-end and verified offline on `.NET 10.0.115`. Ready for Windows/Android export & optional final art pass.
+- **Session 2026-12-11: Liela v7 Track A + v7.1/v7.2 Combat Integration** (engine wiring only, not yet built):
+  - Extracted `BeanWashiStyleController2D.cs` → `godot/scripts/rig/`
+  - Extracted `bean_washi_watercolor_v7.gdshader` + `bean_fainted_watercolor_v7.gdshader` → `godot/shaders/`
+  - Copied all v7.1 + v7.2 `.cs`/`.json` → `godot/scripts/combat/`
+  - Created `godot/scripts/combat/BattleSceneController.cs`: 3v3 test team spawn, 6-card deck building from parts, Stage 2 + Charm mutations, `ResolveCard()` → `PlayCardOutcomeAsync()` loop, `ApplyStage2Visuals()` on spawn, `PlayEnchantProcShimmer()` on evolution
+  - `dotnet build` NOT run (no .NET SDK in this environment); code reviewed for namespace/path correctness
 
 ## Next (max 5)
 1. **Run Godot 4.7.2 on Windows desktop** (`--path godot`) to playtest **Liela** across World, Summon, Camp, Travel, Settings (`EN / FIL`), and Battle.
