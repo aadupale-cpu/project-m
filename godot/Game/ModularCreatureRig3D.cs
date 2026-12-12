@@ -1,6 +1,5 @@
 #nullable enable
 using Godot;
-using Liela.Creatures;
 using Liela.Visuals;
 using ProjectMenagerie.Core;
 using System;
