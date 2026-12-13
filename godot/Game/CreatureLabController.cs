@@ -20,7 +20,7 @@ public partial class CreatureLabController : Node3D
 {
     private CreatureRegistry _reg = null!;
     private Camera3D _camera = null!;
-    private ModularCreature3D _rig = null!;
+    private BeanCreatureView3D _rig = null!;
     private MeshInstance3D _pedestal = null!;
 
     private CreatureGenomeResource _activeGenome = null!;
@@ -228,8 +228,7 @@ public partial class CreatureLabController : Node3D
         };
         AddChild(ring);
 
-        var packed = GD.Load<PackedScene>("res://Scenes/creatures/ModularCreature3D.tscn");
-        _rig = packed.Instantiate<ModularCreature3D>();
+        _rig = new BeanCreatureView3D();
         _rig.Position = new Vector3(0f, 0.56f, 0f);
         _rig.BillboardMode = _billboardMode;
         AddChild(_rig);
@@ -555,7 +554,8 @@ public partial class CreatureLabController : Node3D
 
     private void RefreshRigAndPanels()
     {
-        CreatureGenerator.MountGenomeWithHarmony(_rig, _activeGenome, _reg);
+        _reg.HydrateGenome(_activeGenome);
+        _rig.Mount(_activeGenome.ToCoreGenome(), (ColorHarmonyKind)_activeGenome.ColorHarmonyMode, _reg);
 
         ModularGenomeData core = _activeGenome.ToCoreGenome();
         int purity = core.CountMatchingClassParts();

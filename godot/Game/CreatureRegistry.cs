@@ -82,6 +82,7 @@ public partial class CreatureRegistry : Node
             BodyData? body = ResourceLoader.Load<BodyData>(path);
             if (body == null)
                 throw new InvalidOperationException($"CreatureRegistry failed to load {path}");
+            body.BodyTexture ??= BeanLoadoutMapper.LoadBodyTexture(body.BodyId);
             _bodiesById[body.BodyId] = body;
         }
 
@@ -99,6 +100,7 @@ public partial class CreatureRegistry : Node
                     PartData? part = ResourceLoader.Load<PartData>(path);
                     if (part == null)
                         throw new InvalidOperationException($"CreatureRegistry failed to load {path}");
+                    part.PartTexture ??= BeanLoadoutMapper.LoadPartTexture(part.PartId);
                     _partsById[part.PartId] = part;
                     list.Add(part);
                 }
